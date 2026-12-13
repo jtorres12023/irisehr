@@ -45,7 +45,7 @@ jobs:
           compression-level: 0
   deploy:
     needs: build
-    if: vars.VPS_DEPLOY_ENABLED == 'true'
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     environment: vps-demo

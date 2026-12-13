@@ -16,9 +16,9 @@ The initial staff/portal passwords are randomly generated during provisioning; p
 
 ## Deployment workflow
 
-`.github/workflows/deploy.yml` builds the image on a GitHub runner, so the 4 GB VPS does not compile the application. The workflow runs after successful main-branch `Verify clinical core` push runs, or manually from Actions → Deploy VPS demo → Run workflow. It only deploys main. Manual deployment is an explicit override of the CI gate, useful for initial provisioning; it does not certify that the full suite passed.
+`.github/workflows/deploy.yml` builds the image on a GitHub runner, so the 4 GB VPS does not compile the application. The workflow builds images after successful main-branch `Verify clinical core` push runs. Deployment itself runs only when manually requested from Actions → Deploy VPS demo → Run workflow. It only deploys main. Manual deployment does not certify that the full suite passed. Automatic deployment on push is disabled.
 
-The build job can run before server access is provisioned. The deploy job remains disabled until the repository variable `VPS_DEPLOY_ENABLED` is set to `true`. Configure the `vps-demo` GitHub environment for main with:
+The build job can run before server access is provisioned. The deploy job runs only for manual workflow dispatch. Configure the `vps-demo` GitHub environment for main with:
 
 | Setting           | Type                 | Purpose                                            |
 | ----------------- | -------------------- | -------------------------------------------------- |
