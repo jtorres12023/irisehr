@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "messageId": "example-refraction-json-001",
+  "patient": {
+    "sourceId": "SYNTHETIC-001",
+    "name": "Example synthetic patient",
+    "dateOfBirth": "1990-01-02"
+  },
+  "refraction": {
+    "stage": "SUBJECTIVE",
+    "cylinderConvention": "MINUS",
+    "measuredAt": null,
+    "sourceLocalTime": "2026-11-28 09:15 (timezone not recorded)",
+    "eyes": {
+      "OD": {
+        "sphere": "-1.125",
+        "cylinder": "-0.50",
+        "axis": 180,
+        "visualAcuity": { "notation": "SNELLEN_FT", "value": "20/20" }
+      },
+      "OS": {
+        "sphere": "-1.50",
+        "cylinder": "-0.25",
+        "axis": 175,
+        "visualAcuity": { "notation": "SNELLEN_FT", "value": "20/25+2" }
+      }
+    },
+    "notes": "Synthetic example only. Verify patient and measurement time before acceptance."
+  }
+}

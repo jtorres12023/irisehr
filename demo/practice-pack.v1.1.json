@@ -1,0 +1,2921 @@
+{
+  "schemaVersion": 1,
+  "packId": "iris-realistic-practice",
+  "packVersion": "1.1.0",
+  "status": "FOUNDATION_READY",
+  "timezone": "America/Boise",
+  "defaultAnchor": "2026-12-02",
+  "scenarios": [
+    {
+      "key": "practice-foundation",
+      "phase": "16.1B",
+      "dependsOn": [],
+      "recordKeys": [
+        {
+          "table": "Practice",
+          "key": "meadow-vision"
+        },
+        {
+          "table": "Practice",
+          "key": "riverbend"
+        },
+        {
+          "table": "Location",
+          "key": "boise"
+        },
+        {
+          "table": "Location",
+          "key": "meridian"
+        },
+        {
+          "table": "Location",
+          "key": "riverbend-office"
+        }
+      ]
+    },
+    {
+      "key": "staff-roster",
+      "phase": "16.1B",
+      "dependsOn": ["practice-foundation"],
+      "recordKeys": [
+        {
+          "table": "StaffFunction",
+          "key": "optometrist"
+        },
+        {
+          "table": "StaffFunction",
+          "key": "pretesting"
+        },
+        {
+          "table": "StaffFunction",
+          "key": "reception"
+        },
+        {
+          "table": "StaffFunction",
+          "key": "optical"
+        },
+        {
+          "table": "StaffFunction",
+          "key": "administration"
+        },
+        {
+          "table": "StaffFunction",
+          "key": "billing"
+        },
+        {
+          "table": "User",
+          "key": "alex-morgan"
+        },
+        {
+          "table": "Membership",
+          "key": "alex-morgan"
+        },
+        {
+          "table": "StaffProfile",
+          "key": "alex-morgan"
+        },
+        {
+          "table": "User",
+          "key": "priya-shah"
+        },
+        {
+          "table": "Membership",
+          "key": "priya-shah"
+        },
+        {
+          "table": "StaffProfile",
+          "key": "priya-shah"
+        },
+        {
+          "table": "User",
+          "key": "jamie-lee"
+        },
+        {
+          "table": "Membership",
+          "key": "jamie-lee"
+        },
+        {
+          "table": "StaffProfile",
+          "key": "jamie-lee"
+        },
+        {
+          "table": "User",
+          "key": "elena-vasquez"
+        },
+        {
+          "table": "Membership",
+          "key": "elena-vasquez"
+        },
+        {
+          "table": "StaffProfile",
+          "key": "elena-vasquez"
+        },
+        {
+          "table": "User",
+          "key": "taylor-reed"
+        },
+        {
+          "table": "Membership",
+          "key": "taylor-reed"
+        },
+        {
+          "table": "StaffProfile",
+          "key": "taylor-reed"
+        },
+        {
+          "table": "User",
+          "key": "marcus-chen"
+        },
+        {
+          "table": "Membership",
+          "key": "marcus-chen"
+        },
+        {
+          "table": "StaffProfile",
+          "key": "marcus-chen"
+        },
+        {
+          "table": "User",
+          "key": "rachel-bennett"
+        },
+        {
+          "table": "Membership",
+          "key": "rachel-bennett"
+        },
+        {
+          "table": "StaffProfile",
+          "key": "rachel-bennett"
+        },
+        {
+          "table": "User",
+          "key": "melissa-grant"
+        },
+        {
+          "table": "Membership",
+          "key": "melissa-grant"
+        },
+        {
+          "table": "StaffProfile",
+          "key": "melissa-grant"
+        },
+        {
+          "table": "User",
+          "key": "owen-price"
+        },
+        {
+          "table": "Membership",
+          "key": "owen-price"
+        },
+        {
+          "table": "StaffProfile",
+          "key": "owen-price"
+        },
+        {
+          "table": "User",
+          "key": "samira-patel"
+        },
+        {
+          "table": "Membership",
+          "key": "samira-patel"
+        },
+        {
+          "table": "StaffProfile",
+          "key": "samira-patel"
+        },
+        {
+          "table": "Membership",
+          "key": "river-alex"
+        }
+      ]
+    },
+    {
+      "key": "patient-roster",
+      "phase": "16.1B",
+      "dependsOn": ["practice-foundation"],
+      "recordKeys": [
+        {
+          "table": "Patient",
+          "key": "emma-wilson"
+        },
+        {
+          "table": "Patient",
+          "key": "james-carter"
+        },
+        {
+          "table": "Patient",
+          "key": "sophia-chen"
+        },
+        {
+          "table": "Patient",
+          "key": "oliver-brooks"
+        },
+        {
+          "table": "Patient",
+          "key": "ava-patel"
+        },
+        {
+          "table": "Patient",
+          "key": "lucas-rivera"
+        },
+        {
+          "table": "Patient",
+          "key": "mia-anderson"
+        },
+        {
+          "table": "Patient",
+          "key": "grace-thompson"
+        },
+        {
+          "table": "Patient",
+          "key": "liam-parker"
+        },
+        {
+          "table": "Patient",
+          "key": "robert-ellis"
+        },
+        {
+          "table": "Patient",
+          "key": "benjamin-ortiz"
+        },
+        {
+          "table": "Patient",
+          "key": "nora-bennett"
+        },
+        {
+          "table": "Patient",
+          "key": "amelia-hayes"
+        },
+        {
+          "table": "Patient",
+          "key": "ethan-foster"
+        },
+        {
+          "table": "Patient",
+          "key": "isabella-reed"
+        },
+        {
+          "table": "Patient",
+          "key": "mason-sullivan"
+        },
+        {
+          "table": "Patient",
+          "key": "charlotte-kim"
+        },
+        {
+          "table": "Patient",
+          "key": "henry-wallace"
+        },
+        {
+          "table": "Patient",
+          "key": "harper-nguyen"
+        },
+        {
+          "table": "Patient",
+          "key": "daniel-ross"
+        },
+        {
+          "table": "Patient",
+          "key": "evelyn-scott"
+        },
+        {
+          "table": "Patient",
+          "key": "sebastian-cruz"
+        },
+        {
+          "table": "Patient",
+          "key": "abigail-hughes"
+        },
+        {
+          "table": "Patient",
+          "key": "jack-coleman"
+        },
+        {
+          "table": "Patient",
+          "key": "ella-torres"
+        },
+        {
+          "table": "Patient",
+          "key": "samuel-diaz"
+        },
+        {
+          "table": "Patient",
+          "key": "scarlett-morris"
+        },
+        {
+          "table": "Patient",
+          "key": "david-flores"
+        },
+        {
+          "table": "Patient",
+          "key": "victoria-powell"
+        },
+        {
+          "table": "Patient",
+          "key": "joseph-ward"
+        },
+        {
+          "table": "Patient",
+          "key": "madison-bell"
+        },
+        {
+          "table": "Patient",
+          "key": "leo-richardson"
+        },
+        {
+          "table": "Patient",
+          "key": "luna-cooper"
+        },
+        {
+          "table": "Patient",
+          "key": "gabriel-wood"
+        },
+        {
+          "table": "Patient",
+          "key": "penelope-barnes"
+        },
+        {
+          "table": "Patient",
+          "key": "isaac-henderson"
+        },
+        {
+          "table": "Patient",
+          "key": "aria-sanders"
+        },
+        {
+          "table": "Patient",
+          "key": "anthony-mitchell"
+        },
+        {
+          "table": "Patient",
+          "key": "chloe-ramirez"
+        },
+        {
+          "table": "Patient",
+          "key": "dylan-peterson"
+        },
+        {
+          "table": "Patient",
+          "key": "layla-howard"
+        },
+        {
+          "table": "Patient",
+          "key": "nathan-gray"
+        },
+        {
+          "table": "Patient",
+          "key": "riley-watson"
+        },
+        {
+          "table": "Patient",
+          "key": "thomas-bryant"
+        },
+        {
+          "table": "Patient",
+          "key": "zoey-russell"
+        },
+        {
+          "table": "Patient",
+          "key": "julian-griffin"
+        },
+        {
+          "table": "Patient",
+          "key": "lillian-kelly"
+        },
+        {
+          "table": "Patient",
+          "key": "andrew-price"
+        },
+        {
+          "table": "Patient",
+          "key": "hannah-simmons"
+        },
+        {
+          "table": "Patient",
+          "key": "joshua-jenkins"
+        },
+        {
+          "table": "Patient",
+          "key": "addison-perry"
+        },
+        {
+          "table": "Patient",
+          "key": "christopher-long"
+        },
+        {
+          "table": "Patient",
+          "key": "natalie-washington"
+        },
+        {
+          "table": "Patient",
+          "key": "caleb-butler"
+        },
+        {
+          "table": "Patient",
+          "key": "audrey-brooks"
+        },
+        {
+          "table": "Patient",
+          "key": "ryan-alexander"
+        },
+        {
+          "table": "Patient",
+          "key": "savannah-fisher"
+        },
+        {
+          "table": "Patient",
+          "key": "adrian-gonzales"
+        },
+        {
+          "table": "Patient",
+          "key": "brooklyn-bryant"
+        },
+        {
+          "table": "Patient",
+          "key": "christian-shaw"
+        },
+        {
+          "table": "Patient",
+          "key": "claire-reynolds"
+        },
+        {
+          "table": "Patient",
+          "key": "jonathan-spencer"
+        },
+        {
+          "table": "Patient",
+          "key": "stella-hart"
+        },
+        {
+          "table": "Patient",
+          "key": "aaron-west"
+        },
+        {
+          "table": "Patient",
+          "key": "violet-cole"
+        },
+        {
+          "table": "Patient",
+          "key": "charles-mason"
+        },
+        {
+          "table": "Patient",
+          "key": "hazel-brooks"
+        },
+        {
+          "table": "Patient",
+          "key": "cameron-gibson"
+        },
+        {
+          "table": "Patient",
+          "key": "lucy-palmer"
+        },
+        {
+          "table": "Patient",
+          "key": "connor-wells"
+        },
+        {
+          "table": "Patient",
+          "key": "caroline-dunn"
+        },
+        {
+          "table": "Patient",
+          "key": "eli-bishop"
+        },
+        {
+          "table": "Patient",
+          "key": "alice-porter"
+        },
+        {
+          "table": "Patient",
+          "key": "nicholas-grant"
+        },
+        {
+          "table": "Patient",
+          "key": "sarah-lane"
+        },
+        {
+          "table": "Patient",
+          "key": "austin-murphy"
+        },
+        {
+          "table": "Patient",
+          "key": "naomi-harper"
+        },
+        {
+          "table": "Patient",
+          "key": "ian-douglas"
+        },
+        {
+          "table": "Patient",
+          "key": "eliza-stone"
+        },
+        {
+          "table": "Patient",
+          "key": "wesley-simmons"
+        },
+        {
+          "table": "Patient",
+          "key": "noah-bennett"
+        },
+        {
+          "table": "Patient",
+          "key": "leah-mitchell"
+        },
+        {
+          "table": "Patient",
+          "key": "owen-larson"
+        },
+        {
+          "table": "Patient",
+          "key": "lucia-santos"
+        }
+      ]
+    },
+    {
+      "key": "calendar-foundation",
+      "phase": "16.1B",
+      "dependsOn": ["staff-roster", "patient-roster"],
+      "recordKeys": [
+        {
+          "table": "ScheduleHours",
+          "key": "alex-morgan-boise"
+        },
+        {
+          "table": "ScheduleHours",
+          "key": "alex-morgan-meridian"
+        },
+        {
+          "table": "ScheduleHours",
+          "key": "priya-shah-meridian"
+        },
+        {
+          "table": "ScheduleHours",
+          "key": "priya-shah-boise"
+        },
+        {
+          "table": "ScheduleHours",
+          "key": "river-alex"
+        },
+        {
+          "table": "ScheduleBlock",
+          "key": "provider-meeting"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2026-12-02-alex-morgan-0"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2026-12-02-alex-morgan-1"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2026-12-02-alex-morgan-2"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2026-12-02-alex-morgan-3"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2026-12-02-alex-morgan-4"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2026-12-02-alex-morgan-5"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2026-12-02-alex-morgan-6"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2026-12-02-alex-morgan-7"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2026-12-02-alex-morgan-8"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2026-12-02-alex-morgan-9"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2026-12-02-priya-shah-0"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2026-12-02-priya-shah-1"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2026-12-02-priya-shah-2"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2026-12-02-priya-shah-3"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2026-12-02-priya-shah-4"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2026-12-02-priya-shah-5"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2026-12-02-priya-shah-6"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2026-12-02-priya-shah-7"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2026-12-02-priya-shah-8"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2026-12-02-priya-shah-9"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2026-12-03-alex-morgan-0"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2026-12-03-alex-morgan-1"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2026-12-03-alex-morgan-2"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2026-12-03-alex-morgan-3"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2026-12-03-priya-shah-0"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2026-12-03-priya-shah-1"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2026-12-03-priya-shah-2"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2026-12-03-priya-shah-3"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2026-12-04-alex-morgan-0"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2026-12-04-alex-morgan-1"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2026-12-04-alex-morgan-2"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2026-12-04-alex-morgan-3"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2026-12-04-priya-shah-0"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2026-12-04-priya-shah-1"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2026-12-04-priya-shah-2"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2026-12-04-priya-shah-3"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2026-12-07-alex-morgan-0"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2026-12-07-alex-morgan-1"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2026-12-07-alex-morgan-2"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2026-12-07-alex-morgan-3"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2026-12-07-priya-shah-0"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2026-12-07-priya-shah-1"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2026-12-07-priya-shah-2"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2026-12-07-priya-shah-3"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2026-12-08-alex-morgan-0"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2026-12-08-alex-morgan-1"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2026-12-08-alex-morgan-2"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2026-12-08-alex-morgan-3"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2026-12-08-priya-shah-0"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2026-12-08-priya-shah-1"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2026-12-08-priya-shah-2"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2026-12-08-priya-shah-3"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2026-12-09-alex-morgan-0"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2026-12-09-alex-morgan-1"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2026-12-09-priya-shah-0"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2026-12-09-priya-shah-1"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2026-12-10-alex-morgan-0"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2026-12-10-alex-morgan-1"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2026-12-10-priya-shah-0"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2026-12-10-priya-shah-1"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2026-12-11-alex-morgan-0"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2026-12-11-alex-morgan-1"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2026-12-11-priya-shah-0"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2026-12-11-priya-shah-1"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2026-12-14-alex-morgan-0"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2026-12-14-alex-morgan-1"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2026-12-14-priya-shah-0"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2026-12-14-priya-shah-1"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2026-12-15-alex-morgan-0"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2026-12-15-alex-morgan-1"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2026-12-15-priya-shah-0"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2026-12-15-priya-shah-1"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2026-12-16-alex-morgan-0"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2026-12-16-alex-morgan-1"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2026-12-16-priya-shah-0"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2026-12-16-priya-shah-1"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2026-12-17-alex-morgan-0"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2026-12-17-alex-morgan-1"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2026-12-17-priya-shah-0"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2026-12-17-priya-shah-1"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2026-12-18-alex-morgan-0"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2026-12-18-alex-morgan-1"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2026-12-18-priya-shah-0"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2026-12-18-priya-shah-1"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2026-12-21-alex-morgan-0"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2026-12-21-alex-morgan-1"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2026-12-21-priya-shah-0"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2026-12-21-priya-shah-1"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2026-12-22-alex-morgan-0"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2026-12-22-alex-morgan-1"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2026-12-22-priya-shah-0"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2026-12-22-priya-shah-1"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2026-12-23-alex-morgan-0"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2026-12-23-priya-shah-0"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2026-12-24-alex-morgan-0"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2026-12-24-priya-shah-0"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2026-12-25-alex-morgan-0"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2026-12-25-priya-shah-0"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2026-12-28-alex-morgan-0"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2026-12-28-priya-shah-0"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2026-12-29-alex-morgan-0"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2026-12-29-priya-shah-0"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2026-12-30-alex-morgan-0"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2026-12-30-priya-shah-0"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2026-12-31-alex-morgan-0"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2026-12-31-priya-shah-0"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2027-01-01-alex-morgan-0"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2027-01-01-priya-shah-0"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2027-01-04-alex-morgan-0"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2027-01-04-priya-shah-0"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2027-01-05-alex-morgan-0"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2027-01-05-priya-shah-0"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2027-01-06-alex-morgan-0"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2027-01-06-priya-shah-0"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2027-01-07-alex-morgan-0"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2027-01-07-priya-shah-0"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2027-01-08-alex-morgan-0"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2027-01-08-priya-shah-0"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2027-01-11-alex-morgan-0"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2027-01-11-priya-shah-0"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2027-01-12-alex-morgan-0"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2027-01-12-priya-shah-0"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2027-01-13-alex-morgan-0"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2027-01-13-priya-shah-0"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2027-01-14-alex-morgan-0"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2027-01-14-priya-shah-0"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2027-01-15-alex-morgan-0"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2027-01-15-priya-shah-0"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2027-01-18-alex-morgan-0"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2027-01-18-priya-shah-0"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2027-01-19-alex-morgan-0"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2027-01-19-priya-shah-0"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2027-01-20-alex-morgan-0"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2027-01-20-priya-shah-0"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2027-01-21-alex-morgan-0"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2027-01-21-priya-shah-0"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2027-01-22-alex-morgan-0"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2027-01-22-priya-shah-0"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2027-01-25-alex-morgan-0"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2027-01-25-priya-shah-0"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2027-01-26-alex-morgan-0"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2027-01-26-priya-shah-0"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2027-01-27-alex-morgan-0"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2027-01-27-priya-shah-0"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2027-01-28-alex-morgan-0"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2027-01-28-priya-shah-0"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2027-01-29-alex-morgan-0"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2027-01-29-priya-shah-0"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2027-02-01-alex-morgan-0"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2027-02-01-priya-shah-0"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2027-02-02-alex-morgan-0"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2027-02-02-priya-shah-0"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2027-02-03-alex-morgan-0"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2027-02-03-priya-shah-0"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2027-02-04-alex-morgan-0"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2027-02-04-priya-shah-0"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2027-02-05-alex-morgan-0"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2027-02-05-priya-shah-0"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2027-02-08-alex-morgan-0"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2027-02-08-priya-shah-0"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2027-02-09-alex-morgan-0"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2027-02-09-priya-shah-0"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2027-02-10-alex-morgan-0"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2027-02-10-priya-shah-0"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2027-02-11-alex-morgan-0"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2027-02-11-priya-shah-0"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2027-02-12-alex-morgan-0"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2027-02-12-priya-shah-0"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2027-02-15-alex-morgan-0"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2027-02-15-priya-shah-0"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2027-02-16-alex-morgan-0"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2027-02-16-priya-shah-0"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2027-02-17-alex-morgan-0"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2027-02-17-priya-shah-0"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2027-02-18-alex-morgan-0"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2027-02-18-priya-shah-0"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2027-02-19-alex-morgan-0"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2027-02-19-priya-shah-0"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2027-02-22-alex-morgan-0"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2027-02-22-priya-shah-0"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2027-02-23-alex-morgan-0"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2027-02-23-priya-shah-0"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2027-02-24-alex-morgan-0"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2027-02-24-priya-shah-0"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2027-02-25-alex-morgan-0"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2027-02-25-priya-shah-0"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2027-02-26-alex-morgan-0"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2027-02-26-priya-shah-0"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2027-03-01-alex-morgan-0"
+        },
+        {
+          "table": "Appointment",
+          "key": "visit-2027-03-01-priya-shah-0"
+        }
+      ]
+    },
+    {
+      "key": "staff-planning",
+      "phase": "16.1B",
+      "dependsOn": ["staff-roster"],
+      "recordKeys": [
+        {
+          "table": "StaffRoster",
+          "key": "week-2026-11-30"
+        },
+        {
+          "table": "CoverageAssignment",
+          "key": "shift-2026-11-30-alex-morgan"
+        },
+        {
+          "table": "CoverageAssignment",
+          "key": "shift-2026-11-30-priya-shah"
+        },
+        {
+          "table": "CoverageAssignment",
+          "key": "shift-2026-11-30-jamie-lee"
+        },
+        {
+          "table": "CoverageTeam",
+          "key": "shift-2026-11-30-jamie-lee"
+        },
+        {
+          "table": "CoverageAssignment",
+          "key": "shift-2026-11-30-elena-vasquez"
+        },
+        {
+          "table": "CoverageTeam",
+          "key": "shift-2026-11-30-elena-vasquez"
+        },
+        {
+          "table": "CoverageAssignment",
+          "key": "shift-2026-11-30-taylor-reed"
+        },
+        {
+          "table": "CoverageAssignment",
+          "key": "shift-2026-11-30-marcus-chen"
+        },
+        {
+          "table": "CoverageAssignment",
+          "key": "shift-2026-11-30-rachel-bennett"
+        },
+        {
+          "table": "CoverageAssignment",
+          "key": "shift-2026-11-30-melissa-grant"
+        },
+        {
+          "table": "CoverageAssignment",
+          "key": "shift-2026-11-30-owen-price"
+        },
+        {
+          "table": "CoverageAssignment",
+          "key": "shift-2026-11-30-samira-patel-am"
+        },
+        {
+          "table": "CoverageAssignment",
+          "key": "shift-2026-11-30-samira-patel-relief"
+        },
+        {
+          "table": "CoverageAssignment",
+          "key": "shift-2026-11-30-samira-patel-pm"
+        },
+        {
+          "table": "CoverageBreak",
+          "key": "break-2026-11-30-marcus-lunch"
+        },
+        {
+          "table": "CoverageAssignment",
+          "key": "shift-2026-12-01-alex-morgan"
+        },
+        {
+          "table": "CoverageAssignment",
+          "key": "shift-2026-12-01-priya-shah"
+        },
+        {
+          "table": "CoverageAssignment",
+          "key": "shift-2026-12-01-jamie-lee"
+        },
+        {
+          "table": "CoverageTeam",
+          "key": "shift-2026-12-01-jamie-lee"
+        },
+        {
+          "table": "CoverageAssignment",
+          "key": "shift-2026-12-01-elena-vasquez"
+        },
+        {
+          "table": "CoverageTeam",
+          "key": "shift-2026-12-01-elena-vasquez"
+        },
+        {
+          "table": "CoverageAssignment",
+          "key": "shift-2026-12-01-taylor-reed"
+        },
+        {
+          "table": "CoverageAssignment",
+          "key": "shift-2026-12-01-marcus-chen"
+        },
+        {
+          "table": "CoverageAssignment",
+          "key": "shift-2026-12-01-rachel-bennett"
+        },
+        {
+          "table": "CoverageAssignment",
+          "key": "shift-2026-12-01-melissa-grant"
+        },
+        {
+          "table": "CoverageAssignment",
+          "key": "shift-2026-12-01-owen-price"
+        },
+        {
+          "table": "CoverageAssignment",
+          "key": "shift-2026-12-01-samira-patel-am"
+        },
+        {
+          "table": "CoverageAssignment",
+          "key": "shift-2026-12-01-samira-patel-relief"
+        },
+        {
+          "table": "CoverageAssignment",
+          "key": "shift-2026-12-01-samira-patel-pm"
+        },
+        {
+          "table": "CoverageBreak",
+          "key": "break-2026-12-01-marcus-lunch"
+        },
+        {
+          "table": "CoverageAssignment",
+          "key": "shift-2026-12-02-alex-morgan"
+        },
+        {
+          "table": "CoverageAssignment",
+          "key": "shift-2026-12-02-priya-shah"
+        },
+        {
+          "table": "CoverageAssignment",
+          "key": "shift-2026-12-02-jamie-lee"
+        },
+        {
+          "table": "CoverageTeam",
+          "key": "shift-2026-12-02-jamie-lee"
+        },
+        {
+          "table": "CoverageAssignment",
+          "key": "shift-2026-12-02-elena-vasquez"
+        },
+        {
+          "table": "CoverageTeam",
+          "key": "shift-2026-12-02-elena-vasquez"
+        },
+        {
+          "table": "CoverageAssignment",
+          "key": "shift-2026-12-02-taylor-reed"
+        },
+        {
+          "table": "CoverageAssignment",
+          "key": "shift-2026-12-02-marcus-chen"
+        },
+        {
+          "table": "CoverageAssignment",
+          "key": "shift-2026-12-02-rachel-bennett"
+        },
+        {
+          "table": "CoverageAssignment",
+          "key": "shift-2026-12-02-melissa-grant"
+        },
+        {
+          "table": "CoverageAssignment",
+          "key": "shift-2026-12-02-owen-price"
+        },
+        {
+          "table": "CoverageAssignment",
+          "key": "shift-2026-12-02-samira-patel-am"
+        },
+        {
+          "table": "CoverageAssignment",
+          "key": "shift-2026-12-02-samira-patel-relief"
+        },
+        {
+          "table": "CoverageAssignment",
+          "key": "shift-2026-12-02-samira-patel-pm"
+        },
+        {
+          "table": "CoverageBreak",
+          "key": "break-2026-12-02-marcus-lunch"
+        },
+        {
+          "table": "CoverageAssignment",
+          "key": "shift-2026-12-03-alex-morgan"
+        },
+        {
+          "table": "CoverageAssignment",
+          "key": "shift-2026-12-03-priya-shah"
+        },
+        {
+          "table": "CoverageAssignment",
+          "key": "shift-2026-12-03-jamie-lee"
+        },
+        {
+          "table": "CoverageTeam",
+          "key": "shift-2026-12-03-jamie-lee"
+        },
+        {
+          "table": "CoverageAssignment",
+          "key": "shift-2026-12-03-elena-vasquez"
+        },
+        {
+          "table": "CoverageTeam",
+          "key": "shift-2026-12-03-elena-vasquez"
+        },
+        {
+          "table": "CoverageAssignment",
+          "key": "shift-2026-12-03-taylor-reed"
+        },
+        {
+          "table": "CoverageAssignment",
+          "key": "shift-2026-12-03-marcus-chen"
+        },
+        {
+          "table": "CoverageAssignment",
+          "key": "shift-2026-12-03-rachel-bennett"
+        },
+        {
+          "table": "CoverageAssignment",
+          "key": "shift-2026-12-03-melissa-grant"
+        },
+        {
+          "table": "CoverageAssignment",
+          "key": "shift-2026-12-03-owen-price"
+        },
+        {
+          "table": "CoverageAssignment",
+          "key": "shift-2026-12-03-samira-patel-am"
+        },
+        {
+          "table": "CoverageAssignment",
+          "key": "shift-2026-12-03-samira-patel-relief"
+        },
+        {
+          "table": "CoverageAssignment",
+          "key": "shift-2026-12-03-samira-patel-pm"
+        },
+        {
+          "table": "CoverageBreak",
+          "key": "break-2026-12-03-marcus-lunch"
+        },
+        {
+          "table": "CoverageAssignment",
+          "key": "shift-2026-12-04-alex-morgan"
+        },
+        {
+          "table": "CoverageAssignment",
+          "key": "shift-2026-12-04-priya-shah"
+        },
+        {
+          "table": "CoverageAssignment",
+          "key": "shift-2026-12-04-jamie-lee"
+        },
+        {
+          "table": "CoverageTeam",
+          "key": "shift-2026-12-04-jamie-lee"
+        },
+        {
+          "table": "CoverageAssignment",
+          "key": "shift-2026-12-04-elena-vasquez"
+        },
+        {
+          "table": "CoverageTeam",
+          "key": "shift-2026-12-04-elena-vasquez"
+        },
+        {
+          "table": "CoverageAssignment",
+          "key": "shift-2026-12-04-taylor-reed"
+        },
+        {
+          "table": "CoverageAssignment",
+          "key": "shift-2026-12-04-marcus-chen"
+        },
+        {
+          "table": "CoverageAssignment",
+          "key": "shift-2026-12-04-rachel-bennett"
+        },
+        {
+          "table": "CoverageAssignment",
+          "key": "shift-2026-12-04-melissa-grant"
+        },
+        {
+          "table": "CoverageAssignment",
+          "key": "shift-2026-12-04-owen-price"
+        },
+        {
+          "table": "CoverageAssignment",
+          "key": "shift-2026-12-04-samira-patel-am"
+        },
+        {
+          "table": "CoverageAssignment",
+          "key": "shift-2026-12-04-samira-patel-relief"
+        },
+        {
+          "table": "CoverageAssignment",
+          "key": "shift-2026-12-04-samira-patel-pm"
+        },
+        {
+          "table": "CoverageBreak",
+          "key": "break-2026-12-04-marcus-lunch"
+        },
+        {
+          "table": "RosterPublication",
+          "key": "week-2026-11-30"
+        },
+        {
+          "table": "StaffRoster",
+          "key": "week-2026-12-07"
+        },
+        {
+          "table": "CoverageAssignment",
+          "key": "shift-2026-12-07-alex-morgan"
+        },
+        {
+          "table": "CoverageAssignment",
+          "key": "shift-2026-12-07-priya-shah"
+        },
+        {
+          "table": "CoverageAssignment",
+          "key": "shift-2026-12-07-jamie-lee"
+        },
+        {
+          "table": "CoverageTeam",
+          "key": "shift-2026-12-07-jamie-lee"
+        },
+        {
+          "table": "CoverageAssignment",
+          "key": "shift-2026-12-07-elena-vasquez"
+        },
+        {
+          "table": "CoverageTeam",
+          "key": "shift-2026-12-07-elena-vasquez"
+        },
+        {
+          "table": "CoverageAssignment",
+          "key": "shift-2026-12-07-taylor-reed"
+        },
+        {
+          "table": "CoverageAssignment",
+          "key": "shift-2026-12-07-marcus-chen"
+        },
+        {
+          "table": "CoverageAssignment",
+          "key": "shift-2026-12-07-rachel-bennett"
+        },
+        {
+          "table": "CoverageAssignment",
+          "key": "shift-2026-12-07-melissa-grant"
+        },
+        {
+          "table": "CoverageAssignment",
+          "key": "shift-2026-12-07-owen-price"
+        },
+        {
+          "table": "CoverageAssignment",
+          "key": "shift-2026-12-07-samira-patel-am"
+        },
+        {
+          "table": "CoverageAssignment",
+          "key": "shift-2026-12-07-samira-patel-relief"
+        },
+        {
+          "table": "CoverageAssignment",
+          "key": "shift-2026-12-07-samira-patel-pm"
+        },
+        {
+          "table": "CoverageBreak",
+          "key": "break-2026-12-07-marcus-lunch"
+        },
+        {
+          "table": "CoverageAssignment",
+          "key": "shift-2026-12-08-alex-morgan"
+        },
+        {
+          "table": "CoverageAssignment",
+          "key": "shift-2026-12-08-priya-shah"
+        },
+        {
+          "table": "CoverageAssignment",
+          "key": "shift-2026-12-08-jamie-lee"
+        },
+        {
+          "table": "CoverageTeam",
+          "key": "shift-2026-12-08-jamie-lee"
+        },
+        {
+          "table": "CoverageAssignment",
+          "key": "shift-2026-12-08-elena-vasquez"
+        },
+        {
+          "table": "CoverageTeam",
+          "key": "shift-2026-12-08-elena-vasquez"
+        },
+        {
+          "table": "CoverageAssignment",
+          "key": "shift-2026-12-08-taylor-reed"
+        },
+        {
+          "table": "CoverageAssignment",
+          "key": "shift-2026-12-08-marcus-chen"
+        },
+        {
+          "table": "CoverageAssignment",
+          "key": "shift-2026-12-08-rachel-bennett"
+        },
+        {
+          "table": "CoverageAssignment",
+          "key": "shift-2026-12-08-melissa-grant"
+        },
+        {
+          "table": "CoverageAssignment",
+          "key": "shift-2026-12-08-owen-price"
+        },
+        {
+          "table": "CoverageAssignment",
+          "key": "shift-2026-12-08-samira-patel-am"
+        },
+        {
+          "table": "CoverageAssignment",
+          "key": "shift-2026-12-08-samira-patel-relief"
+        },
+        {
+          "table": "CoverageAssignment",
+          "key": "shift-2026-12-08-samira-patel-pm"
+        },
+        {
+          "table": "CoverageBreak",
+          "key": "break-2026-12-08-marcus-lunch"
+        },
+        {
+          "table": "CoverageAssignment",
+          "key": "shift-2026-12-09-alex-morgan"
+        },
+        {
+          "table": "CoverageAssignment",
+          "key": "shift-2026-12-09-priya-shah"
+        },
+        {
+          "table": "CoverageAssignment",
+          "key": "shift-2026-12-09-jamie-lee"
+        },
+        {
+          "table": "CoverageTeam",
+          "key": "shift-2026-12-09-jamie-lee"
+        },
+        {
+          "table": "CoverageAssignment",
+          "key": "shift-2026-12-09-elena-vasquez"
+        },
+        {
+          "table": "CoverageTeam",
+          "key": "shift-2026-12-09-elena-vasquez"
+        },
+        {
+          "table": "CoverageAssignment",
+          "key": "shift-2026-12-09-taylor-reed"
+        },
+        {
+          "table": "CoverageAssignment",
+          "key": "shift-2026-12-09-marcus-chen"
+        },
+        {
+          "table": "CoverageAssignment",
+          "key": "shift-2026-12-09-rachel-bennett"
+        },
+        {
+          "table": "CoverageAssignment",
+          "key": "shift-2026-12-09-melissa-grant"
+        },
+        {
+          "table": "CoverageAssignment",
+          "key": "shift-2026-12-09-owen-price"
+        },
+        {
+          "table": "CoverageAssignment",
+          "key": "shift-2026-12-09-samira-patel-am"
+        },
+        {
+          "table": "CoverageAssignment",
+          "key": "shift-2026-12-09-samira-patel-relief"
+        },
+        {
+          "table": "CoverageAssignment",
+          "key": "shift-2026-12-09-samira-patel-pm"
+        },
+        {
+          "table": "CoverageBreak",
+          "key": "break-2026-12-09-marcus-lunch"
+        },
+        {
+          "table": "CoverageAssignment",
+          "key": "shift-2026-12-10-alex-morgan"
+        },
+        {
+          "table": "CoverageAssignment",
+          "key": "shift-2026-12-10-priya-shah"
+        },
+        {
+          "table": "CoverageAssignment",
+          "key": "shift-2026-12-10-jamie-lee"
+        },
+        {
+          "table": "CoverageTeam",
+          "key": "shift-2026-12-10-jamie-lee"
+        },
+        {
+          "table": "CoverageAssignment",
+          "key": "shift-2026-12-10-elena-vasquez"
+        },
+        {
+          "table": "CoverageTeam",
+          "key": "shift-2026-12-10-elena-vasquez"
+        },
+        {
+          "table": "CoverageAssignment",
+          "key": "shift-2026-12-10-taylor-reed"
+        },
+        {
+          "table": "CoverageAssignment",
+          "key": "shift-2026-12-10-marcus-chen"
+        },
+        {
+          "table": "CoverageAssignment",
+          "key": "shift-2026-12-10-rachel-bennett"
+        },
+        {
+          "table": "CoverageAssignment",
+          "key": "shift-2026-12-10-melissa-grant"
+        },
+        {
+          "table": "CoverageAssignment",
+          "key": "shift-2026-12-10-owen-price"
+        },
+        {
+          "table": "CoverageAssignment",
+          "key": "shift-2026-12-10-samira-patel-am"
+        },
+        {
+          "table": "CoverageAssignment",
+          "key": "shift-2026-12-10-samira-patel-relief"
+        },
+        {
+          "table": "CoverageAssignment",
+          "key": "shift-2026-12-10-samira-patel-pm"
+        },
+        {
+          "table": "CoverageBreak",
+          "key": "break-2026-12-10-marcus-lunch"
+        },
+        {
+          "table": "CoverageAssignment",
+          "key": "shift-2026-12-11-alex-morgan"
+        },
+        {
+          "table": "CoverageAssignment",
+          "key": "shift-2026-12-11-priya-shah"
+        },
+        {
+          "table": "CoverageAssignment",
+          "key": "shift-2026-12-11-jamie-lee"
+        },
+        {
+          "table": "CoverageTeam",
+          "key": "shift-2026-12-11-jamie-lee"
+        },
+        {
+          "table": "CoverageAssignment",
+          "key": "shift-2026-12-11-taylor-reed"
+        },
+        {
+          "table": "CoverageAssignment",
+          "key": "shift-2026-12-11-marcus-chen"
+        },
+        {
+          "table": "CoverageAssignment",
+          "key": "shift-2026-12-11-rachel-bennett"
+        },
+        {
+          "table": "CoverageAssignment",
+          "key": "shift-2026-12-11-melissa-grant"
+        },
+        {
+          "table": "CoverageAssignment",
+          "key": "shift-2026-12-11-owen-price"
+        },
+        {
+          "table": "CoverageAssignment",
+          "key": "shift-2026-12-11-samira-patel-am"
+        },
+        {
+          "table": "CoverageAssignment",
+          "key": "shift-2026-12-11-samira-patel-relief"
+        },
+        {
+          "table": "CoverageAssignment",
+          "key": "shift-2026-12-11-samira-patel-pm"
+        },
+        {
+          "table": "CoverageBreak",
+          "key": "break-2026-12-11-marcus-lunch"
+        },
+        {
+          "table": "RosterPublication",
+          "key": "week-2026-12-07"
+        },
+        {
+          "table": "StaffLeave",
+          "key": "elena-leave"
+        },
+        {
+          "table": "StaffAvailability",
+          "key": "samira-part-time"
+        },
+        {
+          "table": "ShiftTemplate",
+          "key": "optometrist"
+        },
+        {
+          "table": "ShiftTemplate",
+          "key": "pretesting"
+        },
+        {
+          "table": "ShiftTemplate",
+          "key": "reception"
+        },
+        {
+          "table": "ShiftTemplate",
+          "key": "optical"
+        },
+        {
+          "table": "ShiftTemplate",
+          "key": "administration"
+        },
+        {
+          "table": "ShiftTemplate",
+          "key": "billing"
+        },
+        {
+          "table": "CoverageTarget",
+          "key": "boise-1-reception"
+        },
+        {
+          "table": "CoverageTarget",
+          "key": "boise-1-pretesting"
+        },
+        {
+          "table": "CoverageTarget",
+          "key": "boise-2-reception"
+        },
+        {
+          "table": "CoverageTarget",
+          "key": "boise-2-pretesting"
+        },
+        {
+          "table": "CoverageTarget",
+          "key": "boise-3-reception"
+        },
+        {
+          "table": "CoverageTarget",
+          "key": "boise-3-pretesting"
+        },
+        {
+          "table": "CoverageTarget",
+          "key": "boise-4-reception"
+        },
+        {
+          "table": "CoverageTarget",
+          "key": "boise-4-pretesting"
+        },
+        {
+          "table": "CoverageTarget",
+          "key": "boise-5-reception"
+        },
+        {
+          "table": "CoverageTarget",
+          "key": "boise-5-pretesting"
+        },
+        {
+          "table": "CoverageTarget",
+          "key": "meridian-1-reception"
+        },
+        {
+          "table": "CoverageTarget",
+          "key": "meridian-1-pretesting"
+        },
+        {
+          "table": "CoverageTarget",
+          "key": "meridian-2-reception"
+        },
+        {
+          "table": "CoverageTarget",
+          "key": "meridian-2-pretesting"
+        },
+        {
+          "table": "CoverageTarget",
+          "key": "meridian-3-reception"
+        },
+        {
+          "table": "CoverageTarget",
+          "key": "meridian-3-pretesting"
+        },
+        {
+          "table": "CoverageTarget",
+          "key": "meridian-4-reception"
+        },
+        {
+          "table": "CoverageTarget",
+          "key": "meridian-4-pretesting"
+        },
+        {
+          "table": "CoverageTarget",
+          "key": "meridian-5-reception"
+        },
+        {
+          "table": "CoverageTarget",
+          "key": "meridian-5-pretesting"
+        }
+      ]
+    },
+    {
+      "key": "foundation-provenance",
+      "phase": "16.1B",
+      "dependsOn": ["calendar-foundation", "staff-planning"],
+      "recordKeys": [
+        {
+          "table": "AuditEvent",
+          "key": "meadow-load"
+        },
+        {
+          "table": "AuditEvent",
+          "key": "river-load"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "stafffunction-optometrist"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "stafffunction-pretesting"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "stafffunction-reception"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "stafffunction-optical"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "stafffunction-administration"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "stafffunction-billing"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "staffprofile-alex-morgan"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "staffprofile-priya-shah"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "staffprofile-jamie-lee"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "staffprofile-elena-vasquez"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "staffprofile-taylor-reed"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "staffprofile-marcus-chen"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "staffprofile-rachel-bennett"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "staffprofile-melissa-grant"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "staffprofile-owen-price"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "staffprofile-samira-patel"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "staffroster-week-2026-11-30"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coverageassignment-shift-2026-11-30-alex-morgan"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coverageassignment-shift-2026-11-30-priya-shah"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coverageassignment-shift-2026-11-30-jamie-lee"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coverageteam-shift-2026-11-30-jamie-lee"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coverageassignment-shift-2026-11-30-elena-vasquez"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coverageteam-shift-2026-11-30-elena-vasquez"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coverageassignment-shift-2026-11-30-taylor-reed"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coverageassignment-shift-2026-11-30-marcus-chen"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coverageassignment-shift-2026-11-30-rachel-bennett"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coverageassignment-shift-2026-11-30-melissa-grant"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coverageassignment-shift-2026-11-30-owen-price"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coverageassignment-shift-2026-11-30-samira-patel-am"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coverageassignment-shift-2026-11-30-samira-patel-relief"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coverageassignment-shift-2026-11-30-samira-patel-pm"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coveragebreak-break-2026-11-30-marcus-lunch"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coverageassignment-shift-2026-12-01-alex-morgan"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coverageassignment-shift-2026-12-01-priya-shah"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coverageassignment-shift-2026-12-01-jamie-lee"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coverageteam-shift-2026-12-01-jamie-lee"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coverageassignment-shift-2026-12-01-elena-vasquez"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coverageteam-shift-2026-12-01-elena-vasquez"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coverageassignment-shift-2026-12-01-taylor-reed"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coverageassignment-shift-2026-12-01-marcus-chen"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coverageassignment-shift-2026-12-01-rachel-bennett"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coverageassignment-shift-2026-12-01-melissa-grant"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coverageassignment-shift-2026-12-01-owen-price"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coverageassignment-shift-2026-12-01-samira-patel-am"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coverageassignment-shift-2026-12-01-samira-patel-relief"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coverageassignment-shift-2026-12-01-samira-patel-pm"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coveragebreak-break-2026-12-01-marcus-lunch"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coverageassignment-shift-2026-12-02-alex-morgan"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coverageassignment-shift-2026-12-02-priya-shah"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coverageassignment-shift-2026-12-02-jamie-lee"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coverageteam-shift-2026-12-02-jamie-lee"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coverageassignment-shift-2026-12-02-elena-vasquez"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coverageteam-shift-2026-12-02-elena-vasquez"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coverageassignment-shift-2026-12-02-taylor-reed"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coverageassignment-shift-2026-12-02-marcus-chen"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coverageassignment-shift-2026-12-02-rachel-bennett"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coverageassignment-shift-2026-12-02-melissa-grant"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coverageassignment-shift-2026-12-02-owen-price"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coverageassignment-shift-2026-12-02-samira-patel-am"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coverageassignment-shift-2026-12-02-samira-patel-relief"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coverageassignment-shift-2026-12-02-samira-patel-pm"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coveragebreak-break-2026-12-02-marcus-lunch"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coverageassignment-shift-2026-12-03-alex-morgan"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coverageassignment-shift-2026-12-03-priya-shah"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coverageassignment-shift-2026-12-03-jamie-lee"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coverageteam-shift-2026-12-03-jamie-lee"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coverageassignment-shift-2026-12-03-elena-vasquez"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coverageteam-shift-2026-12-03-elena-vasquez"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coverageassignment-shift-2026-12-03-taylor-reed"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coverageassignment-shift-2026-12-03-marcus-chen"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coverageassignment-shift-2026-12-03-rachel-bennett"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coverageassignment-shift-2026-12-03-melissa-grant"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coverageassignment-shift-2026-12-03-owen-price"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coverageassignment-shift-2026-12-03-samira-patel-am"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coverageassignment-shift-2026-12-03-samira-patel-relief"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coverageassignment-shift-2026-12-03-samira-patel-pm"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coveragebreak-break-2026-12-03-marcus-lunch"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coverageassignment-shift-2026-12-04-alex-morgan"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coverageassignment-shift-2026-12-04-priya-shah"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coverageassignment-shift-2026-12-04-jamie-lee"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coverageteam-shift-2026-12-04-jamie-lee"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coverageassignment-shift-2026-12-04-elena-vasquez"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coverageteam-shift-2026-12-04-elena-vasquez"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coverageassignment-shift-2026-12-04-taylor-reed"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coverageassignment-shift-2026-12-04-marcus-chen"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coverageassignment-shift-2026-12-04-rachel-bennett"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coverageassignment-shift-2026-12-04-melissa-grant"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coverageassignment-shift-2026-12-04-owen-price"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coverageassignment-shift-2026-12-04-samira-patel-am"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coverageassignment-shift-2026-12-04-samira-patel-relief"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coverageassignment-shift-2026-12-04-samira-patel-pm"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coveragebreak-break-2026-12-04-marcus-lunch"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "staffroster-week-2026-12-07"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coverageassignment-shift-2026-12-07-alex-morgan"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coverageassignment-shift-2026-12-07-priya-shah"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coverageassignment-shift-2026-12-07-jamie-lee"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coverageteam-shift-2026-12-07-jamie-lee"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coverageassignment-shift-2026-12-07-elena-vasquez"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coverageteam-shift-2026-12-07-elena-vasquez"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coverageassignment-shift-2026-12-07-taylor-reed"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coverageassignment-shift-2026-12-07-marcus-chen"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coverageassignment-shift-2026-12-07-rachel-bennett"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coverageassignment-shift-2026-12-07-melissa-grant"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coverageassignment-shift-2026-12-07-owen-price"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coverageassignment-shift-2026-12-07-samira-patel-am"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coverageassignment-shift-2026-12-07-samira-patel-relief"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coverageassignment-shift-2026-12-07-samira-patel-pm"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coveragebreak-break-2026-12-07-marcus-lunch"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coverageassignment-shift-2026-12-08-alex-morgan"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coverageassignment-shift-2026-12-08-priya-shah"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coverageassignment-shift-2026-12-08-jamie-lee"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coverageteam-shift-2026-12-08-jamie-lee"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coverageassignment-shift-2026-12-08-elena-vasquez"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coverageteam-shift-2026-12-08-elena-vasquez"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coverageassignment-shift-2026-12-08-taylor-reed"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coverageassignment-shift-2026-12-08-marcus-chen"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coverageassignment-shift-2026-12-08-rachel-bennett"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coverageassignment-shift-2026-12-08-melissa-grant"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coverageassignment-shift-2026-12-08-owen-price"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coverageassignment-shift-2026-12-08-samira-patel-am"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coverageassignment-shift-2026-12-08-samira-patel-relief"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coverageassignment-shift-2026-12-08-samira-patel-pm"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coveragebreak-break-2026-12-08-marcus-lunch"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coverageassignment-shift-2026-12-09-alex-morgan"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coverageassignment-shift-2026-12-09-priya-shah"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coverageassignment-shift-2026-12-09-jamie-lee"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coverageteam-shift-2026-12-09-jamie-lee"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coverageassignment-shift-2026-12-09-elena-vasquez"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coverageteam-shift-2026-12-09-elena-vasquez"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coverageassignment-shift-2026-12-09-taylor-reed"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coverageassignment-shift-2026-12-09-marcus-chen"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coverageassignment-shift-2026-12-09-rachel-bennett"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coverageassignment-shift-2026-12-09-melissa-grant"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coverageassignment-shift-2026-12-09-owen-price"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coverageassignment-shift-2026-12-09-samira-patel-am"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coverageassignment-shift-2026-12-09-samira-patel-relief"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coverageassignment-shift-2026-12-09-samira-patel-pm"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coveragebreak-break-2026-12-09-marcus-lunch"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coverageassignment-shift-2026-12-10-alex-morgan"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coverageassignment-shift-2026-12-10-priya-shah"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coverageassignment-shift-2026-12-10-jamie-lee"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coverageteam-shift-2026-12-10-jamie-lee"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coverageassignment-shift-2026-12-10-elena-vasquez"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coverageteam-shift-2026-12-10-elena-vasquez"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coverageassignment-shift-2026-12-10-taylor-reed"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coverageassignment-shift-2026-12-10-marcus-chen"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coverageassignment-shift-2026-12-10-rachel-bennett"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coverageassignment-shift-2026-12-10-melissa-grant"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coverageassignment-shift-2026-12-10-owen-price"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coverageassignment-shift-2026-12-10-samira-patel-am"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coverageassignment-shift-2026-12-10-samira-patel-relief"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coverageassignment-shift-2026-12-10-samira-patel-pm"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coveragebreak-break-2026-12-10-marcus-lunch"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coverageassignment-shift-2026-12-11-alex-morgan"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coverageassignment-shift-2026-12-11-priya-shah"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coverageassignment-shift-2026-12-11-jamie-lee"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coverageteam-shift-2026-12-11-jamie-lee"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coverageassignment-shift-2026-12-11-taylor-reed"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coverageassignment-shift-2026-12-11-marcus-chen"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coverageassignment-shift-2026-12-11-rachel-bennett"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coverageassignment-shift-2026-12-11-melissa-grant"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coverageassignment-shift-2026-12-11-owen-price"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coverageassignment-shift-2026-12-11-samira-patel-am"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coverageassignment-shift-2026-12-11-samira-patel-relief"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coverageassignment-shift-2026-12-11-samira-patel-pm"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coveragebreak-break-2026-12-11-marcus-lunch"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "staffleave-elena-leave"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "staffavailability-samira-part-time"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "shifttemplate-optometrist"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "shifttemplate-pretesting"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "shifttemplate-reception"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "shifttemplate-optical"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "shifttemplate-administration"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "shifttemplate-billing"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coveragetarget-boise-1-reception"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coveragetarget-boise-1-pretesting"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coveragetarget-boise-2-reception"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coveragetarget-boise-2-pretesting"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coveragetarget-boise-3-reception"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coveragetarget-boise-3-pretesting"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coveragetarget-boise-4-reception"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coveragetarget-boise-4-pretesting"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coveragetarget-boise-5-reception"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coveragetarget-boise-5-pretesting"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coveragetarget-meridian-1-reception"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coveragetarget-meridian-1-pretesting"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coveragetarget-meridian-2-reception"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coveragetarget-meridian-2-pretesting"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coveragetarget-meridian-3-reception"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coveragetarget-meridian-3-pretesting"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coveragetarget-meridian-4-reception"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coveragetarget-meridian-4-pretesting"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coveragetarget-meridian-5-reception"
+        },
+        {
+          "table": "StaffingEvent",
+          "key": "coveragetarget-meridian-5-pretesting"
+        }
+      ]
+    },
+    {
+      "key": "optical-catalog",
+      "phase": "16.1C",
+      "dependsOn": ["practice-foundation", "staff-roster"],
+      "recordKeys": [
+        {
+          "table": "InventoryItem",
+          "key": "catalog-reservation"
+        }
+      ]
+    },
+    {
+      "key": "longitudinal-stories",
+      "phase": "16.1D",
+      "dependsOn": ["patient-roster", "staff-roster", "optical-catalog"],
+      "recordKeys": [
+        {
+          "table": "Encounter",
+          "key": "emma-current-visit"
+        }
+      ]
+    },
+    {
+      "key": "connected-operations",
+      "phase": "16.1E",
+      "dependsOn": ["longitudinal-stories", "optical-catalog"],
+      "recordKeys": [
+        {
+          "table": "ReportRun",
+          "key": "source-backed-report-example"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "jnj-oasys",
+      "url": "https://www.jnjvisionpro.com/en-us/products/acuvue-oasys-1-day-hydraluxe/",
+      "verifiedOn": "2026-12-02",
+      "scope": "Family identity only; variant attributes require verification in 16.1C"
+    },
+    {
+      "id": "alcon-catalog",
+      "url": "https://www.myalcon.com/professional/contact-lenses/",
+      "verifiedOn": "2026-12-02",
+      "scope": "Family identity only; no stock/pricing or live vendor account"
+    },
+    {
+      "id": "coopervision-catalog",
+      "url": "https://coopervision.com/contact-lenses",
+      "verifiedOn": "2026-12-02",
+      "scope": "Family identity only; no full parameter matrix yet"
+    },
+    {
+      "id": "bausch-catalog",
+      "url": "https://ecp.bauschcontactlenses.com/faqs/",
+      "verifiedOn": "2026-12-02",
+      "scope": "Family identity only"
+    },
+    {
+      "id": "rayban-clubmaster",
+      "url": "https://www.ray-ban.com/usa/eyeglasses/RX5154clubmaster%2Boptics-dark%2Bhavana/8053672195781",
+      "verifiedOn": "2026-12-02",
+      "scope": "Referenced model/variant; internal costs and stock remain fictional"
+    },
+    {
+      "id": "oakley-airdrop",
+      "url": "https://www.oakley.com/en-us/product/W0OX8046?variant=888392602596",
+      "verifiedOn": "2026-12-02",
+      "scope": "Referenced model/variant; further frame models require verification"
+    }
+  ],
+  "chronology": {
+    "globalClockOverride": false,
+    "rewriteExistingHistory": false,
+    "actualLoadAuditTime": true
+  },
+  "foundationFingerprint": "ba2c374f27c70c068e9757dcb60a2e89dda9fecac29d5efae4988a693f668b50"
+}

@@ -1,0 +1,26 @@
+-- Native revision timestamps predate UTC normalization; verify actual transaction provenance instead.
+CREATE OR REPLACE FUNCTION recall_revision_guard() RETURNS trigger LANGUAGE plpgsql SECURITY DEFINER SET search_path=public,pg_temp AS $$ DECLARE old "RecallRevision";s "RecallClinicalSource";a "Appointment";BEGIN
+ IF NOT recall_staff(NEW."practiceId",'write') OR NEW."actorId"<>current_setting('app.recall_actor',true) THEN RAISE EXCEPTION 'Scheduling staff required';END IF;
+ -- All recall and native booking mutations take the schedule lock before patient locks.
+ PERFORM pg_advisory_xact_lock(hashtext(NEW."practiceId"||':schedule'));PERFORM 1 FROM "Patient" WHERE "practiceId"=NEW."practiceId" AND id=NEW."patientId" FOR UPDATE;
+ IF jsonb_typeof(NEW.preferences) IS DISTINCT FROM 'object' OR NEW.preferences-ARRAY['fromOn','throughOn','weekdays','start','end','duration','providerId','locationId','targetAppointmentId']<>'{}'::jsonb OR NOT(NEW.preferences ?& ARRAY['fromOn','throughOn','weekdays','start','end','duration','providerId','locationId','targetAppointmentId']) OR jsonb_typeof(NEW.preferences->'weekdays') IS DISTINCT FROM 'array' OR (NEW.preferences->>'duration')::integer NOT BETWEEN 10 AND 180 OR NEW.preferences->>'fromOn'>NEW.preferences->>'throughOn' OR NEW.preferences->>'start'>=NEW.preferences->>'end' OR jsonb_array_length(NEW.preferences->'weekdays') NOT BETWEEN 1 AND 7 THEN RAISE EXCEPTION 'Invalid availability preferences';END IF;
+ SELECT * INTO old FROM "RecallRevision" WHERE "practiceId"=NEW."practiceId" AND "recordId"=NEW."recordId" ORDER BY version DESC LIMIT 1;
+ IF NEW.version<>COALESCE(old.version,0)+1 OR (old.id IS NOT NULL AND (old."patientId"<>NEW."patientId" OR old.kind<>NEW.kind)) THEN RAISE EXCEPTION 'Recall entry version changed';END IF;
+ IF old.id IS NULL THEN IF NEW.action<>'CREATE' OR NEW.state<>'ACTIVE' OR (NEW.kind='RECALL' AND NOT recall_staff(NEW."practiceId",'publish')) THEN RAISE EXCEPTION 'Invalid scheduling handoff';END IF;
+ ELSE IF NEW.action='CREATE' THEN RAISE EXCEPTION 'Entry already exists';END IF;
+ IF NEW.action='UPDATE' AND (old.state<>'ACTIVE' OR NEW.state<>'ACTIVE') THEN RAISE EXCEPTION 'Only active entries can change preferences';END IF;
+ IF NEW.action='CLOSE' AND NEW.state<>'CLOSED' THEN RAISE EXCEPTION 'Close requires closed state';END IF;
+ IF NEW.action='REOPEN' AND (old.state='ACTIVE' OR NEW.state<>'ACTIVE') THEN RAISE EXCEPTION 'Reopen requires retained closed or booked evidence';END IF;
+ IF NEW.action='BOOK' AND (old.state<>'ACTIVE' OR NEW.state<>'BOOKED') THEN RAISE EXCEPTION 'Only active entries can be booked';END IF;
+ IF (NEW."sourceId" IS DISTINCT FROM old."sourceId" OR NEW."dueOn" IS DISTINCT FROM old."dueOn") AND NOT recall_staff(NEW."practiceId",'publish') THEN RAISE EXCEPTION 'Only clinicians can change recall source or due date';END IF;
+ END IF;
+ IF NEW.kind='RECALL' THEN SELECT * INTO s FROM "RecallClinicalSource" WHERE "practiceId"=NEW."practiceId" AND "patientId"=NEW."patientId" AND id=NEW."sourceId" AND "recordId"=NEW."recordId";IF s.id IS NULL OR NEW."dueOn"::text IS DISTINCT FROM s.snapshot->'payload'->>'followUpOn' THEN RAISE EXCEPTION 'Recall requires its exact clinical handoff date';END IF;
+ ELSE IF NEW."sourceId" IS NOT NULL OR NEW."dueOn" IS NOT NULL THEN RAISE EXCEPTION 'Waitlists do not create clinical recommendations';END IF;END IF;
+ IF NEW.action='REVIEW_SOURCE' AND (NOT recall_staff(NEW."practiceId",'publish') OR NEW.state<>old.state OR recall_source_status(NEW."practiceId",NEW."patientId",NEW."sourceId")<>'CURRENT') THEN RAISE EXCEPTION 'Current clinician source review required';END IF;
+ IF NEW.action='BOOK' THEN
+ SELECT * INTO a FROM "Appointment" WHERE "practiceId"=NEW."practiceId" AND "patientId"=NEW."patientId" AND id=NEW."appointmentId";
+ IF NOT EXISTS(SELECT FROM "AppointmentRevision" ar WHERE ar."practiceId"=NEW."practiceId" AND ar."appointmentId"=a.id AND ar.version=a.version AND ar."actorId"=NEW."actorId" AND ar.kind IN ('CREATED','RESCHEDULE','CONFIRMED') AND ar.xmin=(pg_current_xact_id()::xid)) THEN RAISE EXCEPTION 'Booking requires its atomic native appointment revision';END IF;
+ IF a.id IS NULL OR a.status<>'SCHEDULED'  OR a."startsAt"<clock_timestamp() OR NEW."appointmentSnapshot" IS DISTINCT FROM recall_appointment_snapshot(a) OR COALESCE(recall_source_status(NEW."practiceId",NEW."patientId",NEW."sourceId"),'') NOT IN ('CURRENT','NOT_LINKED') THEN RAISE EXCEPTION 'Booking requires a current matching appointment and clinical source';END IF;
+ ELSIF NEW."appointmentId" IS DISTINCT FROM old."appointmentId" OR NEW."appointmentSnapshot" IS DISTINCT FROM old."appointmentSnapshot" THEN RAISE EXCEPTION 'Appointment links change only through atomic booking';END IF;
+ IF NEW.action='BOOK' AND (NEW.preferences->>'targetAppointmentId'<>a.id OR (EXTRACT(EPOCH FROM a."endsAt"-a."startsAt")/60)::integer<>(NEW.preferences->>'duration')::integer OR (COALESCE(NEW.preferences->>'providerId','')<>'' AND NEW.preferences->>'providerId'<>a."providerId") OR (COALESCE(NEW.preferences->>'locationId','')<>'' AND NEW.preferences->>'locationId'<>a."locationId")) THEN RAISE EXCEPTION 'Booked appointment must match reviewed duration and provider/location preferences';END IF;
+ RETURN NEW;END $$;

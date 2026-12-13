@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "packId": "meadow-connected-operations",
+  "packVersion": "1.0.0",
+  "phase": "16.1E",
+  "authorship": "AUTOMATED_FICTIONAL",
+  "environment": "LOCAL_SIMULATION",
+  "workflowVersion": 1,
+  "patients": [
+    "emma-wilson",
+    "james-carter",
+    "sophia-chen",
+    "oliver-brooks",
+    "ava-patel",
+    "lucas-rivera",
+    "mia-anderson",
+    "grace-thompson",
+    "liam-parker",
+    "robert-ellis",
+    "benjamin-ortiz",
+    "nora-bennett"
+  ],
+  "controls": {
+    "externalDelivery": false,
+    "realMoneyMovement": false,
+    "backdateAuditOrPostings": false,
+    "overwriteStaffEdits": false
+  },
+  "stories": [
+    "Optical quotes, lab work, pickup and exact-stock return",
+    "Patient receipts, credit, adjustment and receipt correction",
+    "Fictional coverage and provider-neutral eligibility/claims/remittance simulation",
+    "Independent approval of missing-shift corrections, 40-hour overtime, PTO/sick/holiday designations",
+    "Adult intake proposals, explicit fictional portal publication and nonurgent conversation",
+    "Clinician-released recall with recorded phone contact and waiting-list work",
+    "Source-backed accounting, valuation, prior-period exception snapshot and role-owned saved reports"
+  ],
+  "workflowFingerprint": "07e4719fa9a2c93f285e541a740f0a882799b06f7a0f95d909897f737514898e"
+}

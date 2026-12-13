@@ -1,0 +1,3325 @@
+{
+  "schemaVersion": 1,
+  "packId": "iris-optical-catalog",
+  "packVersion": "1.0.0",
+  "phase": "16.1C",
+  "market": "US",
+  "verifiedOn": "2026-12-02",
+  "pricing": "FICTIONAL_USD_ASSUMPTIONS",
+  "sources": [
+    {
+      "id": "acuvue-oasys",
+      "url": "https://www.jnjvisionpro.com/en-us/products/acuvue-oasys-1-day-hydraluxe/",
+      "scope": "Sphere BC, DIA, powers and 90-pack",
+      "checkedOn": "2026-12-02"
+    },
+    {
+      "id": "acuvue-moist",
+      "url": "https://www.jnjvisionpro.com/en-us/products/1-day-acuvue-moist/",
+      "scope": "Sphere BC, DIA, powers and 90-pack",
+      "checkedOn": "2026-12-02"
+    },
+    {
+      "id": "dailies-total1",
+      "url": "https://www.myalcon.com/professional/contact-lenses/daily/dailies-total1/",
+      "scope": "Sphere parameters; 90 retail / 5 trial lenses per pack",
+      "checkedOn": "2026-12-02"
+    },
+    {
+      "id": "precision1",
+      "url": "https://www.myalcon.com/professional/contact-lenses/daily/precision1/",
+      "scope": "Sphere parameters; 90 retail / 5 trial lenses per pack",
+      "checkedOn": "2026-12-02"
+    },
+    {
+      "id": "total30",
+      "url": "https://www.myalcon.com/professional/contact-lenses/monthly/total30/",
+      "scope": "Sphere parameters; 6 retail / 1 trial lens per pack",
+      "checkedOn": "2026-12-02"
+    },
+    {
+      "id": "cooper-guide",
+      "url": "https://coopervision.com/sites/coopervision.com/files/media-document/coopervision-product-reference-guide-122025.pdf",
+      "scope": "2026 US guide pp.2\u20134: selected sphere/toric parameters and retail/trial pack sizes",
+      "checkedOn": "2026-12-02"
+    },
+    {
+      "id": "bausch-parameters",
+      "url": "https://ecp.bauschcontactlenses.com/products/parameters/",
+      "scope": "US spherical BC, DIA and power ranges",
+      "checkedOn": "2026-12-02"
+    },
+    {
+      "id": "bausch-packaging",
+      "url": "https://pi.bausch.com/globalassets/visioncare/enterprise-sales-aid/bnl-loyalty-pricing-program.pdf",
+      "scope": "Historical US pack sizes only; no price values imported; dated Feb2025\u2013Jan2026",
+      "checkedOn": "2026-12-02"
+    },
+    {
+      "id": "rayban-assortment",
+      "url": "https://visionsourceshowcase.luxottica.com/wp-content/uploads/Ray-Ban_N1_Ideal_Assortment_120_Icons_A4_Dec_2024.pdf",
+      "scope": "Currently linked brand-guide reference; Dec2024 assortment pp.1\u20133: model, color code/name and eye size only; not current availability",
+      "checkedOn": "2026-12-02"
+    },
+    {
+      "id": "oakley-assortment",
+      "url": "https://visionsourceshowcase.luxottica.com/wp-content/uploads/Oakley-AlwaysAvailable-RX-Jan2026-Digital-1.pdf",
+      "scope": "Jan2026 US RX sheet p.1: exact selected printed model/color/eye-size variants; no availability or UPC import",
+      "checkedOn": "2026-12-02"
+    }
+  ],
+  "items": [
+    {
+      "key": "ao1d-m1",
+      "category": "CONTACT_LENSES",
+      "manufacturer": "Johnson & Johnson Vision",
+      "model": "ACUVUE OASYS 1-Day with HydraLuxe",
+      "parameters": {
+        "sphere": -1,
+        "baseCurve": 8.5,
+        "diameter": 14.3,
+        "cylinder": null,
+        "axis": null,
+        "lensesPerPack": 90,
+        "purpose": "RETAIL"
+      },
+      "sourceIds": ["acuvue-oasys"],
+      "costMinor": 4800,
+      "retailMinor": 8900,
+      "sku": "MV-CL-0001"
+    },
+    {
+      "key": "ao1d-m1p5",
+      "category": "CONTACT_LENSES",
+      "manufacturer": "Johnson & Johnson Vision",
+      "model": "ACUVUE OASYS 1-Day with HydraLuxe",
+      "parameters": {
+        "sphere": -1.5,
+        "baseCurve": 8.5,
+        "diameter": 14.3,
+        "cylinder": null,
+        "axis": null,
+        "lensesPerPack": 90,
+        "purpose": "RETAIL"
+      },
+      "sourceIds": ["acuvue-oasys"],
+      "costMinor": 4800,
+      "retailMinor": 8900,
+      "sku": "MV-CL-0002"
+    },
+    {
+      "key": "ao1d-m2",
+      "category": "CONTACT_LENSES",
+      "manufacturer": "Johnson & Johnson Vision",
+      "model": "ACUVUE OASYS 1-Day with HydraLuxe",
+      "parameters": {
+        "sphere": -2,
+        "baseCurve": 8.5,
+        "diameter": 14.3,
+        "cylinder": null,
+        "axis": null,
+        "lensesPerPack": 90,
+        "purpose": "RETAIL"
+      },
+      "sourceIds": ["acuvue-oasys"],
+      "costMinor": 4800,
+      "retailMinor": 8900,
+      "sku": "MV-CL-0003"
+    },
+    {
+      "key": "ao1d-m2p5",
+      "category": "CONTACT_LENSES",
+      "manufacturer": "Johnson & Johnson Vision",
+      "model": "ACUVUE OASYS 1-Day with HydraLuxe",
+      "parameters": {
+        "sphere": -2.5,
+        "baseCurve": 8.5,
+        "diameter": 14.3,
+        "cylinder": null,
+        "axis": null,
+        "lensesPerPack": 90,
+        "purpose": "RETAIL"
+      },
+      "sourceIds": ["acuvue-oasys"],
+      "costMinor": 4800,
+      "retailMinor": 8900,
+      "sku": "MV-CL-0004"
+    },
+    {
+      "key": "ao1d-m3",
+      "category": "CONTACT_LENSES",
+      "manufacturer": "Johnson & Johnson Vision",
+      "model": "ACUVUE OASYS 1-Day with HydraLuxe",
+      "parameters": {
+        "sphere": -3,
+        "baseCurve": 8.5,
+        "diameter": 14.3,
+        "cylinder": null,
+        "axis": null,
+        "lensesPerPack": 90,
+        "purpose": "RETAIL"
+      },
+      "sourceIds": ["acuvue-oasys"],
+      "costMinor": 4800,
+      "retailMinor": 8900,
+      "sku": "MV-CL-0005"
+    },
+    {
+      "key": "ao1d-1",
+      "category": "CONTACT_LENSES",
+      "manufacturer": "Johnson & Johnson Vision",
+      "model": "ACUVUE OASYS 1-Day with HydraLuxe",
+      "parameters": {
+        "sphere": 1,
+        "baseCurve": 8.5,
+        "diameter": 14.3,
+        "cylinder": null,
+        "axis": null,
+        "lensesPerPack": 90,
+        "purpose": "RETAIL"
+      },
+      "sourceIds": ["acuvue-oasys"],
+      "costMinor": 4800,
+      "retailMinor": 8900,
+      "sku": "MV-CL-0006"
+    },
+    {
+      "key": "moist-m1",
+      "category": "CONTACT_LENSES",
+      "manufacturer": "Johnson & Johnson Vision",
+      "model": "1-DAY ACUVUE MOIST",
+      "parameters": {
+        "sphere": -1,
+        "baseCurve": 8.5,
+        "diameter": 14.2,
+        "cylinder": null,
+        "axis": null,
+        "lensesPerPack": 90,
+        "purpose": "RETAIL"
+      },
+      "sourceIds": ["acuvue-moist"],
+      "costMinor": 4800,
+      "retailMinor": 8900,
+      "sku": "MV-CL-0007"
+    },
+    {
+      "key": "moist-m1p5",
+      "category": "CONTACT_LENSES",
+      "manufacturer": "Johnson & Johnson Vision",
+      "model": "1-DAY ACUVUE MOIST",
+      "parameters": {
+        "sphere": -1.5,
+        "baseCurve": 8.5,
+        "diameter": 14.2,
+        "cylinder": null,
+        "axis": null,
+        "lensesPerPack": 90,
+        "purpose": "RETAIL"
+      },
+      "sourceIds": ["acuvue-moist"],
+      "costMinor": 4800,
+      "retailMinor": 8900,
+      "sku": "MV-CL-0008"
+    },
+    {
+      "key": "moist-m2",
+      "category": "CONTACT_LENSES",
+      "manufacturer": "Johnson & Johnson Vision",
+      "model": "1-DAY ACUVUE MOIST",
+      "parameters": {
+        "sphere": -2,
+        "baseCurve": 8.5,
+        "diameter": 14.2,
+        "cylinder": null,
+        "axis": null,
+        "lensesPerPack": 90,
+        "purpose": "RETAIL"
+      },
+      "sourceIds": ["acuvue-moist"],
+      "costMinor": 4800,
+      "retailMinor": 8900,
+      "sku": "MV-CL-0009"
+    },
+    {
+      "key": "moist-m2p5",
+      "category": "CONTACT_LENSES",
+      "manufacturer": "Johnson & Johnson Vision",
+      "model": "1-DAY ACUVUE MOIST",
+      "parameters": {
+        "sphere": -2.5,
+        "baseCurve": 8.5,
+        "diameter": 14.2,
+        "cylinder": null,
+        "axis": null,
+        "lensesPerPack": 90,
+        "purpose": "RETAIL"
+      },
+      "sourceIds": ["acuvue-moist"],
+      "costMinor": 4800,
+      "retailMinor": 8900,
+      "sku": "MV-CL-0010"
+    },
+    {
+      "key": "moist-m3",
+      "category": "CONTACT_LENSES",
+      "manufacturer": "Johnson & Johnson Vision",
+      "model": "1-DAY ACUVUE MOIST",
+      "parameters": {
+        "sphere": -3,
+        "baseCurve": 8.5,
+        "diameter": 14.2,
+        "cylinder": null,
+        "axis": null,
+        "lensesPerPack": 90,
+        "purpose": "RETAIL"
+      },
+      "sourceIds": ["acuvue-moist"],
+      "costMinor": 4800,
+      "retailMinor": 8900,
+      "sku": "MV-CL-0011"
+    },
+    {
+      "key": "moist-1",
+      "category": "CONTACT_LENSES",
+      "manufacturer": "Johnson & Johnson Vision",
+      "model": "1-DAY ACUVUE MOIST",
+      "parameters": {
+        "sphere": 1,
+        "baseCurve": 8.5,
+        "diameter": 14.2,
+        "cylinder": null,
+        "axis": null,
+        "lensesPerPack": 90,
+        "purpose": "RETAIL"
+      },
+      "sourceIds": ["acuvue-moist"],
+      "costMinor": 4800,
+      "retailMinor": 8900,
+      "sku": "MV-CL-0012"
+    },
+    {
+      "key": "dt1-m1",
+      "category": "CONTACT_LENSES",
+      "manufacturer": "Alcon",
+      "model": "DAILIES TOTAL1",
+      "parameters": {
+        "sphere": -1,
+        "baseCurve": 8.5,
+        "diameter": 14.1,
+        "cylinder": null,
+        "axis": null,
+        "lensesPerPack": 90,
+        "purpose": "RETAIL"
+      },
+      "sourceIds": ["dailies-total1"],
+      "costMinor": 4800,
+      "retailMinor": 8900,
+      "sku": "MV-CL-0013"
+    },
+    {
+      "key": "dt1-m1p5",
+      "category": "CONTACT_LENSES",
+      "manufacturer": "Alcon",
+      "model": "DAILIES TOTAL1",
+      "parameters": {
+        "sphere": -1.5,
+        "baseCurve": 8.5,
+        "diameter": 14.1,
+        "cylinder": null,
+        "axis": null,
+        "lensesPerPack": 90,
+        "purpose": "RETAIL"
+      },
+      "sourceIds": ["dailies-total1"],
+      "costMinor": 4800,
+      "retailMinor": 8900,
+      "sku": "MV-CL-0014"
+    },
+    {
+      "key": "dt1-m2",
+      "category": "CONTACT_LENSES",
+      "manufacturer": "Alcon",
+      "model": "DAILIES TOTAL1",
+      "parameters": {
+        "sphere": -2,
+        "baseCurve": 8.5,
+        "diameter": 14.1,
+        "cylinder": null,
+        "axis": null,
+        "lensesPerPack": 90,
+        "purpose": "RETAIL"
+      },
+      "sourceIds": ["dailies-total1"],
+      "costMinor": 4800,
+      "retailMinor": 8900,
+      "sku": "MV-CL-0015"
+    },
+    {
+      "key": "dt1-m2p5",
+      "category": "CONTACT_LENSES",
+      "manufacturer": "Alcon",
+      "model": "DAILIES TOTAL1",
+      "parameters": {
+        "sphere": -2.5,
+        "baseCurve": 8.5,
+        "diameter": 14.1,
+        "cylinder": null,
+        "axis": null,
+        "lensesPerPack": 90,
+        "purpose": "RETAIL"
+      },
+      "sourceIds": ["dailies-total1"],
+      "costMinor": 4800,
+      "retailMinor": 8900,
+      "sku": "MV-CL-0016"
+    },
+    {
+      "key": "dt1-m3",
+      "category": "CONTACT_LENSES",
+      "manufacturer": "Alcon",
+      "model": "DAILIES TOTAL1",
+      "parameters": {
+        "sphere": -3,
+        "baseCurve": 8.5,
+        "diameter": 14.1,
+        "cylinder": null,
+        "axis": null,
+        "lensesPerPack": 90,
+        "purpose": "RETAIL"
+      },
+      "sourceIds": ["dailies-total1"],
+      "costMinor": 4800,
+      "retailMinor": 8900,
+      "sku": "MV-CL-0017"
+    },
+    {
+      "key": "dt1-1",
+      "category": "CONTACT_LENSES",
+      "manufacturer": "Alcon",
+      "model": "DAILIES TOTAL1",
+      "parameters": {
+        "sphere": 1,
+        "baseCurve": 8.5,
+        "diameter": 14.1,
+        "cylinder": null,
+        "axis": null,
+        "lensesPerPack": 90,
+        "purpose": "RETAIL"
+      },
+      "sourceIds": ["dailies-total1"],
+      "costMinor": 4800,
+      "retailMinor": 8900,
+      "sku": "MV-CL-0018"
+    },
+    {
+      "key": "dt1-trial-m1",
+      "category": "CONTACT_LENSES",
+      "manufacturer": "Alcon",
+      "model": "DAILIES TOTAL1",
+      "parameters": {
+        "sphere": -1,
+        "baseCurve": 8.5,
+        "diameter": 14.1,
+        "cylinder": null,
+        "axis": null,
+        "lensesPerPack": 5,
+        "purpose": "TRIAL"
+      },
+      "sourceIds": ["dailies-total1"],
+      "costMinor": 0,
+      "retailMinor": null,
+      "sku": "MV-CL-0019"
+    },
+    {
+      "key": "dt1-trial-m1p5",
+      "category": "CONTACT_LENSES",
+      "manufacturer": "Alcon",
+      "model": "DAILIES TOTAL1",
+      "parameters": {
+        "sphere": -1.5,
+        "baseCurve": 8.5,
+        "diameter": 14.1,
+        "cylinder": null,
+        "axis": null,
+        "lensesPerPack": 5,
+        "purpose": "TRIAL"
+      },
+      "sourceIds": ["dailies-total1"],
+      "costMinor": 0,
+      "retailMinor": null,
+      "sku": "MV-CL-0020"
+    },
+    {
+      "key": "dt1-trial-m2",
+      "category": "CONTACT_LENSES",
+      "manufacturer": "Alcon",
+      "model": "DAILIES TOTAL1",
+      "parameters": {
+        "sphere": -2,
+        "baseCurve": 8.5,
+        "diameter": 14.1,
+        "cylinder": null,
+        "axis": null,
+        "lensesPerPack": 5,
+        "purpose": "TRIAL"
+      },
+      "sourceIds": ["dailies-total1"],
+      "costMinor": 0,
+      "retailMinor": null,
+      "sku": "MV-CL-0021"
+    },
+    {
+      "key": "dt1-trial-m2p5",
+      "category": "CONTACT_LENSES",
+      "manufacturer": "Alcon",
+      "model": "DAILIES TOTAL1",
+      "parameters": {
+        "sphere": -2.5,
+        "baseCurve": 8.5,
+        "diameter": 14.1,
+        "cylinder": null,
+        "axis": null,
+        "lensesPerPack": 5,
+        "purpose": "TRIAL"
+      },
+      "sourceIds": ["dailies-total1"],
+      "costMinor": 0,
+      "retailMinor": null,
+      "sku": "MV-CL-0022"
+    },
+    {
+      "key": "p1-m1",
+      "category": "CONTACT_LENSES",
+      "manufacturer": "Alcon",
+      "model": "PRECISION1",
+      "parameters": {
+        "sphere": -1,
+        "baseCurve": 8.3,
+        "diameter": 14.2,
+        "cylinder": null,
+        "axis": null,
+        "lensesPerPack": 90,
+        "purpose": "RETAIL"
+      },
+      "sourceIds": ["precision1"],
+      "costMinor": 4800,
+      "retailMinor": 8900,
+      "sku": "MV-CL-0023"
+    },
+    {
+      "key": "p1-m1p5",
+      "category": "CONTACT_LENSES",
+      "manufacturer": "Alcon",
+      "model": "PRECISION1",
+      "parameters": {
+        "sphere": -1.5,
+        "baseCurve": 8.3,
+        "diameter": 14.2,
+        "cylinder": null,
+        "axis": null,
+        "lensesPerPack": 90,
+        "purpose": "RETAIL"
+      },
+      "sourceIds": ["precision1"],
+      "costMinor": 4800,
+      "retailMinor": 8900,
+      "sku": "MV-CL-0024"
+    },
+    {
+      "key": "p1-m2",
+      "category": "CONTACT_LENSES",
+      "manufacturer": "Alcon",
+      "model": "PRECISION1",
+      "parameters": {
+        "sphere": -2,
+        "baseCurve": 8.3,
+        "diameter": 14.2,
+        "cylinder": null,
+        "axis": null,
+        "lensesPerPack": 90,
+        "purpose": "RETAIL"
+      },
+      "sourceIds": ["precision1"],
+      "costMinor": 4800,
+      "retailMinor": 8900,
+      "sku": "MV-CL-0025"
+    },
+    {
+      "key": "p1-m2p5",
+      "category": "CONTACT_LENSES",
+      "manufacturer": "Alcon",
+      "model": "PRECISION1",
+      "parameters": {
+        "sphere": -2.5,
+        "baseCurve": 8.3,
+        "diameter": 14.2,
+        "cylinder": null,
+        "axis": null,
+        "lensesPerPack": 90,
+        "purpose": "RETAIL"
+      },
+      "sourceIds": ["precision1"],
+      "costMinor": 4800,
+      "retailMinor": 8900,
+      "sku": "MV-CL-0026"
+    },
+    {
+      "key": "p1-m3",
+      "category": "CONTACT_LENSES",
+      "manufacturer": "Alcon",
+      "model": "PRECISION1",
+      "parameters": {
+        "sphere": -3,
+        "baseCurve": 8.3,
+        "diameter": 14.2,
+        "cylinder": null,
+        "axis": null,
+        "lensesPerPack": 90,
+        "purpose": "RETAIL"
+      },
+      "sourceIds": ["precision1"],
+      "costMinor": 4800,
+      "retailMinor": 8900,
+      "sku": "MV-CL-0027"
+    },
+    {
+      "key": "p1-1",
+      "category": "CONTACT_LENSES",
+      "manufacturer": "Alcon",
+      "model": "PRECISION1",
+      "parameters": {
+        "sphere": 1,
+        "baseCurve": 8.3,
+        "diameter": 14.2,
+        "cylinder": null,
+        "axis": null,
+        "lensesPerPack": 90,
+        "purpose": "RETAIL"
+      },
+      "sourceIds": ["precision1"],
+      "costMinor": 4800,
+      "retailMinor": 8900,
+      "sku": "MV-CL-0028"
+    },
+    {
+      "key": "p1-trial-m1",
+      "category": "CONTACT_LENSES",
+      "manufacturer": "Alcon",
+      "model": "PRECISION1",
+      "parameters": {
+        "sphere": -1,
+        "baseCurve": 8.3,
+        "diameter": 14.2,
+        "cylinder": null,
+        "axis": null,
+        "lensesPerPack": 5,
+        "purpose": "TRIAL"
+      },
+      "sourceIds": ["precision1"],
+      "costMinor": 0,
+      "retailMinor": null,
+      "sku": "MV-CL-0029"
+    },
+    {
+      "key": "p1-trial-m1p5",
+      "category": "CONTACT_LENSES",
+      "manufacturer": "Alcon",
+      "model": "PRECISION1",
+      "parameters": {
+        "sphere": -1.5,
+        "baseCurve": 8.3,
+        "diameter": 14.2,
+        "cylinder": null,
+        "axis": null,
+        "lensesPerPack": 5,
+        "purpose": "TRIAL"
+      },
+      "sourceIds": ["precision1"],
+      "costMinor": 0,
+      "retailMinor": null,
+      "sku": "MV-CL-0030"
+    },
+    {
+      "key": "p1-trial-m2",
+      "category": "CONTACT_LENSES",
+      "manufacturer": "Alcon",
+      "model": "PRECISION1",
+      "parameters": {
+        "sphere": -2,
+        "baseCurve": 8.3,
+        "diameter": 14.2,
+        "cylinder": null,
+        "axis": null,
+        "lensesPerPack": 5,
+        "purpose": "TRIAL"
+      },
+      "sourceIds": ["precision1"],
+      "costMinor": 0,
+      "retailMinor": null,
+      "sku": "MV-CL-0031"
+    },
+    {
+      "key": "p1-trial-m2p5",
+      "category": "CONTACT_LENSES",
+      "manufacturer": "Alcon",
+      "model": "PRECISION1",
+      "parameters": {
+        "sphere": -2.5,
+        "baseCurve": 8.3,
+        "diameter": 14.2,
+        "cylinder": null,
+        "axis": null,
+        "lensesPerPack": 5,
+        "purpose": "TRIAL"
+      },
+      "sourceIds": ["precision1"],
+      "costMinor": 0,
+      "retailMinor": null,
+      "sku": "MV-CL-0032"
+    },
+    {
+      "key": "t30-m1",
+      "category": "CONTACT_LENSES",
+      "manufacturer": "Alcon",
+      "model": "TOTAL30",
+      "parameters": {
+        "sphere": -1,
+        "baseCurve": 8.4,
+        "diameter": 14.2,
+        "cylinder": null,
+        "axis": null,
+        "lensesPerPack": 6,
+        "purpose": "RETAIL"
+      },
+      "sourceIds": ["total30"],
+      "costMinor": 3300,
+      "retailMinor": 6500,
+      "sku": "MV-CL-0033"
+    },
+    {
+      "key": "t30-m1p5",
+      "category": "CONTACT_LENSES",
+      "manufacturer": "Alcon",
+      "model": "TOTAL30",
+      "parameters": {
+        "sphere": -1.5,
+        "baseCurve": 8.4,
+        "diameter": 14.2,
+        "cylinder": null,
+        "axis": null,
+        "lensesPerPack": 6,
+        "purpose": "RETAIL"
+      },
+      "sourceIds": ["total30"],
+      "costMinor": 3300,
+      "retailMinor": 6500,
+      "sku": "MV-CL-0034"
+    },
+    {
+      "key": "t30-m2",
+      "category": "CONTACT_LENSES",
+      "manufacturer": "Alcon",
+      "model": "TOTAL30",
+      "parameters": {
+        "sphere": -2,
+        "baseCurve": 8.4,
+        "diameter": 14.2,
+        "cylinder": null,
+        "axis": null,
+        "lensesPerPack": 6,
+        "purpose": "RETAIL"
+      },
+      "sourceIds": ["total30"],
+      "costMinor": 3300,
+      "retailMinor": 6500,
+      "sku": "MV-CL-0035"
+    },
+    {
+      "key": "t30-m2p5",
+      "category": "CONTACT_LENSES",
+      "manufacturer": "Alcon",
+      "model": "TOTAL30",
+      "parameters": {
+        "sphere": -2.5,
+        "baseCurve": 8.4,
+        "diameter": 14.2,
+        "cylinder": null,
+        "axis": null,
+        "lensesPerPack": 6,
+        "purpose": "RETAIL"
+      },
+      "sourceIds": ["total30"],
+      "costMinor": 3300,
+      "retailMinor": 6500,
+      "sku": "MV-CL-0036"
+    },
+    {
+      "key": "t30-m3",
+      "category": "CONTACT_LENSES",
+      "manufacturer": "Alcon",
+      "model": "TOTAL30",
+      "parameters": {
+        "sphere": -3,
+        "baseCurve": 8.4,
+        "diameter": 14.2,
+        "cylinder": null,
+        "axis": null,
+        "lensesPerPack": 6,
+        "purpose": "RETAIL"
+      },
+      "sourceIds": ["total30"],
+      "costMinor": 3300,
+      "retailMinor": 6500,
+      "sku": "MV-CL-0037"
+    },
+    {
+      "key": "t30-1",
+      "category": "CONTACT_LENSES",
+      "manufacturer": "Alcon",
+      "model": "TOTAL30",
+      "parameters": {
+        "sphere": 1,
+        "baseCurve": 8.4,
+        "diameter": 14.2,
+        "cylinder": null,
+        "axis": null,
+        "lensesPerPack": 6,
+        "purpose": "RETAIL"
+      },
+      "sourceIds": ["total30"],
+      "costMinor": 3300,
+      "retailMinor": 6500,
+      "sku": "MV-CL-0038"
+    },
+    {
+      "key": "t30-trial-m1",
+      "category": "CONTACT_LENSES",
+      "manufacturer": "Alcon",
+      "model": "TOTAL30",
+      "parameters": {
+        "sphere": -1,
+        "baseCurve": 8.4,
+        "diameter": 14.2,
+        "cylinder": null,
+        "axis": null,
+        "lensesPerPack": 1,
+        "purpose": "TRIAL"
+      },
+      "sourceIds": ["total30"],
+      "costMinor": 0,
+      "retailMinor": null,
+      "sku": "MV-CL-0039"
+    },
+    {
+      "key": "t30-trial-m1p5",
+      "category": "CONTACT_LENSES",
+      "manufacturer": "Alcon",
+      "model": "TOTAL30",
+      "parameters": {
+        "sphere": -1.5,
+        "baseCurve": 8.4,
+        "diameter": 14.2,
+        "cylinder": null,
+        "axis": null,
+        "lensesPerPack": 1,
+        "purpose": "TRIAL"
+      },
+      "sourceIds": ["total30"],
+      "costMinor": 0,
+      "retailMinor": null,
+      "sku": "MV-CL-0040"
+    },
+    {
+      "key": "t30-trial-m2",
+      "category": "CONTACT_LENSES",
+      "manufacturer": "Alcon",
+      "model": "TOTAL30",
+      "parameters": {
+        "sphere": -2,
+        "baseCurve": 8.4,
+        "diameter": 14.2,
+        "cylinder": null,
+        "axis": null,
+        "lensesPerPack": 1,
+        "purpose": "TRIAL"
+      },
+      "sourceIds": ["total30"],
+      "costMinor": 0,
+      "retailMinor": null,
+      "sku": "MV-CL-0041"
+    },
+    {
+      "key": "t30-trial-m2p5",
+      "category": "CONTACT_LENSES",
+      "manufacturer": "Alcon",
+      "model": "TOTAL30",
+      "parameters": {
+        "sphere": -2.5,
+        "baseCurve": 8.4,
+        "diameter": 14.2,
+        "cylinder": null,
+        "axis": null,
+        "lensesPerPack": 1,
+        "purpose": "TRIAL"
+      },
+      "sourceIds": ["total30"],
+      "costMinor": 0,
+      "retailMinor": null,
+      "sku": "MV-CL-0042"
+    },
+    {
+      "key": "myday-m1",
+      "category": "CONTACT_LENSES",
+      "manufacturer": "CooperVision",
+      "model": "MyDay daily disposable",
+      "parameters": {
+        "sphere": -1,
+        "baseCurve": 8.4,
+        "diameter": 14.2,
+        "cylinder": null,
+        "axis": null,
+        "lensesPerPack": 90,
+        "purpose": "RETAIL"
+      },
+      "sourceIds": ["cooper-guide"],
+      "costMinor": 4800,
+      "retailMinor": 8900,
+      "sku": "MV-CL-0043"
+    },
+    {
+      "key": "myday-m1p5",
+      "category": "CONTACT_LENSES",
+      "manufacturer": "CooperVision",
+      "model": "MyDay daily disposable",
+      "parameters": {
+        "sphere": -1.5,
+        "baseCurve": 8.4,
+        "diameter": 14.2,
+        "cylinder": null,
+        "axis": null,
+        "lensesPerPack": 90,
+        "purpose": "RETAIL"
+      },
+      "sourceIds": ["cooper-guide"],
+      "costMinor": 4800,
+      "retailMinor": 8900,
+      "sku": "MV-CL-0044"
+    },
+    {
+      "key": "myday-m2",
+      "category": "CONTACT_LENSES",
+      "manufacturer": "CooperVision",
+      "model": "MyDay daily disposable",
+      "parameters": {
+        "sphere": -2,
+        "baseCurve": 8.4,
+        "diameter": 14.2,
+        "cylinder": null,
+        "axis": null,
+        "lensesPerPack": 90,
+        "purpose": "RETAIL"
+      },
+      "sourceIds": ["cooper-guide"],
+      "costMinor": 4800,
+      "retailMinor": 8900,
+      "sku": "MV-CL-0045"
+    },
+    {
+      "key": "myday-m2p5",
+      "category": "CONTACT_LENSES",
+      "manufacturer": "CooperVision",
+      "model": "MyDay daily disposable",
+      "parameters": {
+        "sphere": -2.5,
+        "baseCurve": 8.4,
+        "diameter": 14.2,
+        "cylinder": null,
+        "axis": null,
+        "lensesPerPack": 90,
+        "purpose": "RETAIL"
+      },
+      "sourceIds": ["cooper-guide"],
+      "costMinor": 4800,
+      "retailMinor": 8900,
+      "sku": "MV-CL-0046"
+    },
+    {
+      "key": "myday-m3",
+      "category": "CONTACT_LENSES",
+      "manufacturer": "CooperVision",
+      "model": "MyDay daily disposable",
+      "parameters": {
+        "sphere": -3,
+        "baseCurve": 8.4,
+        "diameter": 14.2,
+        "cylinder": null,
+        "axis": null,
+        "lensesPerPack": 90,
+        "purpose": "RETAIL"
+      },
+      "sourceIds": ["cooper-guide"],
+      "costMinor": 4800,
+      "retailMinor": 8900,
+      "sku": "MV-CL-0047"
+    },
+    {
+      "key": "myday-1",
+      "category": "CONTACT_LENSES",
+      "manufacturer": "CooperVision",
+      "model": "MyDay daily disposable",
+      "parameters": {
+        "sphere": 1,
+        "baseCurve": 8.4,
+        "diameter": 14.2,
+        "cylinder": null,
+        "axis": null,
+        "lensesPerPack": 90,
+        "purpose": "RETAIL"
+      },
+      "sourceIds": ["cooper-guide"],
+      "costMinor": 4800,
+      "retailMinor": 8900,
+      "sku": "MV-CL-0048"
+    },
+    {
+      "key": "myday-trial-m1",
+      "category": "CONTACT_LENSES",
+      "manufacturer": "CooperVision",
+      "model": "MyDay daily disposable",
+      "parameters": {
+        "sphere": -1,
+        "baseCurve": 8.4,
+        "diameter": 14.2,
+        "cylinder": null,
+        "axis": null,
+        "lensesPerPack": 5,
+        "purpose": "TRIAL"
+      },
+      "sourceIds": ["cooper-guide"],
+      "costMinor": 0,
+      "retailMinor": null,
+      "sku": "MV-CL-0049"
+    },
+    {
+      "key": "myday-trial-m1p5",
+      "category": "CONTACT_LENSES",
+      "manufacturer": "CooperVision",
+      "model": "MyDay daily disposable",
+      "parameters": {
+        "sphere": -1.5,
+        "baseCurve": 8.4,
+        "diameter": 14.2,
+        "cylinder": null,
+        "axis": null,
+        "lensesPerPack": 5,
+        "purpose": "TRIAL"
+      },
+      "sourceIds": ["cooper-guide"],
+      "costMinor": 0,
+      "retailMinor": null,
+      "sku": "MV-CL-0050"
+    },
+    {
+      "key": "myday-trial-m2",
+      "category": "CONTACT_LENSES",
+      "manufacturer": "CooperVision",
+      "model": "MyDay daily disposable",
+      "parameters": {
+        "sphere": -2,
+        "baseCurve": 8.4,
+        "diameter": 14.2,
+        "cylinder": null,
+        "axis": null,
+        "lensesPerPack": 5,
+        "purpose": "TRIAL"
+      },
+      "sourceIds": ["cooper-guide"],
+      "costMinor": 0,
+      "retailMinor": null,
+      "sku": "MV-CL-0051"
+    },
+    {
+      "key": "myday-trial-m2p5",
+      "category": "CONTACT_LENSES",
+      "manufacturer": "CooperVision",
+      "model": "MyDay daily disposable",
+      "parameters": {
+        "sphere": -2.5,
+        "baseCurve": 8.4,
+        "diameter": 14.2,
+        "cylinder": null,
+        "axis": null,
+        "lensesPerPack": 5,
+        "purpose": "TRIAL"
+      },
+      "sourceIds": ["cooper-guide"],
+      "costMinor": 0,
+      "retailMinor": null,
+      "sku": "MV-CL-0052"
+    },
+    {
+      "key": "clariti-m1",
+      "category": "CONTACT_LENSES",
+      "manufacturer": "CooperVision",
+      "model": "clariti 1 day sphere",
+      "parameters": {
+        "sphere": -1,
+        "baseCurve": 8.6,
+        "diameter": 14.1,
+        "cylinder": null,
+        "axis": null,
+        "lensesPerPack": 90,
+        "purpose": "RETAIL"
+      },
+      "sourceIds": ["cooper-guide"],
+      "costMinor": 4800,
+      "retailMinor": 8900,
+      "sku": "MV-CL-0053"
+    },
+    {
+      "key": "clariti-m1p5",
+      "category": "CONTACT_LENSES",
+      "manufacturer": "CooperVision",
+      "model": "clariti 1 day sphere",
+      "parameters": {
+        "sphere": -1.5,
+        "baseCurve": 8.6,
+        "diameter": 14.1,
+        "cylinder": null,
+        "axis": null,
+        "lensesPerPack": 90,
+        "purpose": "RETAIL"
+      },
+      "sourceIds": ["cooper-guide"],
+      "costMinor": 4800,
+      "retailMinor": 8900,
+      "sku": "MV-CL-0054"
+    },
+    {
+      "key": "clariti-m2",
+      "category": "CONTACT_LENSES",
+      "manufacturer": "CooperVision",
+      "model": "clariti 1 day sphere",
+      "parameters": {
+        "sphere": -2,
+        "baseCurve": 8.6,
+        "diameter": 14.1,
+        "cylinder": null,
+        "axis": null,
+        "lensesPerPack": 90,
+        "purpose": "RETAIL"
+      },
+      "sourceIds": ["cooper-guide"],
+      "costMinor": 4800,
+      "retailMinor": 8900,
+      "sku": "MV-CL-0055"
+    },
+    {
+      "key": "clariti-m2p5",
+      "category": "CONTACT_LENSES",
+      "manufacturer": "CooperVision",
+      "model": "clariti 1 day sphere",
+      "parameters": {
+        "sphere": -2.5,
+        "baseCurve": 8.6,
+        "diameter": 14.1,
+        "cylinder": null,
+        "axis": null,
+        "lensesPerPack": 90,
+        "purpose": "RETAIL"
+      },
+      "sourceIds": ["cooper-guide"],
+      "costMinor": 4800,
+      "retailMinor": 8900,
+      "sku": "MV-CL-0056"
+    },
+    {
+      "key": "clariti-m3",
+      "category": "CONTACT_LENSES",
+      "manufacturer": "CooperVision",
+      "model": "clariti 1 day sphere",
+      "parameters": {
+        "sphere": -3,
+        "baseCurve": 8.6,
+        "diameter": 14.1,
+        "cylinder": null,
+        "axis": null,
+        "lensesPerPack": 90,
+        "purpose": "RETAIL"
+      },
+      "sourceIds": ["cooper-guide"],
+      "costMinor": 4800,
+      "retailMinor": 8900,
+      "sku": "MV-CL-0057"
+    },
+    {
+      "key": "clariti-1",
+      "category": "CONTACT_LENSES",
+      "manufacturer": "CooperVision",
+      "model": "clariti 1 day sphere",
+      "parameters": {
+        "sphere": 1,
+        "baseCurve": 8.6,
+        "diameter": 14.1,
+        "cylinder": null,
+        "axis": null,
+        "lensesPerPack": 90,
+        "purpose": "RETAIL"
+      },
+      "sourceIds": ["cooper-guide"],
+      "costMinor": 4800,
+      "retailMinor": 8900,
+      "sku": "MV-CL-0058"
+    },
+    {
+      "key": "clariti-trial-m1",
+      "category": "CONTACT_LENSES",
+      "manufacturer": "CooperVision",
+      "model": "clariti 1 day sphere",
+      "parameters": {
+        "sphere": -1,
+        "baseCurve": 8.6,
+        "diameter": 14.1,
+        "cylinder": null,
+        "axis": null,
+        "lensesPerPack": 10,
+        "purpose": "TRIAL"
+      },
+      "sourceIds": ["cooper-guide"],
+      "costMinor": 0,
+      "retailMinor": null,
+      "sku": "MV-CL-0059"
+    },
+    {
+      "key": "clariti-trial-m1p5",
+      "category": "CONTACT_LENSES",
+      "manufacturer": "CooperVision",
+      "model": "clariti 1 day sphere",
+      "parameters": {
+        "sphere": -1.5,
+        "baseCurve": 8.6,
+        "diameter": 14.1,
+        "cylinder": null,
+        "axis": null,
+        "lensesPerPack": 10,
+        "purpose": "TRIAL"
+      },
+      "sourceIds": ["cooper-guide"],
+      "costMinor": 0,
+      "retailMinor": null,
+      "sku": "MV-CL-0060"
+    },
+    {
+      "key": "clariti-trial-m2",
+      "category": "CONTACT_LENSES",
+      "manufacturer": "CooperVision",
+      "model": "clariti 1 day sphere",
+      "parameters": {
+        "sphere": -2,
+        "baseCurve": 8.6,
+        "diameter": 14.1,
+        "cylinder": null,
+        "axis": null,
+        "lensesPerPack": 10,
+        "purpose": "TRIAL"
+      },
+      "sourceIds": ["cooper-guide"],
+      "costMinor": 0,
+      "retailMinor": null,
+      "sku": "MV-CL-0061"
+    },
+    {
+      "key": "clariti-trial-m2p5",
+      "category": "CONTACT_LENSES",
+      "manufacturer": "CooperVision",
+      "model": "clariti 1 day sphere",
+      "parameters": {
+        "sphere": -2.5,
+        "baseCurve": 8.6,
+        "diameter": 14.1,
+        "cylinder": null,
+        "axis": null,
+        "lensesPerPack": 10,
+        "purpose": "TRIAL"
+      },
+      "sourceIds": ["cooper-guide"],
+      "costMinor": 0,
+      "retailMinor": null,
+      "sku": "MV-CL-0062"
+    },
+    {
+      "key": "biofinity-m1",
+      "category": "CONTACT_LENSES",
+      "manufacturer": "CooperVision",
+      "model": "Biofinity",
+      "parameters": {
+        "sphere": -1,
+        "baseCurve": 8.6,
+        "diameter": 14.0,
+        "cylinder": null,
+        "axis": null,
+        "lensesPerPack": 6,
+        "purpose": "RETAIL"
+      },
+      "sourceIds": ["cooper-guide"],
+      "costMinor": 3300,
+      "retailMinor": 6500,
+      "sku": "MV-CL-0063"
+    },
+    {
+      "key": "biofinity-m1p5",
+      "category": "CONTACT_LENSES",
+      "manufacturer": "CooperVision",
+      "model": "Biofinity",
+      "parameters": {
+        "sphere": -1.5,
+        "baseCurve": 8.6,
+        "diameter": 14.0,
+        "cylinder": null,
+        "axis": null,
+        "lensesPerPack": 6,
+        "purpose": "RETAIL"
+      },
+      "sourceIds": ["cooper-guide"],
+      "costMinor": 3300,
+      "retailMinor": 6500,
+      "sku": "MV-CL-0064"
+    },
+    {
+      "key": "biofinity-m2",
+      "category": "CONTACT_LENSES",
+      "manufacturer": "CooperVision",
+      "model": "Biofinity",
+      "parameters": {
+        "sphere": -2,
+        "baseCurve": 8.6,
+        "diameter": 14.0,
+        "cylinder": null,
+        "axis": null,
+        "lensesPerPack": 6,
+        "purpose": "RETAIL"
+      },
+      "sourceIds": ["cooper-guide"],
+      "costMinor": 3300,
+      "retailMinor": 6500,
+      "sku": "MV-CL-0065"
+    },
+    {
+      "key": "biofinity-m2p5",
+      "category": "CONTACT_LENSES",
+      "manufacturer": "CooperVision",
+      "model": "Biofinity",
+      "parameters": {
+        "sphere": -2.5,
+        "baseCurve": 8.6,
+        "diameter": 14.0,
+        "cylinder": null,
+        "axis": null,
+        "lensesPerPack": 6,
+        "purpose": "RETAIL"
+      },
+      "sourceIds": ["cooper-guide"],
+      "costMinor": 3300,
+      "retailMinor": 6500,
+      "sku": "MV-CL-0066"
+    },
+    {
+      "key": "biofinity-m3",
+      "category": "CONTACT_LENSES",
+      "manufacturer": "CooperVision",
+      "model": "Biofinity",
+      "parameters": {
+        "sphere": -3,
+        "baseCurve": 8.6,
+        "diameter": 14.0,
+        "cylinder": null,
+        "axis": null,
+        "lensesPerPack": 6,
+        "purpose": "RETAIL"
+      },
+      "sourceIds": ["cooper-guide"],
+      "costMinor": 3300,
+      "retailMinor": 6500,
+      "sku": "MV-CL-0067"
+    },
+    {
+      "key": "biofinity-1",
+      "category": "CONTACT_LENSES",
+      "manufacturer": "CooperVision",
+      "model": "Biofinity",
+      "parameters": {
+        "sphere": 1,
+        "baseCurve": 8.6,
+        "diameter": 14.0,
+        "cylinder": null,
+        "axis": null,
+        "lensesPerPack": 6,
+        "purpose": "RETAIL"
+      },
+      "sourceIds": ["cooper-guide"],
+      "costMinor": 3300,
+      "retailMinor": 6500,
+      "sku": "MV-CL-0068"
+    },
+    {
+      "key": "biofinity-trial-m1",
+      "category": "CONTACT_LENSES",
+      "manufacturer": "CooperVision",
+      "model": "Biofinity",
+      "parameters": {
+        "sphere": -1,
+        "baseCurve": 8.6,
+        "diameter": 14.0,
+        "cylinder": null,
+        "axis": null,
+        "lensesPerPack": 1,
+        "purpose": "TRIAL"
+      },
+      "sourceIds": ["cooper-guide"],
+      "costMinor": 0,
+      "retailMinor": null,
+      "sku": "MV-CL-0069"
+    },
+    {
+      "key": "biofinity-trial-m1p5",
+      "category": "CONTACT_LENSES",
+      "manufacturer": "CooperVision",
+      "model": "Biofinity",
+      "parameters": {
+        "sphere": -1.5,
+        "baseCurve": 8.6,
+        "diameter": 14.0,
+        "cylinder": null,
+        "axis": null,
+        "lensesPerPack": 1,
+        "purpose": "TRIAL"
+      },
+      "sourceIds": ["cooper-guide"],
+      "costMinor": 0,
+      "retailMinor": null,
+      "sku": "MV-CL-0070"
+    },
+    {
+      "key": "biofinity-trial-m2",
+      "category": "CONTACT_LENSES",
+      "manufacturer": "CooperVision",
+      "model": "Biofinity",
+      "parameters": {
+        "sphere": -2,
+        "baseCurve": 8.6,
+        "diameter": 14.0,
+        "cylinder": null,
+        "axis": null,
+        "lensesPerPack": 1,
+        "purpose": "TRIAL"
+      },
+      "sourceIds": ["cooper-guide"],
+      "costMinor": 0,
+      "retailMinor": null,
+      "sku": "MV-CL-0071"
+    },
+    {
+      "key": "biofinity-trial-m2p5",
+      "category": "CONTACT_LENSES",
+      "manufacturer": "CooperVision",
+      "model": "Biofinity",
+      "parameters": {
+        "sphere": -2.5,
+        "baseCurve": 8.6,
+        "diameter": 14.0,
+        "cylinder": null,
+        "axis": null,
+        "lensesPerPack": 1,
+        "purpose": "TRIAL"
+      },
+      "sourceIds": ["cooper-guide"],
+      "costMinor": 0,
+      "retailMinor": null,
+      "sku": "MV-CL-0072"
+    },
+    {
+      "key": "myday-toric-m1p5-c0.75-a90",
+      "category": "CONTACT_LENSES",
+      "manufacturer": "CooperVision",
+      "model": "MyDay toric",
+      "parameters": {
+        "sphere": -1.5,
+        "baseCurve": 8.6,
+        "diameter": 14.5,
+        "cylinder": -0.75,
+        "axis": 90,
+        "lensesPerPack": 90,
+        "purpose": "RETAIL"
+      },
+      "sourceIds": ["cooper-guide"],
+      "costMinor": 4800,
+      "retailMinor": 8900,
+      "sku": "MV-CL-0073"
+    },
+    {
+      "key": "myday-toric-m1p5-c0.75-a180",
+      "category": "CONTACT_LENSES",
+      "manufacturer": "CooperVision",
+      "model": "MyDay toric",
+      "parameters": {
+        "sphere": -1.5,
+        "baseCurve": 8.6,
+        "diameter": 14.5,
+        "cylinder": -0.75,
+        "axis": 180,
+        "lensesPerPack": 90,
+        "purpose": "RETAIL"
+      },
+      "sourceIds": ["cooper-guide"],
+      "costMinor": 4800,
+      "retailMinor": 8900,
+      "sku": "MV-CL-0074"
+    },
+    {
+      "key": "myday-toric-m1p5-c1.25-a90",
+      "category": "CONTACT_LENSES",
+      "manufacturer": "CooperVision",
+      "model": "MyDay toric",
+      "parameters": {
+        "sphere": -1.5,
+        "baseCurve": 8.6,
+        "diameter": 14.5,
+        "cylinder": -1.25,
+        "axis": 90,
+        "lensesPerPack": 90,
+        "purpose": "RETAIL"
+      },
+      "sourceIds": ["cooper-guide"],
+      "costMinor": 4800,
+      "retailMinor": 8900,
+      "sku": "MV-CL-0075"
+    },
+    {
+      "key": "myday-toric-m1p5-c1.25-a180",
+      "category": "CONTACT_LENSES",
+      "manufacturer": "CooperVision",
+      "model": "MyDay toric",
+      "parameters": {
+        "sphere": -1.5,
+        "baseCurve": 8.6,
+        "diameter": 14.5,
+        "cylinder": -1.25,
+        "axis": 180,
+        "lensesPerPack": 90,
+        "purpose": "RETAIL"
+      },
+      "sourceIds": ["cooper-guide"],
+      "costMinor": 4800,
+      "retailMinor": 8900,
+      "sku": "MV-CL-0076"
+    },
+    {
+      "key": "myday-toric-m2p5-c0.75-a90",
+      "category": "CONTACT_LENSES",
+      "manufacturer": "CooperVision",
+      "model": "MyDay toric",
+      "parameters": {
+        "sphere": -2.5,
+        "baseCurve": 8.6,
+        "diameter": 14.5,
+        "cylinder": -0.75,
+        "axis": 90,
+        "lensesPerPack": 90,
+        "purpose": "RETAIL"
+      },
+      "sourceIds": ["cooper-guide"],
+      "costMinor": 4800,
+      "retailMinor": 8900,
+      "sku": "MV-CL-0077"
+    },
+    {
+      "key": "myday-toric-m2p5-c0.75-a180",
+      "category": "CONTACT_LENSES",
+      "manufacturer": "CooperVision",
+      "model": "MyDay toric",
+      "parameters": {
+        "sphere": -2.5,
+        "baseCurve": 8.6,
+        "diameter": 14.5,
+        "cylinder": -0.75,
+        "axis": 180,
+        "lensesPerPack": 90,
+        "purpose": "RETAIL"
+      },
+      "sourceIds": ["cooper-guide"],
+      "costMinor": 4800,
+      "retailMinor": 8900,
+      "sku": "MV-CL-0078"
+    },
+    {
+      "key": "myday-toric-m2p5-c1.25-a90",
+      "category": "CONTACT_LENSES",
+      "manufacturer": "CooperVision",
+      "model": "MyDay toric",
+      "parameters": {
+        "sphere": -2.5,
+        "baseCurve": 8.6,
+        "diameter": 14.5,
+        "cylinder": -1.25,
+        "axis": 90,
+        "lensesPerPack": 90,
+        "purpose": "RETAIL"
+      },
+      "sourceIds": ["cooper-guide"],
+      "costMinor": 4800,
+      "retailMinor": 8900,
+      "sku": "MV-CL-0079"
+    },
+    {
+      "key": "myday-toric-m2p5-c1.25-a180",
+      "category": "CONTACT_LENSES",
+      "manufacturer": "CooperVision",
+      "model": "MyDay toric",
+      "parameters": {
+        "sphere": -2.5,
+        "baseCurve": 8.6,
+        "diameter": 14.5,
+        "cylinder": -1.25,
+        "axis": 180,
+        "lensesPerPack": 90,
+        "purpose": "RETAIL"
+      },
+      "sourceIds": ["cooper-guide"],
+      "costMinor": 4800,
+      "retailMinor": 8900,
+      "sku": "MV-CL-0080"
+    },
+    {
+      "key": "myday-toric-m3-c0.75-a90",
+      "category": "CONTACT_LENSES",
+      "manufacturer": "CooperVision",
+      "model": "MyDay toric",
+      "parameters": {
+        "sphere": -3,
+        "baseCurve": 8.6,
+        "diameter": 14.5,
+        "cylinder": -0.75,
+        "axis": 90,
+        "lensesPerPack": 90,
+        "purpose": "RETAIL"
+      },
+      "sourceIds": ["cooper-guide"],
+      "costMinor": 4800,
+      "retailMinor": 8900,
+      "sku": "MV-CL-0081"
+    },
+    {
+      "key": "myday-toric-m3-c0.75-a180",
+      "category": "CONTACT_LENSES",
+      "manufacturer": "CooperVision",
+      "model": "MyDay toric",
+      "parameters": {
+        "sphere": -3,
+        "baseCurve": 8.6,
+        "diameter": 14.5,
+        "cylinder": -0.75,
+        "axis": 180,
+        "lensesPerPack": 90,
+        "purpose": "RETAIL"
+      },
+      "sourceIds": ["cooper-guide"],
+      "costMinor": 4800,
+      "retailMinor": 8900,
+      "sku": "MV-CL-0082"
+    },
+    {
+      "key": "myday-toric-m3-c1.25-a90",
+      "category": "CONTACT_LENSES",
+      "manufacturer": "CooperVision",
+      "model": "MyDay toric",
+      "parameters": {
+        "sphere": -3,
+        "baseCurve": 8.6,
+        "diameter": 14.5,
+        "cylinder": -1.25,
+        "axis": 90,
+        "lensesPerPack": 90,
+        "purpose": "RETAIL"
+      },
+      "sourceIds": ["cooper-guide"],
+      "costMinor": 4800,
+      "retailMinor": 8900,
+      "sku": "MV-CL-0083"
+    },
+    {
+      "key": "myday-toric-m3-c1.25-a180",
+      "category": "CONTACT_LENSES",
+      "manufacturer": "CooperVision",
+      "model": "MyDay toric",
+      "parameters": {
+        "sphere": -3,
+        "baseCurve": 8.6,
+        "diameter": 14.5,
+        "cylinder": -1.25,
+        "axis": 180,
+        "lensesPerPack": 90,
+        "purpose": "RETAIL"
+      },
+      "sourceIds": ["cooper-guide"],
+      "costMinor": 4800,
+      "retailMinor": 8900,
+      "sku": "MV-CL-0084"
+    },
+    {
+      "key": "infuse-m1",
+      "category": "CONTACT_LENSES",
+      "manufacturer": "Bausch + Lomb",
+      "model": "INFUSE One-Day",
+      "parameters": {
+        "sphere": -1,
+        "baseCurve": 8.6,
+        "diameter": 14.2,
+        "cylinder": null,
+        "axis": null,
+        "lensesPerPack": 90,
+        "purpose": "RETAIL"
+      },
+      "sourceIds": ["bausch-parameters", "bausch-packaging"],
+      "costMinor": 4800,
+      "retailMinor": 8900,
+      "sku": "MV-CL-0085"
+    },
+    {
+      "key": "infuse-m1p5",
+      "category": "CONTACT_LENSES",
+      "manufacturer": "Bausch + Lomb",
+      "model": "INFUSE One-Day",
+      "parameters": {
+        "sphere": -1.5,
+        "baseCurve": 8.6,
+        "diameter": 14.2,
+        "cylinder": null,
+        "axis": null,
+        "lensesPerPack": 90,
+        "purpose": "RETAIL"
+      },
+      "sourceIds": ["bausch-parameters", "bausch-packaging"],
+      "costMinor": 4800,
+      "retailMinor": 8900,
+      "sku": "MV-CL-0086"
+    },
+    {
+      "key": "infuse-m2",
+      "category": "CONTACT_LENSES",
+      "manufacturer": "Bausch + Lomb",
+      "model": "INFUSE One-Day",
+      "parameters": {
+        "sphere": -2,
+        "baseCurve": 8.6,
+        "diameter": 14.2,
+        "cylinder": null,
+        "axis": null,
+        "lensesPerPack": 90,
+        "purpose": "RETAIL"
+      },
+      "sourceIds": ["bausch-parameters", "bausch-packaging"],
+      "costMinor": 4800,
+      "retailMinor": 8900,
+      "sku": "MV-CL-0087"
+    },
+    {
+      "key": "infuse-m2p5",
+      "category": "CONTACT_LENSES",
+      "manufacturer": "Bausch + Lomb",
+      "model": "INFUSE One-Day",
+      "parameters": {
+        "sphere": -2.5,
+        "baseCurve": 8.6,
+        "diameter": 14.2,
+        "cylinder": null,
+        "axis": null,
+        "lensesPerPack": 90,
+        "purpose": "RETAIL"
+      },
+      "sourceIds": ["bausch-parameters", "bausch-packaging"],
+      "costMinor": 4800,
+      "retailMinor": 8900,
+      "sku": "MV-CL-0088"
+    },
+    {
+      "key": "infuse-m3",
+      "category": "CONTACT_LENSES",
+      "manufacturer": "Bausch + Lomb",
+      "model": "INFUSE One-Day",
+      "parameters": {
+        "sphere": -3,
+        "baseCurve": 8.6,
+        "diameter": 14.2,
+        "cylinder": null,
+        "axis": null,
+        "lensesPerPack": 90,
+        "purpose": "RETAIL"
+      },
+      "sourceIds": ["bausch-parameters", "bausch-packaging"],
+      "costMinor": 4800,
+      "retailMinor": 8900,
+      "sku": "MV-CL-0089"
+    },
+    {
+      "key": "infuse-1",
+      "category": "CONTACT_LENSES",
+      "manufacturer": "Bausch + Lomb",
+      "model": "INFUSE One-Day",
+      "parameters": {
+        "sphere": 1,
+        "baseCurve": 8.6,
+        "diameter": 14.2,
+        "cylinder": null,
+        "axis": null,
+        "lensesPerPack": 90,
+        "purpose": "RETAIL"
+      },
+      "sourceIds": ["bausch-parameters", "bausch-packaging"],
+      "costMinor": 4800,
+      "retailMinor": 8900,
+      "sku": "MV-CL-0090"
+    },
+    {
+      "key": "biotrue-m1",
+      "category": "CONTACT_LENSES",
+      "manufacturer": "Bausch + Lomb",
+      "model": "Biotrue ONEday",
+      "parameters": {
+        "sphere": -1,
+        "baseCurve": 8.6,
+        "diameter": 14.2,
+        "cylinder": null,
+        "axis": null,
+        "lensesPerPack": 90,
+        "purpose": "RETAIL"
+      },
+      "sourceIds": ["bausch-parameters", "bausch-packaging"],
+      "costMinor": 4800,
+      "retailMinor": 8900,
+      "sku": "MV-CL-0091"
+    },
+    {
+      "key": "biotrue-m1p5",
+      "category": "CONTACT_LENSES",
+      "manufacturer": "Bausch + Lomb",
+      "model": "Biotrue ONEday",
+      "parameters": {
+        "sphere": -1.5,
+        "baseCurve": 8.6,
+        "diameter": 14.2,
+        "cylinder": null,
+        "axis": null,
+        "lensesPerPack": 90,
+        "purpose": "RETAIL"
+      },
+      "sourceIds": ["bausch-parameters", "bausch-packaging"],
+      "costMinor": 4800,
+      "retailMinor": 8900,
+      "sku": "MV-CL-0092"
+    },
+    {
+      "key": "biotrue-m2",
+      "category": "CONTACT_LENSES",
+      "manufacturer": "Bausch + Lomb",
+      "model": "Biotrue ONEday",
+      "parameters": {
+        "sphere": -2,
+        "baseCurve": 8.6,
+        "diameter": 14.2,
+        "cylinder": null,
+        "axis": null,
+        "lensesPerPack": 90,
+        "purpose": "RETAIL"
+      },
+      "sourceIds": ["bausch-parameters", "bausch-packaging"],
+      "costMinor": 4800,
+      "retailMinor": 8900,
+      "sku": "MV-CL-0093"
+    },
+    {
+      "key": "biotrue-m2p5",
+      "category": "CONTACT_LENSES",
+      "manufacturer": "Bausch + Lomb",
+      "model": "Biotrue ONEday",
+      "parameters": {
+        "sphere": -2.5,
+        "baseCurve": 8.6,
+        "diameter": 14.2,
+        "cylinder": null,
+        "axis": null,
+        "lensesPerPack": 90,
+        "purpose": "RETAIL"
+      },
+      "sourceIds": ["bausch-parameters", "bausch-packaging"],
+      "costMinor": 4800,
+      "retailMinor": 8900,
+      "sku": "MV-CL-0094"
+    },
+    {
+      "key": "biotrue-m3",
+      "category": "CONTACT_LENSES",
+      "manufacturer": "Bausch + Lomb",
+      "model": "Biotrue ONEday",
+      "parameters": {
+        "sphere": -3,
+        "baseCurve": 8.6,
+        "diameter": 14.2,
+        "cylinder": null,
+        "axis": null,
+        "lensesPerPack": 90,
+        "purpose": "RETAIL"
+      },
+      "sourceIds": ["bausch-parameters", "bausch-packaging"],
+      "costMinor": 4800,
+      "retailMinor": 8900,
+      "sku": "MV-CL-0095"
+    },
+    {
+      "key": "biotrue-1",
+      "category": "CONTACT_LENSES",
+      "manufacturer": "Bausch + Lomb",
+      "model": "Biotrue ONEday",
+      "parameters": {
+        "sphere": 1,
+        "baseCurve": 8.6,
+        "diameter": 14.2,
+        "cylinder": null,
+        "axis": null,
+        "lensesPerPack": 90,
+        "purpose": "RETAIL"
+      },
+      "sourceIds": ["bausch-parameters", "bausch-packaging"],
+      "costMinor": 4800,
+      "retailMinor": 8900,
+      "sku": "MV-CL-0096"
+    },
+    {
+      "key": "ultra-m1",
+      "category": "CONTACT_LENSES",
+      "manufacturer": "Bausch + Lomb",
+      "model": "ULTRA Monthly",
+      "parameters": {
+        "sphere": -1,
+        "baseCurve": 8.5,
+        "diameter": 14.2,
+        "cylinder": null,
+        "axis": null,
+        "lensesPerPack": 6,
+        "purpose": "RETAIL"
+      },
+      "sourceIds": ["bausch-parameters", "bausch-packaging"],
+      "costMinor": 3300,
+      "retailMinor": 6500,
+      "sku": "MV-CL-0097"
+    },
+    {
+      "key": "ultra-m1p5",
+      "category": "CONTACT_LENSES",
+      "manufacturer": "Bausch + Lomb",
+      "model": "ULTRA Monthly",
+      "parameters": {
+        "sphere": -1.5,
+        "baseCurve": 8.5,
+        "diameter": 14.2,
+        "cylinder": null,
+        "axis": null,
+        "lensesPerPack": 6,
+        "purpose": "RETAIL"
+      },
+      "sourceIds": ["bausch-parameters", "bausch-packaging"],
+      "costMinor": 3300,
+      "retailMinor": 6500,
+      "sku": "MV-CL-0098"
+    },
+    {
+      "key": "ultra-m2",
+      "category": "CONTACT_LENSES",
+      "manufacturer": "Bausch + Lomb",
+      "model": "ULTRA Monthly",
+      "parameters": {
+        "sphere": -2,
+        "baseCurve": 8.5,
+        "diameter": 14.2,
+        "cylinder": null,
+        "axis": null,
+        "lensesPerPack": 6,
+        "purpose": "RETAIL"
+      },
+      "sourceIds": ["bausch-parameters", "bausch-packaging"],
+      "costMinor": 3300,
+      "retailMinor": 6500,
+      "sku": "MV-CL-0099"
+    },
+    {
+      "key": "ultra-m2p5",
+      "category": "CONTACT_LENSES",
+      "manufacturer": "Bausch + Lomb",
+      "model": "ULTRA Monthly",
+      "parameters": {
+        "sphere": -2.5,
+        "baseCurve": 8.5,
+        "diameter": 14.2,
+        "cylinder": null,
+        "axis": null,
+        "lensesPerPack": 6,
+        "purpose": "RETAIL"
+      },
+      "sourceIds": ["bausch-parameters", "bausch-packaging"],
+      "costMinor": 3300,
+      "retailMinor": 6500,
+      "sku": "MV-CL-0100"
+    },
+    {
+      "key": "ultra-m3",
+      "category": "CONTACT_LENSES",
+      "manufacturer": "Bausch + Lomb",
+      "model": "ULTRA Monthly",
+      "parameters": {
+        "sphere": -3,
+        "baseCurve": 8.5,
+        "diameter": 14.2,
+        "cylinder": null,
+        "axis": null,
+        "lensesPerPack": 6,
+        "purpose": "RETAIL"
+      },
+      "sourceIds": ["bausch-parameters", "bausch-packaging"],
+      "costMinor": 3300,
+      "retailMinor": 6500,
+      "sku": "MV-CL-0101"
+    },
+    {
+      "key": "ultra-1",
+      "category": "CONTACT_LENSES",
+      "manufacturer": "Bausch + Lomb",
+      "model": "ULTRA Monthly",
+      "parameters": {
+        "sphere": 1,
+        "baseCurve": 8.5,
+        "diameter": 14.2,
+        "cylinder": null,
+        "axis": null,
+        "lensesPerPack": 6,
+        "purpose": "RETAIL"
+      },
+      "sourceIds": ["bausch-parameters", "bausch-packaging"],
+      "costMinor": 3300,
+      "retailMinor": 6500,
+      "sku": "MV-CL-0102"
+    },
+    {
+      "key": "rx4451v-2000-50",
+      "category": "FRAMES",
+      "manufacturer": "Ray-Ban",
+      "model": "RX4451V",
+      "displayModel": "RX4451V",
+      "parameters": {
+        "colorCode": "2000",
+        "color": "Black",
+        "eyeSizeMm": 50,
+        "bridgeMm": null,
+        "templeMm": null
+      },
+      "sourceIds": ["rayban-assortment"],
+      "costMinor": 8500,
+      "retailMinor": 21000,
+      "sku": "MV-FR-0001"
+    },
+    {
+      "key": "rx5286-2034-51",
+      "category": "FRAMES",
+      "manufacturer": "Ray-Ban",
+      "model": "RX5286",
+      "displayModel": "RX5286",
+      "parameters": {
+        "colorCode": "2034",
+        "color": "Black on Transparent",
+        "eyeSizeMm": 51,
+        "bridgeMm": null,
+        "templeMm": null
+      },
+      "sourceIds": ["rayban-assortment"],
+      "costMinor": 9000,
+      "retailMinor": 22000,
+      "sku": "MV-FR-0002"
+    },
+    {
+      "key": "rx5286-5082-51",
+      "category": "FRAMES",
+      "manufacturer": "Ray-Ban",
+      "model": "RX5286",
+      "displayModel": "RX5286",
+      "parameters": {
+        "colorCode": "5082",
+        "color": "Havana on Transparent",
+        "eyeSizeMm": 51,
+        "bridgeMm": null,
+        "templeMm": null
+      },
+      "sourceIds": ["rayban-assortment"],
+      "costMinor": 9500,
+      "retailMinor": 23000,
+      "sku": "MV-FR-0003"
+    },
+    {
+      "key": "rx5421-8424-53",
+      "category": "FRAMES",
+      "manufacturer": "Ray-Ban",
+      "model": "RX5421",
+      "displayModel": "RX5421",
+      "parameters": {
+        "colorCode": "8424",
+        "color": "Havana Blu Turtle",
+        "eyeSizeMm": 53,
+        "bridgeMm": null,
+        "templeMm": null
+      },
+      "sourceIds": ["rayban-assortment"],
+      "costMinor": 7500,
+      "retailMinor": 19000,
+      "sku": "MV-FR-0004"
+    },
+    {
+      "key": "rx5421-2001-53",
+      "category": "FRAMES",
+      "manufacturer": "Ray-Ban",
+      "model": "RX5421",
+      "displayModel": "RX5421",
+      "parameters": {
+        "colorCode": "2001",
+        "color": "Transparent",
+        "eyeSizeMm": 53,
+        "bridgeMm": null,
+        "templeMm": null
+      },
+      "sourceIds": ["rayban-assortment"],
+      "costMinor": 8000,
+      "retailMinor": 20000,
+      "sku": "MV-FR-0005"
+    },
+    {
+      "key": "rx5422-2034-54",
+      "category": "FRAMES",
+      "manufacturer": "Ray-Ban",
+      "model": "RX5422",
+      "displayModel": "RX5422",
+      "parameters": {
+        "colorCode": "2034",
+        "color": "Black on Transparent",
+        "eyeSizeMm": 54,
+        "bridgeMm": null,
+        "templeMm": null
+      },
+      "sourceIds": ["rayban-assortment"],
+      "costMinor": 8500,
+      "retailMinor": 21000,
+      "sku": "MV-FR-0006"
+    },
+    {
+      "key": "rx5422-8423-52",
+      "category": "FRAMES",
+      "manufacturer": "Ray-Ban",
+      "model": "RX5422",
+      "displayModel": "RX5422",
+      "parameters": {
+        "colorCode": "8423",
+        "color": "Havana Red Turtle",
+        "eyeSizeMm": 52,
+        "bridgeMm": null,
+        "templeMm": null
+      },
+      "sourceIds": ["rayban-assortment"],
+      "costMinor": 9000,
+      "retailMinor": 22000,
+      "sku": "MV-FR-0007"
+    },
+    {
+      "key": "rx5433-8366-52",
+      "category": "FRAMES",
+      "manufacturer": "Ray-Ban",
+      "model": "RX5433",
+      "displayModel": "RX5433",
+      "parameters": {
+        "colorCode": "8366",
+        "color": "Brown on Transparent Blu",
+        "eyeSizeMm": 52,
+        "bridgeMm": null,
+        "templeMm": null
+      },
+      "sourceIds": ["rayban-assortment"],
+      "costMinor": 9500,
+      "retailMinor": 23000,
+      "sku": "MV-FR-0008"
+    },
+    {
+      "key": "rx5433-8364-52",
+      "category": "FRAMES",
+      "manufacturer": "Ray-Ban",
+      "model": "RX5433",
+      "displayModel": "RX5433",
+      "parameters": {
+        "colorCode": "8364",
+        "color": "Violet on Transparent Pink",
+        "eyeSizeMm": 52,
+        "bridgeMm": null,
+        "templeMm": null
+      },
+      "sourceIds": ["rayban-assortment"],
+      "costMinor": 7500,
+      "retailMinor": 19000,
+      "sku": "MV-FR-0009"
+    },
+    {
+      "key": "rx5440-2000-55",
+      "category": "FRAMES",
+      "manufacturer": "Ray-Ban",
+      "model": "RX5440",
+      "displayModel": "RX5440",
+      "parameters": {
+        "colorCode": "2000",
+        "color": "Black",
+        "eyeSizeMm": 55,
+        "bridgeMm": null,
+        "templeMm": null
+      },
+      "sourceIds": ["rayban-assortment"],
+      "costMinor": 8000,
+      "retailMinor": 20000,
+      "sku": "MV-FR-0010"
+    },
+    {
+      "key": "rx5440-2012-53",
+      "category": "FRAMES",
+      "manufacturer": "Ray-Ban",
+      "model": "RX5440",
+      "displayModel": "RX5440",
+      "parameters": {
+        "colorCode": "2012",
+        "color": "Havana",
+        "eyeSizeMm": 53,
+        "bridgeMm": null,
+        "templeMm": null
+      },
+      "sourceIds": ["rayban-assortment"],
+      "costMinor": 8500,
+      "retailMinor": 21000,
+      "sku": "MV-FR-0011"
+    },
+    {
+      "key": "rx6363-2904-54",
+      "category": "FRAMES",
+      "manufacturer": "Ray-Ban",
+      "model": "RX6363",
+      "displayModel": "RX6363",
+      "parameters": {
+        "colorCode": "2904",
+        "color": "Matte Black on Black",
+        "eyeSizeMm": 54,
+        "bridgeMm": null,
+        "templeMm": null
+      },
+      "sourceIds": ["rayban-assortment"],
+      "costMinor": 9000,
+      "retailMinor": 22000,
+      "sku": "MV-FR-0012"
+    },
+    {
+      "key": "rx6363-2890-54",
+      "category": "FRAMES",
+      "manufacturer": "Ray-Ban",
+      "model": "RX6363",
+      "displayModel": "RX6363",
+      "parameters": {
+        "colorCode": "2890",
+        "color": "Black on Arista",
+        "eyeSizeMm": 54,
+        "bridgeMm": null,
+        "templeMm": null
+      },
+      "sourceIds": ["rayban-assortment"],
+      "costMinor": 9500,
+      "retailMinor": 23000,
+      "sku": "MV-FR-0013"
+    },
+    {
+      "key": "rx6421-2973-52",
+      "category": "FRAMES",
+      "manufacturer": "Ray-Ban",
+      "model": "RX6421",
+      "displayModel": "RX6421",
+      "parameters": {
+        "colorCode": "2973",
+        "color": "Beige on Copper",
+        "eyeSizeMm": 52,
+        "bridgeMm": null,
+        "templeMm": null
+      },
+      "sourceIds": ["rayban-assortment"],
+      "costMinor": 7500,
+      "retailMinor": 19000,
+      "sku": "MV-FR-0014"
+    },
+    {
+      "key": "rx6421-2997-54",
+      "category": "FRAMES",
+      "manufacturer": "Ray-Ban",
+      "model": "RX6421",
+      "displayModel": "RX6421",
+      "parameters": {
+        "colorCode": "2997",
+        "color": "Matte Black on Silver",
+        "eyeSizeMm": 54,
+        "bridgeMm": null,
+        "templeMm": null
+      },
+      "sourceIds": ["rayban-assortment"],
+      "costMinor": 8000,
+      "retailMinor": 20000,
+      "sku": "MV-FR-0015"
+    },
+    {
+      "key": "rx5268-5119-55",
+      "category": "FRAMES",
+      "manufacturer": "Ray-Ban",
+      "model": "RX5268",
+      "displayModel": "RX5268",
+      "parameters": {
+        "colorCode": "5119",
+        "color": "Matte Black",
+        "eyeSizeMm": 55,
+        "bridgeMm": null,
+        "templeMm": null
+      },
+      "sourceIds": ["rayban-assortment"],
+      "costMinor": 8500,
+      "retailMinor": 21000,
+      "sku": "MV-FR-0016"
+    },
+    {
+      "key": "rx5268-5119-50",
+      "category": "FRAMES",
+      "manufacturer": "Ray-Ban",
+      "model": "RX5268",
+      "displayModel": "RX5268",
+      "parameters": {
+        "colorCode": "5119",
+        "color": "Matte Black",
+        "eyeSizeMm": 50,
+        "bridgeMm": null,
+        "templeMm": null
+      },
+      "sourceIds": ["rayban-assortment"],
+      "costMinor": 9000,
+      "retailMinor": 22000,
+      "sku": "MV-FR-0017"
+    },
+    {
+      "key": "rx6335-2503-56",
+      "category": "FRAMES",
+      "manufacturer": "Ray-Ban",
+      "model": "RX6335",
+      "displayModel": "RX6335",
+      "parameters": {
+        "colorCode": "2503",
+        "color": "Matte Black",
+        "eyeSizeMm": 56,
+        "bridgeMm": null,
+        "templeMm": null
+      },
+      "sourceIds": ["rayban-assortment"],
+      "costMinor": 9500,
+      "retailMinor": 23000,
+      "sku": "MV-FR-0018"
+    },
+    {
+      "key": "rx6335-2855-56",
+      "category": "FRAMES",
+      "manufacturer": "Ray-Ban",
+      "model": "RX6335",
+      "displayModel": "RX6335",
+      "parameters": {
+        "colorCode": "2855",
+        "color": "Matte Gunmetal",
+        "eyeSizeMm": 56,
+        "bridgeMm": null,
+        "templeMm": null
+      },
+      "sourceIds": ["rayban-assortment"],
+      "costMinor": 7500,
+      "retailMinor": 19000,
+      "sku": "MV-FR-0019"
+    },
+    {
+      "key": "rx5154-2000-51",
+      "category": "FRAMES",
+      "manufacturer": "Ray-Ban",
+      "model": "RX5154",
+      "displayModel": "RX5154",
+      "parameters": {
+        "colorCode": "2000",
+        "color": "Black",
+        "eyeSizeMm": 51,
+        "bridgeMm": null,
+        "templeMm": null
+      },
+      "sourceIds": ["rayban-assortment"],
+      "costMinor": 8000,
+      "retailMinor": 20000,
+      "sku": "MV-FR-0020"
+    },
+    {
+      "key": "rx5154-2000-53",
+      "category": "FRAMES",
+      "manufacturer": "Ray-Ban",
+      "model": "RX5154",
+      "displayModel": "RX5154",
+      "parameters": {
+        "colorCode": "2000",
+        "color": "Black",
+        "eyeSizeMm": 53,
+        "bridgeMm": null,
+        "templeMm": null
+      },
+      "sourceIds": ["rayban-assortment"],
+      "costMinor": 8500,
+      "retailMinor": 21000,
+      "sku": "MV-FR-0021"
+    },
+    {
+      "key": "rx5154-2001-51",
+      "category": "FRAMES",
+      "manufacturer": "Ray-Ban",
+      "model": "RX5154",
+      "displayModel": "RX5154",
+      "parameters": {
+        "colorCode": "2001",
+        "color": "White Transparent",
+        "eyeSizeMm": 51,
+        "bridgeMm": null,
+        "templeMm": null
+      },
+      "sourceIds": ["rayban-assortment"],
+      "costMinor": 9000,
+      "retailMinor": 22000,
+      "sku": "MV-FR-0022"
+    },
+    {
+      "key": "rx5228-2000-53",
+      "category": "FRAMES",
+      "manufacturer": "Ray-Ban",
+      "model": "RX5228",
+      "displayModel": "RX5228",
+      "parameters": {
+        "colorCode": "2000",
+        "color": "Black",
+        "eyeSizeMm": 53,
+        "bridgeMm": null,
+        "templeMm": null
+      },
+      "sourceIds": ["rayban-assortment"],
+      "costMinor": 9500,
+      "retailMinor": 23000,
+      "sku": "MV-FR-0023"
+    },
+    {
+      "key": "rx5279-2000-55",
+      "category": "FRAMES",
+      "manufacturer": "Ray-Ban",
+      "model": "RX5279",
+      "displayModel": "RX5279",
+      "parameters": {
+        "colorCode": "2000",
+        "color": "Black",
+        "eyeSizeMm": 55,
+        "bridgeMm": null,
+        "templeMm": null
+      },
+      "sourceIds": ["rayban-assortment"],
+      "costMinor": 7500,
+      "retailMinor": 19000,
+      "sku": "MV-FR-0024"
+    },
+    {
+      "key": "rx5285-2034-53",
+      "category": "FRAMES",
+      "manufacturer": "Ray-Ban",
+      "model": "RX5285",
+      "displayModel": "RX5285",
+      "parameters": {
+        "colorCode": "2034",
+        "color": "Black on Transparent",
+        "eyeSizeMm": 53,
+        "bridgeMm": null,
+        "templeMm": null
+      },
+      "sourceIds": ["rayban-assortment"],
+      "costMinor": 8000,
+      "retailMinor": 20000,
+      "sku": "MV-FR-0025"
+    },
+    {
+      "key": "rx5418-8254-54",
+      "category": "FRAMES",
+      "manufacturer": "Ray-Ban",
+      "model": "RX5418",
+      "displayModel": "RX5418",
+      "parameters": {
+        "colorCode": "8254",
+        "color": "Striped Gray Gradient Blue",
+        "eyeSizeMm": 54,
+        "bridgeMm": null,
+        "templeMm": null
+      },
+      "sourceIds": ["rayban-assortment"],
+      "costMinor": 8500,
+      "retailMinor": 21000,
+      "sku": "MV-FR-0026"
+    },
+    {
+      "key": "rx5428-5883-53",
+      "category": "FRAMES",
+      "manufacturer": "Ray-Ban",
+      "model": "RX5428",
+      "displayModel": "RX5428",
+      "parameters": {
+        "colorCode": "5883",
+        "color": "Havana on Light Blu",
+        "eyeSizeMm": 53,
+        "bridgeMm": null,
+        "templeMm": null
+      },
+      "sourceIds": ["rayban-assortment"],
+      "costMinor": 9000,
+      "retailMinor": 22000,
+      "sku": "MV-FR-0027"
+    },
+    {
+      "key": "rx6533-2501-54",
+      "category": "FRAMES",
+      "manufacturer": "Ray-Ban",
+      "model": "RX6533",
+      "displayModel": "RX6533",
+      "parameters": {
+        "colorCode": "2501",
+        "color": "Silver",
+        "eyeSizeMm": 54,
+        "bridgeMm": null,
+        "templeMm": null
+      },
+      "sourceIds": ["rayban-assortment"],
+      "costMinor": 9500,
+      "retailMinor": 23000,
+      "sku": "MV-FR-0028"
+    },
+    {
+      "key": "rx3447v-2500-50",
+      "category": "FRAMES",
+      "manufacturer": "Ray-Ban",
+      "model": "RX3447V",
+      "displayModel": "RX3447V",
+      "parameters": {
+        "colorCode": "2500",
+        "color": "Arista",
+        "eyeSizeMm": 50,
+        "bridgeMm": null,
+        "templeMm": null
+      },
+      "sourceIds": ["rayban-assortment"],
+      "costMinor": 7500,
+      "retailMinor": 19000,
+      "sku": "MV-FR-0029"
+    },
+    {
+      "key": "rx5397-8173-50",
+      "category": "FRAMES",
+      "manufacturer": "Ray-Ban",
+      "model": "RX5397",
+      "displayModel": "RX5397",
+      "parameters": {
+        "colorCode": "8173",
+        "color": "Brown & Grey Havana",
+        "eyeSizeMm": 50,
+        "bridgeMm": null,
+        "templeMm": null
+      },
+      "sourceIds": ["rayban-assortment"],
+      "costMinor": 8000,
+      "retailMinor": 20000,
+      "sku": "MV-FR-0030"
+    },
+    {
+      "key": "rx7216-2000-51",
+      "category": "FRAMES",
+      "manufacturer": "Ray-Ban",
+      "model": "RX7216",
+      "displayModel": "RX7216",
+      "parameters": {
+        "colorCode": "2000",
+        "color": "Black on Silver",
+        "eyeSizeMm": 51,
+        "bridgeMm": null,
+        "templeMm": null
+      },
+      "sourceIds": ["rayban-assortment"],
+      "costMinor": 8500,
+      "retailMinor": 21000,
+      "sku": "MV-FR-0031"
+    },
+    {
+      "key": "ox8046-03-55",
+      "category": "FRAMES",
+      "manufacturer": "Oakley",
+      "model": "OX8046",
+      "displayModel": "Airdrop",
+      "parameters": {
+        "colorCode": "03",
+        "color": "Grey Shadow",
+        "eyeSizeMm": 55,
+        "bridgeMm": null,
+        "templeMm": null
+      },
+      "sourceIds": ["oakley-assortment"],
+      "costMinor": 9000,
+      "retailMinor": 22000,
+      "sku": "MV-FR-0032"
+    },
+    {
+      "key": "ox8046-01-55",
+      "category": "FRAMES",
+      "manufacturer": "Oakley",
+      "model": "OX8046",
+      "displayModel": "Airdrop",
+      "parameters": {
+        "colorCode": "01",
+        "color": "Satin Black",
+        "eyeSizeMm": 55,
+        "bridgeMm": null,
+        "templeMm": null
+      },
+      "sourceIds": ["oakley-assortment"],
+      "costMinor": 9500,
+      "retailMinor": 23000,
+      "sku": "MV-FR-0033"
+    },
+    {
+      "key": "ox8046-01-57",
+      "category": "FRAMES",
+      "manufacturer": "Oakley",
+      "model": "OX8046",
+      "displayModel": "Airdrop",
+      "parameters": {
+        "colorCode": "01",
+        "color": "Satin Black",
+        "eyeSizeMm": 57,
+        "bridgeMm": null,
+        "templeMm": null
+      },
+      "sourceIds": ["oakley-assortment"],
+      "costMinor": 7500,
+      "retailMinor": 19000,
+      "sku": "MV-FR-0034"
+    },
+    {
+      "key": "ox8046-01-59",
+      "category": "FRAMES",
+      "manufacturer": "Oakley",
+      "model": "OX8046",
+      "displayModel": "Airdrop",
+      "parameters": {
+        "colorCode": "01",
+        "color": "Satin Black",
+        "eyeSizeMm": 59,
+        "bridgeMm": null,
+        "templeMm": null
+      },
+      "sourceIds": ["oakley-assortment"],
+      "costMinor": 8000,
+      "retailMinor": 20000,
+      "sku": "MV-FR-0035"
+    },
+    {
+      "key": "ox8046-02-57",
+      "category": "FRAMES",
+      "manufacturer": "Oakley",
+      "model": "OX8046",
+      "displayModel": "Airdrop",
+      "parameters": {
+        "colorCode": "02",
+        "color": "Black Ink",
+        "eyeSizeMm": 57,
+        "bridgeMm": null,
+        "templeMm": null
+      },
+      "sourceIds": ["oakley-assortment"],
+      "costMinor": 8500,
+      "retailMinor": 21000,
+      "sku": "MV-FR-0036"
+    },
+    {
+      "key": "ox8046-01-53",
+      "category": "FRAMES",
+      "manufacturer": "Oakley",
+      "model": "OX8046",
+      "displayModel": "Airdrop",
+      "parameters": {
+        "colorCode": "01",
+        "color": "Satin Black",
+        "eyeSizeMm": 53,
+        "bridgeMm": null,
+        "templeMm": null
+      },
+      "sourceIds": ["oakley-assortment"],
+      "costMinor": 9000,
+      "retailMinor": 22000,
+      "sku": "MV-FR-0037"
+    },
+    {
+      "key": "ox8046-03-53",
+      "category": "FRAMES",
+      "manufacturer": "Oakley",
+      "model": "OX8046",
+      "displayModel": "Airdrop",
+      "parameters": {
+        "colorCode": "03",
+        "color": "Grey Shadow",
+        "eyeSizeMm": 53,
+        "bridgeMm": null,
+        "templeMm": null
+      },
+      "sourceIds": ["oakley-assortment"],
+      "costMinor": 9500,
+      "retailMinor": 23000,
+      "sku": "MV-FR-0038"
+    },
+    {
+      "key": "ox3227-01-55",
+      "category": "FRAMES",
+      "manufacturer": "Oakley",
+      "model": "OX3227",
+      "displayModel": "Fuller",
+      "parameters": {
+        "colorCode": "01",
+        "color": "Satin Black",
+        "eyeSizeMm": 55,
+        "bridgeMm": null,
+        "templeMm": null
+      },
+      "sourceIds": ["oakley-assortment"],
+      "costMinor": 7500,
+      "retailMinor": 19000,
+      "sku": "MV-FR-0039"
+    },
+    {
+      "key": "ox3227-01-57",
+      "category": "FRAMES",
+      "manufacturer": "Oakley",
+      "model": "OX3227",
+      "displayModel": "Fuller",
+      "parameters": {
+        "colorCode": "01",
+        "color": "Satin Black",
+        "eyeSizeMm": 57,
+        "bridgeMm": null,
+        "templeMm": null
+      },
+      "sourceIds": ["oakley-assortment"],
+      "costMinor": 8000,
+      "retailMinor": 20000,
+      "sku": "MV-FR-0040"
+    },
+    {
+      "key": "ox3227-02-55",
+      "category": "FRAMES",
+      "manufacturer": "Oakley",
+      "model": "OX3227",
+      "displayModel": "Fuller",
+      "parameters": {
+        "colorCode": "02",
+        "color": "Pewter",
+        "eyeSizeMm": 55,
+        "bridgeMm": null,
+        "templeMm": null
+      },
+      "sourceIds": ["oakley-assortment"],
+      "costMinor": 8500,
+      "retailMinor": 21000,
+      "sku": "MV-FR-0041"
+    },
+    {
+      "key": "ox3217-01-55",
+      "category": "FRAMES",
+      "manufacturer": "Oakley",
+      "model": "OX3217",
+      "displayModel": "Socket 5.0",
+      "parameters": {
+        "colorCode": "01",
+        "color": "Satin Black",
+        "eyeSizeMm": 55,
+        "bridgeMm": null,
+        "templeMm": null
+      },
+      "sourceIds": ["oakley-assortment"],
+      "costMinor": 9000,
+      "retailMinor": 22000,
+      "sku": "MV-FR-0042"
+    },
+    {
+      "key": "ox3217-02-55",
+      "category": "FRAMES",
+      "manufacturer": "Oakley",
+      "model": "OX3217",
+      "displayModel": "Socket 5.0",
+      "parameters": {
+        "colorCode": "02",
+        "color": "Pewter",
+        "eyeSizeMm": 55,
+        "bridgeMm": null,
+        "templeMm": null
+      },
+      "sourceIds": ["oakley-assortment"],
+      "costMinor": 9500,
+      "retailMinor": 23000,
+      "sku": "MV-FR-0043"
+    },
+    {
+      "key": "ox3217-01-57",
+      "category": "FRAMES",
+      "manufacturer": "Oakley",
+      "model": "OX3217",
+      "displayModel": "Socket 5.0",
+      "parameters": {
+        "colorCode": "01",
+        "color": "Satin Black",
+        "eyeSizeMm": 57,
+        "bridgeMm": null,
+        "templeMm": null
+      },
+      "sourceIds": ["oakley-assortment"],
+      "costMinor": 7500,
+      "retailMinor": 19000,
+      "sku": "MV-FR-0044"
+    },
+    {
+      "key": "ox3218-01-56",
+      "category": "FRAMES",
+      "manufacturer": "Oakley",
+      "model": "OX3218",
+      "displayModel": "Socket 5.5",
+      "parameters": {
+        "colorCode": "01",
+        "color": "Polished Black",
+        "eyeSizeMm": 56,
+        "bridgeMm": null,
+        "templeMm": null
+      },
+      "sourceIds": ["oakley-assortment"],
+      "costMinor": 8000,
+      "retailMinor": 20000,
+      "sku": "MV-FR-0045"
+    },
+    {
+      "key": "ox3218-02-54",
+      "category": "FRAMES",
+      "manufacturer": "Oakley",
+      "model": "OX3218",
+      "displayModel": "Socket 5.5",
+      "parameters": {
+        "colorCode": "02",
+        "color": "Pewter",
+        "eyeSizeMm": 54,
+        "bridgeMm": null,
+        "templeMm": null
+      },
+      "sourceIds": ["oakley-assortment"],
+      "costMinor": 8500,
+      "retailMinor": 21000,
+      "sku": "MV-FR-0046"
+    },
+    {
+      "key": "ox3218-01-54",
+      "category": "FRAMES",
+      "manufacturer": "Oakley",
+      "model": "OX3218",
+      "displayModel": "Socket 5.5",
+      "parameters": {
+        "colorCode": "01",
+        "color": "Polished Black",
+        "eyeSizeMm": 54,
+        "bridgeMm": null,
+        "templeMm": null
+      },
+      "sourceIds": ["oakley-assortment"],
+      "costMinor": 9000,
+      "retailMinor": 22000,
+      "sku": "MV-FR-0047"
+    },
+    {
+      "key": "ox8081-12-53",
+      "category": "FRAMES",
+      "manufacturer": "Oakley",
+      "model": "OX8081",
+      "displayModel": "Plank 2.0",
+      "parameters": {
+        "colorCode": "12",
+        "color": "Polished Black Clear Fade",
+        "eyeSizeMm": 53,
+        "bridgeMm": null,
+        "templeMm": null
+      },
+      "sourceIds": ["oakley-assortment"],
+      "costMinor": 9500,
+      "retailMinor": 23000,
+      "sku": "MV-FR-0048"
+    },
+    {
+      "key": "ox8081-01-53",
+      "category": "FRAMES",
+      "manufacturer": "Oakley",
+      "model": "OX8081",
+      "displayModel": "Plank 2.0",
+      "parameters": {
+        "colorCode": "01",
+        "color": "Satin Black",
+        "eyeSizeMm": 53,
+        "bridgeMm": null,
+        "templeMm": null
+      },
+      "sourceIds": ["oakley-assortment"],
+      "costMinor": 7500,
+      "retailMinor": 19000,
+      "sku": "MV-FR-0049"
+    },
+    {
+      "key": "ox8081-06-55",
+      "category": "FRAMES",
+      "manufacturer": "Oakley",
+      "model": "OX8081",
+      "displayModel": "Plank 2.0",
+      "parameters": {
+        "colorCode": "06",
+        "color": "Polished Grey Smoke / Chrome",
+        "eyeSizeMm": 55,
+        "bridgeMm": null,
+        "templeMm": null
+      },
+      "sourceIds": ["oakley-assortment"],
+      "costMinor": 8000,
+      "retailMinor": 20000,
+      "sku": "MV-FR-0050"
+    },
+    {
+      "key": "ox8156-01-56",
+      "category": "FRAMES",
+      "manufacturer": "Oakley",
+      "model": "OX8156",
+      "displayModel": "Holbrook RX",
+      "parameters": {
+        "colorCode": "01",
+        "color": "Satin Black / Chrome",
+        "eyeSizeMm": 56,
+        "bridgeMm": null,
+        "templeMm": null
+      },
+      "sourceIds": ["oakley-assortment"],
+      "costMinor": 8500,
+      "retailMinor": 21000,
+      "sku": "MV-FR-0051"
+    },
+    {
+      "key": "ox8156-06-56",
+      "category": "FRAMES",
+      "manufacturer": "Oakley",
+      "model": "OX8156",
+      "displayModel": "Holbrook RX",
+      "parameters": {
+        "colorCode": "06",
+        "color": "Pol Blk Clr Fde",
+        "eyeSizeMm": 56,
+        "bridgeMm": null,
+        "templeMm": null
+      },
+      "sourceIds": ["oakley-assortment"],
+      "costMinor": 9000,
+      "retailMinor": 22000,
+      "sku": "MV-FR-0052"
+    },
+    {
+      "key": "ox8153-01-55",
+      "category": "FRAMES",
+      "manufacturer": "Oakley",
+      "model": "OX8153",
+      "displayModel": "Metalink",
+      "parameters": {
+        "colorCode": "01",
+        "color": "Satin Black / Chrome",
+        "eyeSizeMm": 55,
+        "bridgeMm": null,
+        "templeMm": null
+      },
+      "sourceIds": ["oakley-assortment"],
+      "costMinor": 9500,
+      "retailMinor": 23000,
+      "sku": "MV-FR-0053"
+    },
+    {
+      "key": "ox8153-05-55",
+      "category": "FRAMES",
+      "manufacturer": "Oakley",
+      "model": "OX8153",
+      "displayModel": "Metalink",
+      "parameters": {
+        "colorCode": "05",
+        "color": "Satin Grey Smoke / Brick Red",
+        "eyeSizeMm": 55,
+        "bridgeMm": null,
+        "templeMm": null
+      },
+      "sourceIds": ["oakley-assortment"],
+      "costMinor": 7500,
+      "retailMinor": 19000,
+      "sku": "MV-FR-0054"
+    },
+    {
+      "key": "ox8060-10-57",
+      "category": "FRAMES",
+      "manufacturer": "Oakley",
+      "model": "OX8060",
+      "displayModel": "Overhead",
+      "parameters": {
+        "colorCode": "10",
+        "color": "Matte Carbon",
+        "eyeSizeMm": 57,
+        "bridgeMm": null,
+        "templeMm": null
+      },
+      "sourceIds": ["oakley-assortment"],
+      "costMinor": 8000,
+      "retailMinor": 20000,
+      "sku": "MV-FR-0055"
+    },
+    {
+      "key": "ox8060-01-59",
+      "category": "FRAMES",
+      "manufacturer": "Oakley",
+      "model": "OX8060",
+      "displayModel": "Overhead",
+      "parameters": {
+        "colorCode": "01",
+        "color": "Satin Black",
+        "eyeSizeMm": 59,
+        "bridgeMm": null,
+        "templeMm": null
+      },
+      "sourceIds": ["oakley-assortment"],
+      "costMinor": 8500,
+      "retailMinor": 21000,
+      "sku": "MV-FR-0056"
+    },
+    {
+      "key": "ox8032-01-57",
+      "category": "FRAMES",
+      "manufacturer": "Oakley",
+      "model": "OX8032",
+      "displayModel": "Hex Jector",
+      "parameters": {
+        "colorCode": "01",
+        "color": "Satin Black",
+        "eyeSizeMm": 57,
+        "bridgeMm": null,
+        "templeMm": null
+      },
+      "sourceIds": ["oakley-assortment"],
+      "costMinor": 9000,
+      "retailMinor": 22000,
+      "sku": "MV-FR-0057"
+    },
+    {
+      "key": "ox8032-02-55",
+      "category": "FRAMES",
+      "manufacturer": "Oakley",
+      "model": "OX8032",
+      "displayModel": "Hex Jector",
+      "parameters": {
+        "colorCode": "02",
+        "color": "Satin Grey Smoke",
+        "eyeSizeMm": 55,
+        "bridgeMm": null,
+        "templeMm": null
+      },
+      "sourceIds": ["oakley-assortment"],
+      "costMinor": 9500,
+      "retailMinor": 23000,
+      "sku": "MV-FR-0058"
+    },
+    {
+      "key": "ox8183-02-58",
+      "category": "FRAMES",
+      "manufacturer": "Oakley",
+      "model": "OX8183",
+      "displayModel": "Bat Flip",
+      "parameters": {
+        "colorCode": "02",
+        "color": "Grey Shadow",
+        "eyeSizeMm": 58,
+        "bridgeMm": null,
+        "templeMm": null
+      },
+      "sourceIds": ["oakley-assortment"],
+      "costMinor": 7500,
+      "retailMinor": 19000,
+      "sku": "MV-FR-0059"
+    },
+    {
+      "key": "ox8183-01-58",
+      "category": "FRAMES",
+      "manufacturer": "Oakley",
+      "model": "OX8183",
+      "displayModel": "Bat Flip",
+      "parameters": {
+        "colorCode": "01",
+        "color": "Satin Black",
+        "eyeSizeMm": 58,
+        "bridgeMm": null,
+        "templeMm": null
+      },
+      "sourceIds": ["oakley-assortment"],
+      "costMinor": 8000,
+      "retailMinor": 20000,
+      "sku": "MV-FR-0060"
+    },
+    {
+      "key": "supply-01",
+      "category": "SUPPLIES",
+      "manufacturer": "",
+      "model": "Microfiber cleaning cloth",
+      "parameters": {
+        "unit": "cloth"
+      },
+      "sourceIds": [],
+      "costMinor": 300,
+      "retailMinor": 800,
+      "sku": "MV-SU-0001"
+    },
+    {
+      "key": "supply-02",
+      "category": "SUPPLIES",
+      "manufacturer": "",
+      "model": "Lens cleaning spray 60 mL",
+      "parameters": {
+        "unit": "bottle"
+      },
+      "sourceIds": [],
+      "costMinor": 375,
+      "retailMinor": 925,
+      "sku": "MV-SU-0002"
+    },
+    {
+      "key": "supply-03",
+      "category": "SUPPLIES",
+      "manufacturer": "",
+      "model": "Hard spectacle case",
+      "parameters": {
+        "unit": "case"
+      },
+      "sourceIds": [],
+      "costMinor": 450,
+      "retailMinor": 1050,
+      "sku": "MV-SU-0003"
+    },
+    {
+      "key": "supply-04",
+      "category": "SUPPLIES",
+      "manufacturer": "",
+      "model": "Soft spectacle pouch",
+      "parameters": {
+        "unit": "pouch"
+      },
+      "sourceIds": [],
+      "costMinor": 525,
+      "retailMinor": 1175,
+      "sku": "MV-SU-0004"
+    },
+    {
+      "key": "supply-05",
+      "category": "SUPPLIES",
+      "manufacturer": "",
+      "model": "Contact lens storage case",
+      "parameters": {
+        "unit": "case"
+      },
+      "sourceIds": [],
+      "costMinor": 600,
+      "retailMinor": 1300,
+      "sku": "MV-SU-0005"
+    },
+    {
+      "key": "supply-06",
+      "category": "SUPPLIES",
+      "manufacturer": "",
+      "model": "Disposable chinrest papers",
+      "parameters": {
+        "unit": "box (500 sheets)"
+      },
+      "sourceIds": [],
+      "costMinor": 675,
+      "retailMinor": 1425,
+      "sku": "MV-SU-0006"
+    },
+    {
+      "key": "supply-07",
+      "category": "SUPPLIES",
+      "manufacturer": "",
+      "model": "Nitrile examination gloves medium",
+      "parameters": {
+        "unit": "box (100 gloves)"
+      },
+      "sourceIds": [],
+      "costMinor": 750,
+      "retailMinor": 1550,
+      "sku": "MV-SU-0007"
+    },
+    {
+      "key": "supply-08",
+      "category": "SUPPLIES",
+      "manufacturer": "",
+      "model": "Nitrile examination gloves large",
+      "parameters": {
+        "unit": "box (100 gloves)"
+      },
+      "sourceIds": [],
+      "costMinor": 825,
+      "retailMinor": 1675,
+      "sku": "MV-SU-0008"
+    },
+    {
+      "key": "supply-09",
+      "category": "SUPPLIES",
+      "manufacturer": "",
+      "model": "Alcohol prep pads",
+      "parameters": {
+        "unit": "box (200 pads)"
+      },
+      "sourceIds": [],
+      "costMinor": 900,
+      "retailMinor": 1800,
+      "sku": "MV-SU-0009"
+    },
+    {
+      "key": "supply-10",
+      "category": "SUPPLIES",
+      "manufacturer": "",
+      "model": "Frame adjustment nose pads",
+      "parameters": {
+        "unit": "pair"
+      },
+      "sourceIds": [],
+      "costMinor": 975,
+      "retailMinor": 1925,
+      "sku": "MV-SU-0010"
+    },
+    {
+      "key": "supply-11",
+      "category": "SUPPLIES",
+      "manufacturer": "",
+      "model": "Silicone temple tips",
+      "parameters": {
+        "unit": "pair"
+      },
+      "sourceIds": [],
+      "costMinor": 1050,
+      "retailMinor": 2050,
+      "sku": "MV-SU-0011"
+    },
+    {
+      "key": "supply-12",
+      "category": "SUPPLIES",
+      "manufacturer": "",
+      "model": "Spectacle screw assortment",
+      "parameters": {
+        "unit": "kit"
+      },
+      "sourceIds": [],
+      "costMinor": 1125,
+      "retailMinor": 2175,
+      "sku": "MV-SU-0012"
+    },
+    {
+      "key": "supply-13",
+      "category": "SUPPLIES",
+      "manufacturer": "",
+      "model": "Patient trial-lens instruction card",
+      "parameters": {
+        "unit": "pack (50 cards)"
+      },
+      "sourceIds": [],
+      "costMinor": 1200,
+      "retailMinor": 2300,
+      "sku": "MV-SU-0013"
+    },
+    {
+      "key": "supply-14",
+      "category": "SUPPLIES",
+      "manufacturer": "",
+      "model": "Occluder",
+      "parameters": {
+        "unit": "each"
+      },
+      "sourceIds": [],
+      "costMinor": 1275,
+      "retailMinor": 2425,
+      "sku": "MV-SU-0014"
+    },
+    {
+      "key": "supply-15",
+      "category": "SUPPLIES",
+      "manufacturer": "",
+      "model": "Disposable trial dispensing tray",
+      "parameters": {
+        "unit": "pack (25 trays)"
+      },
+      "sourceIds": [],
+      "costMinor": 1350,
+      "retailMinor": 2550,
+      "sku": "MV-SU-0015"
+    },
+    {
+      "key": "supply-16",
+      "category": "SUPPLIES",
+      "manufacturer": "",
+      "model": "Contact lens handling mirror",
+      "parameters": {
+        "unit": "each"
+      },
+      "sourceIds": [],
+      "costMinor": 1425,
+      "retailMinor": 2675,
+      "sku": "MV-SU-0016"
+    },
+    {
+      "key": "supply-17",
+      "category": "SUPPLIES",
+      "manufacturer": "",
+      "model": "Lens cleaning tissue",
+      "parameters": {
+        "unit": "box (100 tissues)"
+      },
+      "sourceIds": [],
+      "costMinor": 1500,
+      "retailMinor": 2800,
+      "sku": "MV-SU-0017"
+    },
+    {
+      "key": "supply-18",
+      "category": "SUPPLIES",
+      "manufacturer": "",
+      "model": "Frame display label",
+      "parameters": {
+        "unit": "pack (100 labels)"
+      },
+      "sourceIds": [],
+      "costMinor": 1575,
+      "retailMinor": 2925,
+      "sku": "MV-SU-0018"
+    }
+  ]
+}

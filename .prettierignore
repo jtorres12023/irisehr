@@ -1,0 +1,10 @@
+node_modules
+.next
+.local
+test-results
+playwright-report
+package-lock.json
+AGENTS.md
+prisma/migrations
+.next-demo
+.next-e2e

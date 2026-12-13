@@ -1,0 +1,3280 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  ADMIN
+  FRONT_DESK
+  TECHNICIAN
+  OPTOMETRIST
+}
+
+enum AppointmentStatus {
+  NO_SHOW
+  SCHEDULED
+  CHECKED_IN
+  IN_PROGRESS
+  COMPLETED
+  CANCELLED
+}
+
+enum EncounterStatus {
+  DRAFT
+  SIGNED
+}
+
+enum PrescriptionKind {
+  SPECTACLE
+  CONTACT_LENS
+}
+
+model User {
+  id           String       @id @default(cuid())
+  email        String       @unique
+  name         String
+  passwordHash String
+  active       Boolean      @default(true)
+  memberships  Membership[]
+  sessions     Session[]
+  failedLogins Int          @default(0)
+  lockedUntil  DateTime?
+}
+
+model Session {
+  id        String   @id
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+  createdAt DateTime @default(dbgenerated("(CURRENT_TIMESTAMP AT TIME ZONE 'UTC'::text)"))
+}
+
+model Practice {
+  id          String       @id @default(cuid())
+  name        String
+  timezone    String       @default("America/Boise")
+  address     String
+  memberships Membership[]
+}
+
+model Membership {
+  timekeepingManager Boolean         @default(false)
+  timekeepingVersion Int             @default(1)
+  id                 String          @id @default(cuid())
+  userId             String
+  practiceId         String
+  roles              Role[]
+  active             Boolean         @default(true)
+  user               User            @relation(fields: [userId], references: [id])
+  practice           Practice        @relation(fields: [practiceId], references: [id])
+  scheduleHours      ScheduleHours[]
+  scheduleBlocks     ScheduleBlock[]
+
+  @@unique([userId, practiceId])
+}
+
+model Location {
+  id            String          @id @default(cuid())
+  practiceId    String
+  name          String
+  address       String
+  scheduleHours ScheduleHours[]
+
+  @@unique([practiceId, id])
+}
+
+model Patient {
+  workTasks                WorkTask[]
+  collectionsVersion       Int                        @default(0)
+  statements               BillingStatement[]
+  collectionTasks          CollectionTask[]
+  billingContactPreference BillingContactPreference[]
+  collectionEvents         CollectionEvent[]
+  collectionsRequests      CollectionsRequest[]
+  id                       String                     @id @default(cuid())
+  practiceId               String
+  mrn                      String
+  firstName                String
+  lastName                 String
+  dateOfBirth              DateTime                   @db.Date
+  phone                    String                     @default("")
+  email                    String                     @default("")
+  guardian                 String                     @default("")
+  insurance                String                     @default("")
+  insuranceStatus          String                     @default("UNKNOWN")
+  insuranceVersion         Int                        @default(0)
+  billingVersion           Int                        @default(0)
+  billingInvoices          BillingInvoice[]
+  billingEntries           BillingEntry[]
+  billingOperations        BillingOperation[]
+  eligibilityRequests      EligibilityRequest[]
+  insurancePolicies        InsurancePolicy[]
+  insuranceRevisions       InsuranceRevision[]
+  insuranceEvidence        InsuranceEvidence[]
+  allergies                String                     @default("Unknown — not reviewed")
+  medications              String                     @default("Not reviewed")
+  medicalHistory           String                     @default("")
+  ocularHistory            String                     @default("")
+  history                  Json                       @default("{}")
+  demographicsVersion      Int                        @default(0)
+  demographicsRevisions    PatientDetailsRevision[]
+  activityLinks            PatientActivityLink[]
+  historyVersion           Int                        @default(0)
+  historyRevisions         PatientHistoryRevision[]
+  createdAt                DateTime                   @default(dbgenerated("(CURRENT_TIMESTAMP AT TIME ZONE 'UTC'::text)"))
+  appointments             Appointment[]
+  encounters               Encounter[]
+  prescriptions            Prescription[]
+  documents                Document[]
+  refractions              RefractionRecord[]
+
+  @@unique([practiceId, id])
+  @@unique([practiceId, mrn])
+  @@index([practiceId, lastName, firstName])
+}
+
+model Appointment {
+  version               Int                   @default(1)
+  revisions             AppointmentRevision[]
+  id                    String                @id @default(cuid())
+  practiceId            String
+  patientId             String
+  patient               Patient               @relation(fields: [practiceId, patientId], references: [practiceId, id])
+  locationId            String
+  providerId            String
+  startsAt              DateTime
+  endsAt                DateTime
+  reason                String
+  status                AppointmentStatus     @default(SCHEDULED)
+  encounter             Encounter?
+  confirmedAt           DateTime?
+  eligibilityRequests   EligibilityRequest[]
+  notices               AppointmentNotice[]
+  insuranceRequirements Json                  @default("{}")
+
+  @@unique([practiceId, id, patientId])
+  @@unique([practiceId, id])
+  @@index([practiceId, startsAt])
+}
+
+model Encounter {
+  clinicalOn      DateTime?          @db.Date
+  demoImport      Json?
+  workTasks       WorkTask[]
+  closure         VisitClosure?
+  billingInvoices BillingInvoice[]
+  id              String             @id @default(cuid())
+  practiceId      String
+  patientId       String
+  patient         Patient            @relation(fields: [practiceId, patientId], references: [practiceId, id])
+  appointmentId   String?            @unique
+  appointment     Appointment?       @relation(fields: [practiceId, appointmentId], references: [practiceId, id])
+  providerId      String
+  template        String
+  templateVersion Int                @default(1)
+  status          EncounterStatus    @default(DRAFT)
+  version         Int                @default(1)
+  findings        Json
+  diagnosis       String             @default("")
+  procedureCodes  String             @default("")
+  createdAt       DateTime           @default(dbgenerated("(CURRENT_TIMESTAMP AT TIME ZONE 'UTC'::text)"))
+  updatedAt       DateTime           @updatedAt
+  signedAt        DateTime?
+  signedBy        String?
+  signedSnapshot  Json?
+  signedPdf       Bytes?
+  measurements    Measurement[]
+  addenda         Addendum[]
+  refractions     RefractionRecord[]
+  phraseUses      ExamPhraseUse[]
+
+  @@unique([practiceId, id])
+  @@unique([practiceId, appointmentId])
+  @@unique([practiceId, id, patientId])
+  @@index([practiceId, patientId, createdAt])
+}
+
+model Measurement {
+  id          String    @id @default(cuid())
+  practiceId  String
+  encounterId String
+  encounter   Encounter @relation(fields: [practiceId, encounterId], references: [practiceId, id])
+  key         String
+  eye         String
+  value       String
+  unit        String
+  method      String    @default("")
+  measuredAt  DateTime
+  authorId    String
+
+  @@unique([practiceId, encounterId, key, eye])
+}
+
+model Addendum {
+  id          String    @id @default(cuid())
+  practiceId  String
+  encounterId String
+  encounter   Encounter @relation(fields: [practiceId, encounterId], references: [practiceId, id])
+  authorId    String
+  authorName  String
+  text        String
+  createdAt   DateTime  @default(dbgenerated("(CURRENT_TIMESTAMP AT TIME ZONE 'UTC'::text)"))
+}
+
+model Prescription {
+  id             String                   @id @default(cuid())
+  practiceId     String
+  patientId      String
+  patient        Patient                  @relation(fields: [practiceId, patientId], references: [practiceId, id])
+  kind           PrescriptionKind
+  parameters     Json
+  providerId     String
+  providerName   String
+  issuedAt       DateTime                 @default(dbgenerated("(CURRENT_TIMESTAMP AT TIME ZONE 'UTC'::text)"))
+  expiresAt      DateTime                 @db.Date
+  medicalReason  String                   @default("")
+  issuedSnapshot Json                     @default("{}")
+  release        PrescriptionRelease?
+  disposition    PrescriptionDisposition?
+
+  @@unique([practiceId, id])
+  @@index([practiceId, patientId])
+}
+
+model PrescriptionRelease {
+  id             String       @id @default(cuid())
+  practiceId     String
+  prescriptionId String       @unique
+  prescription   Prescription @relation(fields: [practiceId, prescriptionId], references: [practiceId, id])
+  method         String       @default("PAPER")
+  outcome        String
+  acknowledgment String
+  witnessId      String
+  releasedAt     DateTime     @default(dbgenerated("(CURRENT_TIMESTAMP AT TIME ZONE 'UTC'::text)"))
+
+  @@unique([practiceId, prescriptionId])
+}
+
+model Document {
+  id                String           @id @default(cuid())
+  practiceId        String
+  patientId         String
+  patient           Patient          @relation(fields: [practiceId, patientId], references: [practiceId, id])
+  name              String
+  mimeType          String
+  storageKey        String           @unique
+  size              Int
+  sha256            String
+  category          String           @default("CLINICAL")
+  insurancePurpose  String?
+  insurancePolicyId String?
+  insurancePolicy   InsurancePolicy? @relation(fields: [practiceId, insurancePolicyId, patientId], references: [practiceId, id, patientId])
+  status            String           @default("QUARANTINED")
+  createdAt         DateTime         @default(dbgenerated("(CURRENT_TIMESTAMP AT TIME ZONE 'UTC'::text)"))
+
+  @@unique([practiceId, id])
+}
+
+model AuditEvent {
+  patientActivity PatientActivityLink[]
+  id              String                @id @default(cuid())
+  practiceId      String
+  actorId         String
+  actorName       String
+  action          String
+  entityType      String
+  entityId        String
+  detail          Json                  @default("{}")
+  createdAt       DateTime              @default(dbgenerated("(CURRENT_TIMESTAMP AT TIME ZONE 'UTC'::text)"))
+
+  @@unique([practiceId, id])
+  @@index([practiceId, createdAt])
+}
+
+model Job {
+  id         String   @id @default(cuid())
+  practiceId String
+  kind       String
+  payload    Json
+  status     String   @default("PENDING")
+  attempts   Int      @default(0)
+  createdAt  DateTime @default(dbgenerated("(CURRENT_TIMESTAMP AT TIME ZONE 'UTC'::text)"))
+  updatedAt  DateTime @updatedAt
+
+  @@index([practiceId, status])
+}
+
+enum ImportStatus {
+  PENDING
+  ERROR
+  ACCEPTED
+  REJECTED
+}
+
+enum RefractionStage {
+  OBJECTIVE
+  SUBJECTIVE
+  LENSOMETRY
+}
+
+model DeviceConnection {
+  id             String                @id @default(cuid())
+  practiceId     String
+  name           String
+  manufacturer   String                @default("")
+  model          String                @default("")
+  kind           String                @default("GENERIC")
+  active         Boolean               @default(true)
+  lastReceivedAt DateTime?
+  createdAt      DateTime              @default(dbgenerated("(CURRENT_TIMESTAMP AT TIME ZONE 'UTC'::text)"))
+  batches        InstrumentImport[]
+  credentials    ConnectorCredential[]
+
+  @@unique([practiceId, id])
+}
+
+// Authentication routing only. No patient data or raw tokens live in this global table.
+model ConnectorCredential {
+  id           String           @id @default(cuid())
+  tokenHash    String           @unique
+  practiceId   String
+  connectionId String
+  connection   DeviceConnection @relation(fields: [practiceId, connectionId], references: [practiceId, id])
+  active       Boolean          @default(true)
+  expiresAt    DateTime
+  createdAt    DateTime         @default(dbgenerated("(CURRENT_TIMESTAMP AT TIME ZONE 'UTC'::text)"))
+
+  @@index([practiceId, connectionId])
+}
+
+model InstrumentImport {
+  id              String            @id @default(cuid())
+  practiceId      String
+  connectionId    String
+  connection      DeviceConnection  @relation(fields: [practiceId, connectionId], references: [practiceId, id])
+  sourceMessageId String
+  digest          String
+  format          String
+  adapter         String
+  rawPayload      String            @db.Text
+  normalized      Json?
+  sourceSnapshot  Json
+  errors          Json
+  warnings        Json
+  status          ImportStatus      @default(PENDING)
+  receivedAt      DateTime          @default(dbgenerated("(CURRENT_TIMESTAMP AT TIME ZONE 'UTC'::text)"))
+  receivedBy      String
+  reviewedAt      DateTime?
+  reviewedBy      String?
+  reviewerName    String?
+  reviewNote      String            @default("")
+  refraction      RefractionRecord?
+
+  @@unique([practiceId, id])
+  @@unique([practiceId, connectionId, sourceMessageId])
+  @@index([practiceId, status, receivedAt])
+}
+
+model RefractionRecord {
+  id           String            @id @default(cuid())
+  practiceId   String
+  patientId    String
+  patient      Patient           @relation(fields: [practiceId, patientId], references: [practiceId, id])
+  encounterId  String
+  encounter    Encounter         @relation(fields: [practiceId, encounterId, patientId], references: [practiceId, id, patientId])
+  importId     String?           @unique
+  importedFrom InstrumentImport? @relation(fields: [practiceId, importId], references: [practiceId, id])
+  stage        RefractionStage
+  measurements Json
+  source       Json
+  measuredAt   DateTime?
+  recordedAt   DateTime          @default(dbgenerated("(CURRENT_TIMESTAMP AT TIME ZONE 'UTC'::text)"))
+  reviewedBy   String
+  reviewerName String
+  reviewNote   String            @default("")
+
+  @@unique([practiceId, id])
+  @@unique([practiceId, importId])
+  @@index([practiceId, patientId, encounterId])
+}
+
+model PatientHistoryRevision {
+  id           String   @id @default(cuid())
+  practiceId   String
+  patientId    String
+  patient      Patient  @relation(fields: [practiceId, patientId], references: [practiceId, id])
+  version      Int
+  section      String
+  kind         String
+  before       Json
+  after        Json
+  reviewerId   String
+  reviewerName String
+  createdAt    DateTime @default(dbgenerated("(CURRENT_TIMESTAMP AT TIME ZONE 'UTC'::text)"))
+
+  @@unique([practiceId, patientId, version])
+  @@index([practiceId, patientId, createdAt])
+}
+
+model PatientDetailsRevision {
+  id         String   @id @default(cuid())
+  practiceId String
+  patientId  String
+  patient    Patient  @relation(fields: [practiceId, patientId], references: [practiceId, id])
+  version    Int
+  before     Json
+  after      Json
+  actorId    String
+  actorName  String
+  createdAt  DateTime @default(dbgenerated("(CURRENT_TIMESTAMP AT TIME ZONE 'UTC'::text)"))
+
+  @@unique([practiceId, patientId, version])
+  @@index([practiceId, patientId, createdAt])
+}
+
+model PatientActivityLink {
+  eventId    String     @id
+  practiceId String
+  patientId  String
+  event      AuditEvent @relation(fields: [practiceId, eventId], references: [practiceId, id])
+  patient    Patient    @relation(fields: [practiceId, patientId], references: [practiceId, id])
+
+  @@index([practiceId, patientId])
+}
+
+model ExamQuickPhrase {
+  id         String          @id @default(cuid())
+  practiceId String
+  authorId   String
+  label      String
+  target     String
+  text       String
+  version    Int             @default(1)
+  active     Boolean         @default(true)
+  createdAt  DateTime        @default(dbgenerated("(CURRENT_TIMESTAMP AT TIME ZONE 'UTC'::text)"))
+  uses       ExamPhraseUse[]
+
+  @@unique([practiceId, id])
+  @@index([practiceId, authorId, active])
+}
+
+model ExamPhraseUse {
+  id          String          @id
+  practiceId  String
+  encounterId String
+  encounter   Encounter       @relation(fields: [practiceId, encounterId], references: [practiceId, id])
+  phraseId    String
+  phrase      ExamQuickPhrase @relation(fields: [practiceId, phraseId], references: [practiceId, id])
+  target      String
+  kind        String
+  undoOf      String?
+  snapshot    Json
+  actorId     String
+  actorName   String
+  createdAt   DateTime        @default(dbgenerated("(CURRENT_TIMESTAMP AT TIME ZONE 'UTC'::text)"))
+
+  @@index([practiceId, encounterId, createdAt])
+}
+
+model ScheduleHours {
+  id         String     @id @default(cuid())
+  practiceId String
+  providerId String
+  locationId String
+  windows    Json
+  provider   Membership @relation(fields: [providerId, practiceId], references: [userId, practiceId])
+  location   Location   @relation(fields: [practiceId, locationId], references: [practiceId, id])
+  version    Int        @default(1)
+  updatedAt  DateTime   @updatedAt
+
+  @@unique([practiceId, providerId, locationId])
+}
+
+model ScheduleBlock {
+  id         String     @id @default(cuid())
+  practiceId String
+  providerId String
+  startsAt   DateTime
+  endsAt     DateTime
+  label      String
+  provider   Membership @relation(fields: [providerId, practiceId], references: [userId, practiceId])
+  active     Boolean    @default(true)
+  createdAt  DateTime   @default(dbgenerated("(CURRENT_TIMESTAMP AT TIME ZONE 'UTC'::text)"))
+
+  @@index([practiceId, providerId, startsAt])
+}
+
+model AppointmentNotice {
+  id              String      @id @default(cuid())
+  practiceId      String
+  appointmentId   String
+  appointment     Appointment @relation(fields: [practiceId, appointmentId], references: [practiceId, id])
+  channel         String
+  recipient       String
+  body            String
+  status          String      @default("NOT_CONFIGURED")
+  consentBy       String
+  consentAt       DateTime    @default(dbgenerated("(CURRENT_TIMESTAMP AT TIME ZONE 'UTC'::text)"))
+  templateVersion Int         @default(1)
+  createdAt       DateTime    @default(dbgenerated("(CURRENT_TIMESTAMP AT TIME ZONE 'UTC'::text)"))
+
+  @@unique([practiceId, appointmentId, channel])
+}
+
+model InsurancePolicy {
+  id                  String               @id @default(cuid())
+  practiceId          String
+  patientId           String
+  patient             Patient              @relation(fields: [practiceId, patientId], references: [practiceId, id])
+  version             Int                  @default(1)
+  data                Json
+  createdAt           DateTime             @default(dbgenerated("(CURRENT_TIMESTAMP AT TIME ZONE 'UTC'::text)"))
+  updatedAt           DateTime             @updatedAt
+  eligibilityRequests EligibilityRequest[]
+  evidence            InsuranceEvidence[]
+  documents           Document[]
+
+  @@unique([practiceId, id, patientId])
+  @@index([practiceId, patientId])
+}
+
+model InsuranceRevision {
+  id               String   @id @default(cuid())
+  practiceId       String
+  patientId        String
+  patient          Patient  @relation(fields: [practiceId, patientId], references: [practiceId, id])
+  policyId         String?
+  workspaceVersion Int
+  before           Json
+  after            Json
+  actorId          String
+  actorName        String
+  createdAt        DateTime @default(dbgenerated("(CURRENT_TIMESTAMP AT TIME ZONE 'UTC'::text)"))
+
+  @@unique([practiceId, patientId, workspaceVersion])
+}
+
+model InsuranceEvidence {
+  eligibilityReview   EligibilityReview?
+  id                  String             @id @default(cuid())
+  practiceId          String
+  patientId           String
+  patient             Patient            @relation(fields: [practiceId, patientId], references: [practiceId, id])
+  policyId            String
+  policy              InsurancePolicy    @relation(fields: [practiceId, policyId, patientId], references: [practiceId, id, patientId])
+  policyVersion       Int
+  demographicsVersion Int
+  workspaceVersion    Int
+  kind                String
+  payload             Json
+  policySnapshot      Json
+  documentIds         String[]
+  supersedesId        String?            @unique
+  actorId             String
+  actorName           String
+  createdAt           DateTime           @default(dbgenerated("(CURRENT_TIMESTAMP AT TIME ZONE 'UTC'::text)"))
+
+  @@unique([practiceId, id, patientId])
+  @@unique([practiceId, patientId, workspaceVersion])
+  @@index([practiceId, patientId])
+}
+
+model EligibilityRequest {
+  id             String               @id @default(cuid())
+  practiceId     String
+  patientId      String
+  patient        Patient              @relation(fields: [practiceId, patientId], references: [practiceId, id])
+  policyId       String
+  policy         InsurancePolicy      @relation(fields: [practiceId, policyId, patientId], references: [practiceId, id, patientId])
+  appointmentId  String?
+  appointment    Appointment?         @relation(fields: [practiceId, appointmentId, patientId], references: [practiceId, id, patientId])
+  idempotencyKey String
+  fingerprint    String
+  adapterId      String
+  environment    String
+  snapshot       Json
+  actorId        String
+  actorName      String
+  createdAt      DateTime             @default(dbgenerated("(CURRENT_TIMESTAMP AT TIME ZONE 'UTC'::text)"))
+  retryOfId      String?
+  retryOf        EligibilityRequest?  @relation("EligibilityRetries", fields: [practiceId, retryOfId, patientId], references: [practiceId, id, patientId], onDelete: NoAction, onUpdate: NoAction)
+  retries        EligibilityRequest[] @relation("EligibilityRetries")
+  result         EligibilityResult?
+
+  @@unique([practiceId, id, patientId])
+  @@unique([practiceId, idempotencyKey])
+  @@index([practiceId, patientId, createdAt])
+}
+
+model EligibilityResult {
+  id           String             @id @default(cuid())
+  practiceId   String
+  patientId    String
+  requestId    String             @unique
+  request      EligibilityRequest @relation(fields: [practiceId, requestId, patientId], references: [practiceId, id, patientId])
+  outcome      String
+  rawPayload   String
+  normalized   Json?
+  errorCode    String?
+  errorMessage String?
+  createdAt    DateTime           @default(dbgenerated("(CURRENT_TIMESTAMP AT TIME ZONE 'UTC'::text)"))
+  review       EligibilityReview?
+
+  @@unique([practiceId, requestId, patientId])
+  @@unique([practiceId, id, patientId])
+}
+
+model EligibilityReview {
+  id         String             @id @default(cuid())
+  practiceId String
+  patientId  String
+  resultId   String             @unique
+  result     EligibilityResult  @relation(fields: [practiceId, resultId, patientId], references: [practiceId, id, patientId])
+  decision   String
+  note       String
+  evidenceId String?            @unique
+  evidence   InsuranceEvidence? @relation(fields: [practiceId, evidenceId, patientId], references: [practiceId, id, patientId])
+  actorId    String
+  actorName  String
+  createdAt  DateTime           @default(dbgenerated("(CURRENT_TIMESTAMP AT TIME ZONE 'UTC'::text)"))
+
+  @@unique([practiceId, resultId, patientId])
+  @@unique([practiceId, evidenceId, patientId])
+}
+
+model BillingService {
+  id            String           @id @default(cuid())
+  practiceId    String
+  code          String
+  name          String
+  procedureCode String           @default("")
+  active        Boolean          @default(true)
+  version       Int              @default(1)
+  createdAt     DateTime         @default(dbgenerated("(CURRENT_TIMESTAMP AT TIME ZONE 'UTC'::text)"))
+  updatedAt     DateTime         @updatedAt
+  rates         BillingFeeRate[]
+
+  @@unique([practiceId, id])
+  @@unique([practiceId, code])
+}
+
+model BillingFeeSchedule {
+  id         String           @id @default(cuid())
+  practiceId String
+  name       String
+  active     Boolean          @default(true)
+  version    Int              @default(1)
+  createdAt  DateTime         @default(dbgenerated("(CURRENT_TIMESTAMP AT TIME ZONE 'UTC'::text)"))
+  rates      BillingFeeRate[]
+
+  @@unique([practiceId, id])
+  @@unique([practiceId, name])
+}
+
+model BillingFeeRate {
+  id            String             @id @default(cuid())
+  practiceId    String
+  serviceId     String
+  service       BillingService     @relation(fields: [practiceId, serviceId], references: [practiceId, id])
+  scheduleId    String
+  schedule      BillingFeeSchedule @relation(fields: [practiceId, scheduleId], references: [practiceId, id])
+  effectiveFrom String
+  amountMinor   Int
+  revision      Int
+  supersedesId  String?            @unique
+  actorId       String
+  actorName     String
+  createdAt     DateTime           @default(dbgenerated("(CURRENT_TIMESTAMP AT TIME ZONE 'UTC'::text)"))
+
+  @@unique([practiceId, scheduleId, serviceId, effectiveFrom, revision])
+}
+
+model BillingCatalogRevision {
+  id         String   @id @default(cuid())
+  practiceId String
+  entityId   String
+  before     Json
+  after      Json
+  actorId    String
+  actorName  String
+  createdAt  DateTime @default(dbgenerated("(CURRENT_TIMESTAMP AT TIME ZONE 'UTC'::text)"))
+}
+
+model BillingInvoice {
+  collectionTasks  CollectionTask[]
+  remittances      Remittance[]
+  claims           Claim[]
+  id               String                @id @default(cuid())
+  practiceId       String
+  patientId        String
+  patient          Patient               @relation(fields: [practiceId, patientId], references: [practiceId, id])
+  encounterId      String?
+  encounter        Encounter?            @relation(fields: [practiceId, encounterId, patientId], references: [practiceId, id, patientId])
+  createKey        String
+  status           String                @default("DRAFT")
+  version          Int                   @default(1)
+  data             Json
+  totalMinor       Int                   @default(0)
+  number           String?
+  reviewedSnapshot Json?
+  issuedSnapshot   Json?
+  pdfBytes         Bytes?
+  issuedAt         DateTime?
+  voidedAt         DateTime?
+  voidReason       String?
+  createdAt        DateTime              @default(dbgenerated("(CURRENT_TIMESTAMP AT TIME ZONE 'UTC'::text)"))
+  updatedAt        DateTime              @updatedAt
+  entries          BillingEntry[]
+  allocations      BillingAllocation[]
+  events           BillingInvoiceEvent[]
+
+  @@unique([practiceId, id, patientId])
+  @@unique([practiceId, createKey])
+  @@unique([practiceId, number])
+  @@index([practiceId, encounterId])
+  @@index([practiceId, patientId, createdAt])
+}
+
+model BillingInvoiceEvent {
+  id         String         @id @default(cuid())
+  practiceId String
+  patientId  String
+  invoiceId  String
+  invoice    BillingInvoice @relation(fields: [practiceId, invoiceId, patientId], references: [practiceId, id, patientId])
+  kind       String
+  snapshot   Json
+  actorId    String
+  actorName  String
+  createdAt  DateTime       @default(dbgenerated("(CURRENT_TIMESTAMP AT TIME ZONE 'UTC'::text)"))
+}
+
+model BillingOperation {
+  remittancePostings RemittancePosting[]
+  id                 String              @id @default(cuid())
+  practiceId         String
+  patientId          String
+  patient            Patient             @relation(fields: [practiceId, patientId], references: [practiceId, id])
+  operationKey       String
+  kind               String
+  fingerprint        String
+  result             Json
+  actorId            String
+  actorName          String
+  createdAt          DateTime            @default(dbgenerated("(CURRENT_TIMESTAMP AT TIME ZONE 'UTC'::text)"))
+  entries            BillingEntry[]
+  allocations        BillingAllocation[]
+
+  @@unique([practiceId, id, patientId])
+  @@unique([practiceId, operationKey])
+}
+
+model BillingEntry {
+  remittancePostingId String?
+  remittancePosting   RemittancePosting?  @relation(fields: [practiceId, remittancePostingId, patientId], references: [practiceId, id, patientId])
+  id                  String              @id @default(cuid())
+  practiceId          String
+  patientId           String
+  patient             Patient             @relation(fields: [practiceId, patientId], references: [practiceId, id])
+  operationId         String
+  operation           BillingOperation    @relation(fields: [practiceId, operationId, patientId], references: [practiceId, id, patientId])
+  invoiceId           String?
+  invoice             BillingInvoice?     @relation(fields: [practiceId, invoiceId, patientId], references: [practiceId, id, patientId])
+  lineId              String?
+  kind                String
+  responsibility      String?
+  amountMinor         Int
+  description         String
+  method              String?
+  reference           String?
+  receiptNumber       String?
+  receiptSnapshot     Json?
+  pdfBytes            Bytes?
+  reversesId          String?             @unique
+  reverses            BillingEntry?       @relation("BillingEntryReversals", fields: [practiceId, reversesId, patientId], references: [practiceId, id, patientId], onDelete: NoAction, onUpdate: NoAction)
+  reversals           BillingEntry[]      @relation("BillingEntryReversals")
+  allocations         BillingAllocation[]
+  actorId             String
+  actorName           String
+  createdAt           DateTime            @default(dbgenerated("(CURRENT_TIMESTAMP AT TIME ZONE 'UTC'::text)"))
+
+  @@unique([practiceId, id, patientId])
+  @@unique([practiceId, receiptNumber])
+  @@index([practiceId, patientId, createdAt])
+}
+
+model BillingAllocation {
+  id            String              @id @default(cuid())
+  practiceId    String
+  patientId     String
+  operationId   String
+  operation     BillingOperation    @relation(fields: [practiceId, operationId, patientId], references: [practiceId, id, patientId])
+  invoiceId     String
+  invoice       BillingInvoice      @relation(fields: [practiceId, invoiceId, patientId], references: [practiceId, id, patientId])
+  sourceEntryId String
+  sourceEntry   BillingEntry        @relation(fields: [practiceId, sourceEntryId, patientId], references: [practiceId, id, patientId])
+  amountMinor   Int
+  reversesId    String?             @unique
+  reverses      BillingAllocation?  @relation("BillingAllocationReversals", fields: [practiceId, reversesId, patientId], references: [practiceId, id, patientId], onDelete: NoAction, onUpdate: NoAction)
+  reversals     BillingAllocation[] @relation("BillingAllocationReversals")
+  reason        String
+  actorId       String
+  actorName     String
+  createdAt     DateTime            @default(dbgenerated("(CURRENT_TIMESTAMP AT TIME ZONE 'UTC'::text)"))
+
+  @@unique([practiceId, id, patientId])
+  @@index([practiceId, patientId])
+}
+
+model BillingCounter {
+  statement  Int    @default(0)
+  practiceId String @id
+  invoice    Int    @default(0)
+  receipt    Int    @default(0)
+}
+
+model Claim {
+  id                String            @id @default(cuid())
+  practiceId        String
+  patientId         String
+  invoiceId         String
+  invoice           BillingInvoice    @relation(fields: [practiceId, invoiceId, patientId], references: [practiceId, id, patientId])
+  version           Int               @default(1)
+  status            String            @default("DRAFT")
+  data              Json
+  reviewedSnapshot  Json?
+  sourceFingerprint String?
+  createdAt         DateTime          @default(dbgenerated("(CURRENT_TIMESTAMP AT TIME ZONE 'UTC'::text)"))
+  updatedAt         DateTime          @updatedAt
+  events            ClaimEvent[]
+  submissions       ClaimSubmission[]
+
+  @@unique([practiceId, id, patientId])
+  @@unique([practiceId, invoiceId])
+  @@index([practiceId, status, updatedAt])
+}
+
+model ClaimEvent {
+  id         String   @id @default(cuid())
+  practiceId String
+  patientId  String
+  claimId    String
+  claim      Claim    @relation(fields: [practiceId, claimId, patientId], references: [practiceId, id, patientId])
+  kind       String
+  data       Json
+  actorId    String
+  actorName  String
+  createdAt  DateTime @default(dbgenerated("(CURRENT_TIMESTAMP AT TIME ZONE 'UTC'::text)"))
+}
+
+model ClaimSubmission {
+  remittances          Remittance[]
+  id                   String          @id @default(cuid())
+  practiceId           String
+  patientId            String
+  claimId              String
+  claim                Claim           @relation(fields: [practiceId, claimId, patientId], references: [practiceId, id, patientId])
+  sequence             Int
+  idempotencyKey       String
+  fingerprint          String
+  adapterId            String
+  environment          String
+  scenario             String
+  previousSubmissionId String?
+  snapshot             Json
+  status               String          @default("QUEUED")
+  leaseToken           String?
+  startedAt            DateTime?
+  completedAt          DateTime?
+  actorId              String
+  actorName            String
+  createdAt            DateTime        @default(dbgenerated("(CURRENT_TIMESTAMP AT TIME ZONE 'UTC'::text)"))
+  responses            ClaimResponse[]
+
+  @@unique([practiceId, id, claimId, patientId])
+  @@unique([practiceId, idempotencyKey])
+  @@unique([practiceId, claimId, sequence])
+  @@index([practiceId, status, createdAt])
+}
+
+model ClaimResponse {
+  id           String          @id @default(cuid())
+  practiceId   String
+  patientId    String
+  claimId      String
+  submissionId String
+  submission   ClaimSubmission @relation(fields: [practiceId, submissionId, claimId, patientId], references: [practiceId, id, claimId, patientId])
+  kind         String
+  outcome      String
+  rawPayload   String
+  sha256       String
+  normalized   Json?
+  message      String
+  actorId      String
+  actorName    String
+  createdAt    DateTime        @default(dbgenerated("(CURRENT_TIMESTAMP AT TIME ZONE 'UTC'::text)"))
+}
+
+model Remittance {
+  id                  String              @id @default(cuid())
+  practiceId          String
+  patientId           String
+  invoiceId           String
+  invoice             BillingInvoice      @relation(fields: [practiceId, invoiceId, patientId], references: [practiceId, id, patientId])
+  claimId             String
+  submissionId        String
+  submission          ClaimSubmission     @relation(fields: [practiceId, submissionId, claimId, patientId], references: [practiceId, id, claimId, patientId])
+  adapterId           String
+  environment         String
+  scenario            String
+  rawPayload          String
+  sha256              String
+  normalized          Json?
+  externalKey         String?
+  semanticFingerprint String
+  duplicateOfId       String?
+  matched             Boolean
+  exceptionReason     String
+  status              String              @default("RECEIVED")
+  version             Int                 @default(1)
+  reviewedSnapshot    Json?
+  postedAt            DateTime?
+  reversedAt          DateTime?
+  dismissalReason     String?
+  actorId             String
+  actorName           String
+  createdAt           DateTime            @default(dbgenerated("(CURRENT_TIMESTAMP AT TIME ZONE 'UTC'::text)"))
+  updatedAt           DateTime            @updatedAt
+  events              RemittanceEvent[]
+  requests            RemittanceRequest[]
+  postings            RemittancePosting[]
+
+  @@unique([practiceId, id, patientId])
+  @@unique([practiceId, externalKey])
+  @@index([practiceId, status, createdAt])
+}
+
+model RemittanceRequest {
+  id           String     @id @default(cuid())
+  practiceId   String
+  patientId    String
+  remittanceId String
+  remittance   Remittance @relation(fields: [practiceId, remittanceId, patientId], references: [practiceId, id, patientId])
+  requestKey   String
+  fingerprint  String
+  actorId      String
+  actorName    String
+  createdAt    DateTime   @default(dbgenerated("(CURRENT_TIMESTAMP AT TIME ZONE 'UTC'::text)"))
+
+  @@unique([practiceId, requestKey])
+}
+
+model RemittanceEvent {
+  id           String     @id @default(cuid())
+  practiceId   String
+  patientId    String
+  remittanceId String
+  remittance   Remittance @relation(fields: [practiceId, remittanceId, patientId], references: [practiceId, id, patientId])
+  kind         String
+  data         Json
+  actorId      String
+  actorName    String
+  createdAt    DateTime   @default(dbgenerated("(CURRENT_TIMESTAMP AT TIME ZONE 'UTC'::text)"))
+}
+
+model RemittancePosting {
+  id           String              @id
+  practiceId   String
+  patientId    String
+  invoiceId    String
+  remittanceId String
+  remittance   Remittance          @relation(fields: [practiceId, remittanceId, patientId], references: [practiceId, id, patientId])
+  operationId  String
+  operation    BillingOperation    @relation(fields: [practiceId, operationId, patientId], references: [practiceId, id, patientId])
+  direction    String
+  data         Json
+  reversesId   String?             @unique
+  reverses     RemittancePosting?  @relation("RemittancePostingReversals", fields: [practiceId, reversesId, patientId], references: [practiceId, id, patientId], onDelete: NoAction, onUpdate: NoAction)
+  reversals    RemittancePosting[] @relation("RemittancePostingReversals")
+  actorId      String
+  actorName    String
+  createdAt    DateTime            @default(dbgenerated("(CURRENT_TIMESTAMP AT TIME ZONE 'UTC'::text)"))
+  entries      BillingEntry[]
+
+  @@unique([practiceId, id, patientId])
+}
+
+model BillingStatement {
+  id                String                  @id @default(cuid())
+  practiceId        String
+  patientId         String
+  patient           Patient                 @relation(fields: [practiceId, patientId], references: [practiceId, id])
+  number            String
+  snapshot          Json
+  sourceFingerprint String
+  pdfBytes          Bytes
+  status            String                  @default("ISSUED")
+  version           Int                     @default(1)
+  voidReason        String?
+  voidedAt          DateTime?
+  actorId           String
+  actorName         String
+  createdAt         DateTime                @default(dbgenerated("(CURRENT_TIMESTAMP AT TIME ZONE 'UTC'::text)"))
+  events            BillingStatementEvent[]
+  deliveries        StatementDelivery[]
+
+  @@unique([practiceId, id, patientId])
+  @@unique([practiceId, number])
+  @@index([practiceId, patientId, createdAt])
+}
+
+model BillingStatementEvent {
+  id          String           @id @default(cuid())
+  practiceId  String
+  patientId   String
+  statementId String
+  statement   BillingStatement @relation(fields: [practiceId, statementId, patientId], references: [practiceId, id, patientId])
+  kind        String
+  data        Json
+  actorId     String
+  actorName   String
+  createdAt   DateTime         @default(dbgenerated("(CURRENT_TIMESTAMP AT TIME ZONE 'UTC'::text)"))
+}
+
+model CollectionTask {
+  termsEffectiveAt DateTime          @default(dbgenerated("(CURRENT_TIMESTAMP AT TIME ZONE 'UTC'::text)"))
+  id               String            @id @default(cuid())
+  practiceId       String
+  patientId        String
+  patient          Patient           @relation(fields: [practiceId, patientId], references: [practiceId, id])
+  invoiceId        String?
+  invoice          BillingInvoice?   @relation(fields: [practiceId, invoiceId, patientId], references: [practiceId, id, patientId])
+  kind             String
+  status           String            @default("OPEN")
+  title            String
+  note             String
+  dueOn            String
+  installmentMinor Int?
+  assigneeId       String?
+  assigneeName     String?
+  version          Int               @default(1)
+  actorId          String
+  actorName        String
+  createdAt        DateTime          @default(dbgenerated("(CURRENT_TIMESTAMP AT TIME ZONE 'UTC'::text)"))
+  updatedAt        DateTime          @updatedAt
+  events           CollectionEvent[]
+
+  @@unique([practiceId, id, patientId])
+  @@index([practiceId, patientId, status, dueOn])
+}
+
+model BillingContactPreference {
+  id         String   @id @default(cuid())
+  practiceId String
+  patientId  String
+  patient    Patient  @relation(fields: [practiceId, patientId], references: [practiceId, id])
+  version    Int      @default(1)
+  data       Json
+  actorId    String
+  actorName  String
+  updatedAt  DateTime @updatedAt
+
+  @@unique([practiceId, patientId])
+}
+
+model CollectionEvent {
+  id         String          @id @default(cuid())
+  practiceId String
+  patientId  String
+  patient    Patient         @relation(fields: [practiceId, patientId], references: [practiceId, id])
+  taskId     String?
+  task       CollectionTask? @relation(fields: [practiceId, taskId, patientId], references: [practiceId, id, patientId])
+  kind       String
+  data       Json
+  actorId    String
+  actorName  String
+  createdAt  DateTime        @default(dbgenerated("(CURRENT_TIMESTAMP AT TIME ZONE 'UTC'::text)"))
+}
+
+model CollectionsRequest {
+  id           String   @id @default(cuid())
+  practiceId   String
+  patientId    String
+  patient      Patient  @relation(fields: [practiceId, patientId], references: [practiceId, id])
+  operationKey String
+  fingerprint  String
+  kind         String
+  result       Json
+  actorId      String
+  actorName    String
+  createdAt    DateTime @default(dbgenerated("(CURRENT_TIMESTAMP AT TIME ZONE 'UTC'::text)"))
+
+  @@unique([practiceId, operationKey])
+}
+
+model StatementDelivery {
+  id                String           @id @default(cuid())
+  practiceId        String
+  patientId         String
+  statementId       String
+  statement         BillingStatement @relation(fields: [practiceId, statementId, patientId], references: [practiceId, id, patientId])
+  channel           String
+  environment       String           @default("SANDBOX")
+  recipient         String
+  body              String
+  consentSnapshot   Json
+  status            String           @default("PREPARED")
+  reason            String?
+  providerReference String?
+  completedAt       DateTime?
+  actorId           String
+  actorName         String
+  createdAt         DateTime         @default(dbgenerated("(CURRENT_TIMESTAMP AT TIME ZONE 'UTC'::text)"))
+
+  @@unique([practiceId, id, patientId])
+}
+
+model PortalAccess {
+  id              String          @id @default(cuid())
+  practiceId      String
+  patientId       String
+  loginId         String          @unique
+  email           String
+  identityVersion Int
+  status          String          @default("INVITED")
+  version         Int             @default(1)
+  passwordHash    String?
+  failedLogins    Int             @default(0)
+  lockedUntil     DateTime?
+  createdAt       DateTime        @default(dbgenerated("(CURRENT_TIMESTAMP AT TIME ZONE 'UTC'::text)"))
+  updatedAt       DateTime        @updatedAt
+  invites         PortalInvite[]
+  sessions        PortalSession[]
+
+  @@unique([practiceId, patientId])
+}
+
+model PortalInvite {
+  id            String       @id @default(cuid())
+  accessId      String
+  access        PortalAccess @relation(fields: [accessId], references: [id])
+  accessVersion Int
+  tokenHash     String       @unique
+  expiresAt     DateTime
+  consumedAt    DateTime?
+  revokedAt     DateTime?
+  createdAt     DateTime     @default(dbgenerated("(CURRENT_TIMESTAMP AT TIME ZONE 'UTC'::text)"))
+}
+
+model PortalSession {
+  id            String       @id
+  accessId      String
+  access        PortalAccess @relation(fields: [accessId], references: [id])
+  accessVersion Int
+  expiresAt     DateTime
+  createdAt     DateTime     @default(dbgenerated("(CURRENT_TIMESTAMP AT TIME ZONE 'UTC'::text)"))
+}
+
+model PortalEvent {
+  id         String   @id @default(cuid())
+  practiceId String
+  patientId  String
+  kind       String
+  data       Json
+  actorId    String
+  actorName  String
+  createdAt  DateTime @default(dbgenerated("(CURRENT_TIMESTAMP AT TIME ZONE 'UTC'::text)"))
+
+  @@index([practiceId, patientId, createdAt])
+}
+
+model PortalRequest {
+  id           String   @id @default(cuid())
+  practiceId   String
+  patientId    String
+  accessId     String
+  operationKey String
+  fingerprint  String
+  result       Json
+  createdAt    DateTime @default(dbgenerated("(CURRENT_TIMESTAMP AT TIME ZONE 'UTC'::text)"))
+
+  @@unique([practiceId, accessId, operationKey])
+}
+
+model PortalThread {
+  id         String          @id @default(cuid())
+  practiceId String
+  patientId  String
+  invoiceId  String?
+  kind       String
+  subject    String
+  status     String          @default("OPEN")
+  version    Int             @default(1)
+  taskId     String
+  createdAt  DateTime        @default(dbgenerated("(CURRENT_TIMESTAMP AT TIME ZONE 'UTC'::text)"))
+  updatedAt  DateTime        @updatedAt
+  messages   PortalMessage[]
+
+  @@unique([practiceId, id, patientId])
+  @@index([practiceId, patientId, status])
+}
+
+model PortalMessage {
+  id         String       @id @default(cuid())
+  practiceId String
+  patientId  String
+  threadId   String
+  thread     PortalThread @relation(fields: [practiceId, threadId, patientId], references: [practiceId, id, patientId])
+  sender     String
+  body       String
+  actorId    String
+  actorName  String
+  createdAt  DateTime     @default(dbgenerated("(CURRENT_TIMESTAMP AT TIME ZONE 'UTC'::text)"))
+}
+
+model PortalPaymentIntent {
+  events            PortalPaymentEvent[]
+  id                String               @id
+  practiceId        String
+  patientId         String
+  accessId          String
+  amountMinor       Int
+  currency          String               @default("USD")
+  sourceFingerprint String
+  accountVersion    Int
+  plan              Json
+  status            String               @default("CREATED")
+  receiptEntryId    String?
+  reason            String?
+  createdAt         DateTime             @default(dbgenerated("(CURRENT_TIMESTAMP AT TIME ZONE 'UTC'::text)"))
+  updatedAt         DateTime             @updatedAt
+
+  @@unique([practiceId, id, patientId])
+  @@index([practiceId, patientId, createdAt])
+}
+
+model PortalPaymentEvent {
+  id          String              @id @default(cuid())
+  practiceId  String
+  patientId   String
+  intentId    String
+  intent      PortalPaymentIntent @relation(fields: [practiceId, intentId, patientId], references: [practiceId, id, patientId])
+  eventId     String
+  fingerprint String
+  payload     Json
+  outcome     String
+  createdAt   DateTime            @default(dbgenerated("(CURRENT_TIMESTAMP AT TIME ZONE 'UTC'::text)"))
+
+  @@unique([practiceId, eventId])
+}
+
+model WorkTask {
+  encounter    Encounter?      @relation(fields: [practiceId, encounterId, patientId], references: [practiceId, id, patientId])
+  patient      Patient         @relation(fields: [practiceId, patientId], references: [practiceId, id])
+  id           String          @id @default(cuid())
+  practiceId   String
+  patientId    String
+  encounterId  String?
+  visibility   String
+  title        String
+  note         String          @default("")
+  assigneeId   String?
+  assigneeName String?
+  dueOn        String
+  priority     String          @default("ROUTINE")
+  status       String          @default("OPEN")
+  version      Int             @default(1)
+  createdAt    DateTime        @default(dbgenerated("(CURRENT_TIMESTAMP AT TIME ZONE 'UTC'::text)"))
+  updatedAt    DateTime        @updatedAt
+  actorId      String
+  actorName    String
+  events       WorkTaskEvent[]
+
+  @@unique([practiceId, id, patientId])
+  @@index([practiceId, status, dueOn])
+  @@index([practiceId, assigneeId, status])
+}
+
+model WorkTaskEvent {
+  id           String   @id @default(cuid())
+  practiceId   String
+  patientId    String
+  taskId       String
+  task         WorkTask @relation(fields: [practiceId, taskId, patientId], references: [practiceId, id, patientId])
+  operationKey String
+  fingerprint  String
+  kind         String
+  snapshot     Json
+  reason       String
+  actorId      String
+  actorName    String
+  createdAt    DateTime @default(dbgenerated("(CURRENT_TIMESTAMP AT TIME ZONE 'UTC'::text)"))
+
+  @@unique([practiceId, operationKey])
+  @@index([practiceId, taskId, createdAt])
+}
+
+model VisitReadiness {
+  id                String           @id @default(cuid())
+  practiceId        String
+  patientId         String
+  encounterId       String
+  state             String           @default("PREPARING")
+  version           Int              @default(1)
+  items             Json
+  sourceFingerprint String
+  sentAt            DateTime?
+  sentBy            String?
+  sentByName        String?
+  acceptedAt        DateTime?
+  acceptedBy        String?
+  acceptedByName    String?
+  actorId           String
+  actorName         String
+  updatedAt         DateTime         @updatedAt
+  createdAt         DateTime         @default(dbgenerated("(CURRENT_TIMESTAMP AT TIME ZONE 'UTC'::text)"))
+  events            ReadinessEvent[]
+
+  @@unique([practiceId, encounterId])
+  @@unique([practiceId, id, patientId])
+}
+
+model ReadinessEvent {
+  id           String         @id @default(cuid())
+  practiceId   String
+  patientId    String
+  readinessId  String
+  readiness    VisitReadiness @relation(fields: [practiceId, readinessId, patientId], references: [practiceId, id, patientId])
+  encounterId  String
+  operationKey String
+  fingerprint  String
+  kind         String
+  snapshot     Json
+  reason       String
+  actorId      String
+  actorName    String
+  createdAt    DateTime       @default(dbgenerated("(CURRENT_TIMESTAMP AT TIME ZONE 'UTC'::text)"))
+
+  @@unique([practiceId, operationKey])
+  @@index([practiceId, encounterId, createdAt])
+}
+
+model AppointmentRevision {
+  id            String      @id @default(cuid())
+  practiceId    String
+  patientId     String
+  appointmentId String
+  appointment   Appointment @relation(fields: [practiceId, appointmentId], references: [practiceId, id])
+  version       Int
+  kind          String
+  before        Json?
+  after         Json
+  reason        String
+  actorId       String
+  actorName     String
+  operationKey  String?
+  fingerprint   String?
+  createdAt     DateTime    @default(dbgenerated("(CURRENT_TIMESTAMP AT TIME ZONE 'UTC'::text)"))
+
+  @@unique([practiceId, appointmentId, version])
+  @@unique([practiceId, operationKey])
+}
+
+model VisitClosure {
+  id                String         @id @default(cuid())
+  practiceId        String
+  patientId         String
+  encounterId       String
+  encounter         Encounter      @relation(fields: [practiceId, encounterId, patientId], references: [practiceId, id, patientId])
+  state             String         @default("OPEN")
+  version           Int            @default(1)
+  items             Json
+  sourceFingerprint String
+  closedAt          DateTime?
+  closedByName      String?
+  actorId           String
+  actorName         String
+  createdAt         DateTime       @default(dbgenerated("(CURRENT_TIMESTAMP AT TIME ZONE 'UTC'::text)"))
+  updatedAt         DateTime       @updatedAt
+  events            ClosureEvent[]
+
+  @@unique([practiceId, encounterId, patientId])
+  @@unique([practiceId, encounterId])
+  @@unique([practiceId, id, patientId])
+}
+
+model ClosureEvent {
+  id           String       @id @default(cuid())
+  practiceId   String
+  patientId    String
+  closureId    String
+  closure      VisitClosure @relation(fields: [practiceId, closureId, patientId], references: [practiceId, id, patientId])
+  operationKey String
+  fingerprint  String
+  kind         String
+  snapshot     Json
+  reason       String
+  actorId      String
+  actorName    String
+  createdAt    DateTime     @default(dbgenerated("(CURRENT_TIMESTAMP AT TIME ZONE 'UTC'::text)"))
+
+  @@unique([practiceId, operationKey])
+  @@index([practiceId, closureId, createdAt])
+}
+
+model StaffProfile {
+  id          String   @id @default(cuid())
+  practiceId  String
+  userId      String?
+  displayName String
+  active      Boolean  @default(true)
+  functionIds String[]
+  locationIds String[]
+  version     Int      @default(1)
+  actorName   String
+  updatedAt   DateTime @updatedAt
+  createdAt   DateTime @default(dbgenerated("(CURRENT_TIMESTAMP AT TIME ZONE 'UTC'::text)"))
+
+  @@unique([practiceId, id])
+  @@unique([practiceId, userId])
+}
+
+model StaffFunction {
+  id         String   @id @default(cuid())
+  practiceId String
+  name       String
+  active     Boolean  @default(true)
+  version    Int      @default(1)
+  actorName  String
+  updatedAt  DateTime @updatedAt
+  createdAt  DateTime @default(dbgenerated("(CURRENT_TIMESTAMP AT TIME ZONE 'UTC'::text)"))
+
+  @@unique([practiceId, id])
+  @@unique([practiceId, name])
+}
+
+model CoverageAssignment {
+  rosterId   String?
+  shiftKey   String?
+  id         String   @id @default(cuid())
+  practiceId String
+  staffId    String
+  functionId String
+  locationId String
+  startsAt   DateTime
+  endsAt     DateTime
+  cancelled  Boolean  @default(false)
+  version    Int      @default(1)
+  actorName  String
+  updatedAt  DateTime @updatedAt
+  createdAt  DateTime @default(dbgenerated("(CURRENT_TIMESTAMP AT TIME ZONE 'UTC'::text)"))
+
+  @@unique([practiceId, id])
+  @@unique([practiceId, rosterId, shiftKey])
+  @@index([practiceId, startsAt, endsAt])
+}
+
+model StaffingEvent {
+  id           String   @id @default(cuid())
+  practiceId   String
+  entityId     String
+  kind         String
+  operationKey String
+  fingerprint  String
+  snapshot     Json
+  reason       String
+  actorId      String
+  actorName    String
+  createdAt    DateTime @default(dbgenerated("(CURRENT_TIMESTAMP AT TIME ZONE 'UTC'::text)"))
+
+  @@unique([practiceId, operationKey])
+  @@index([practiceId, entityId, createdAt])
+}
+
+model ShiftTemplate {
+  id         String   @id @default(cuid())
+  practiceId String
+  name       String
+  functionId String
+  locationId String
+  weekdays   Int[]
+  startTime  String
+  endTime    String
+  active     Boolean  @default(true)
+  version    Int      @default(1)
+  actorName  String
+  createdAt  DateTime @default(dbgenerated("(CURRENT_TIMESTAMP AT TIME ZONE 'UTC'::text)"))
+  updatedAt  DateTime @updatedAt
+
+  @@unique([practiceId, id])
+  @@unique([practiceId, name])
+}
+
+model StaffRoster {
+  id                String   @id @default(cuid())
+  practiceId        String
+  weekOn            String
+  draft             Json
+  version           Int      @default(1)
+  publishedRevision Int      @default(0)
+  actorName         String
+  createdAt         DateTime @default(dbgenerated("(CURRENT_TIMESTAMP AT TIME ZONE 'UTC'::text)"))
+  updatedAt         DateTime @updatedAt
+
+  @@unique([practiceId, id])
+  @@unique([practiceId, weekOn])
+}
+
+model RosterPublication {
+  id                String   @id @default(cuid())
+  practiceId        String
+  rosterId          String
+  revision          Int
+  snapshot          Json
+  sourceFingerprint String
+  actorName         String
+  createdAt         DateTime @default(dbgenerated("(CURRENT_TIMESTAMP AT TIME ZONE 'UTC'::text)"))
+
+  @@unique([practiceId, rosterId, revision])
+}
+
+model StaffAvailability {
+  id         String   @id @default(cuid())
+  practiceId String
+  staffId    String
+  startsAt   DateTime
+  endsAt     DateTime
+  kind       String
+  cancelled  Boolean  @default(false)
+  version    Int      @default(1)
+  actorName  String
+  createdAt  DateTime @default(dbgenerated("(CURRENT_TIMESTAMP AT TIME ZONE 'UTC'::text)"))
+  updatedAt  DateTime @updatedAt
+
+  @@unique([practiceId, id])
+  @@index([practiceId, staffId, startsAt])
+}
+
+model StaffLeave {
+  id             String   @id @default(cuid())
+  practiceId     String
+  staffId        String
+  startsAt       DateTime
+  endsAt         DateTime
+  status         String   @default("REQUESTED")
+  requestNote    String
+  decisionReason String   @default("")
+  version        Int      @default(1)
+  actorName      String
+  createdAt      DateTime @default(dbgenerated("(CURRENT_TIMESTAMP AT TIME ZONE 'UTC'::text)"))
+  updatedAt      DateTime @updatedAt
+
+  @@unique([practiceId, id])
+  @@index([practiceId, staffId, startsAt])
+}
+
+model CoverageTeam {
+  id         String   @id @default(cuid())
+  practiceId String
+  coverageId String
+  providerId String?
+  version    Int      @default(1)
+  actorName  String
+  createdAt  DateTime @default(dbgenerated("(CURRENT_TIMESTAMP AT TIME ZONE 'UTC'::text)"))
+  updatedAt  DateTime @updatedAt
+
+  @@unique([practiceId, id])
+  @@unique([practiceId, coverageId])
+}
+
+model CoverageBreak {
+  sourceStaffId String?
+  reliefStaffId String?
+  id            String   @id @default(cuid())
+  practiceId    String
+  coverageId    String
+  reliefId      String?
+  startsAt      DateTime
+  endsAt        DateTime
+  cancelled     Boolean  @default(false)
+  version       Int      @default(1)
+  actorName     String
+  createdAt     DateTime @default(dbgenerated("(CURRENT_TIMESTAMP AT TIME ZONE 'UTC'::text)"))
+  updatedAt     DateTime @updatedAt
+
+  @@unique([practiceId, id])
+  @@index([practiceId, startsAt, endsAt])
+}
+
+model CoverageTarget {
+  id         String   @id @default(cuid())
+  practiceId String
+  functionId String
+  locationId String
+  weekday    Int
+  startTime  String
+  endTime    String
+  minimum    Int
+  active     Boolean  @default(true)
+  version    Int      @default(1)
+  actorName  String
+  createdAt  DateTime @default(dbgenerated("(CURRENT_TIMESTAMP AT TIME ZONE 'UTC'::text)"))
+  updatedAt  DateTime @updatedAt
+
+  @@unique([practiceId, id])
+}
+
+model InventoryItem {
+  id           String   @id @default(cuid())
+  practiceId   String
+  sku          String
+  name         String
+  category     String
+  stockUnit    String
+  manufacturer String   @default("")
+  model        String   @default("")
+  variant      String   @default("")
+  notes        String   @default("")
+  active       Boolean  @default(true)
+  version      Int      @default(1)
+  actorName    String
+  createdAt    DateTime @default(dbgenerated("(CURRENT_TIMESTAMP AT TIME ZONE 'UTC'::text)"))
+  updatedAt    DateTime @updatedAt
+
+  @@unique([practiceId, id])
+  @@unique([practiceId, sku])
+  @@index([practiceId, name])
+}
+
+model InventoryStock {
+  id         String   @id @default(cuid())
+  practiceId String
+  itemId     String
+  locationId String
+  version    Int      @default(1)
+  actorName  String
+  createdAt  DateTime @default(dbgenerated("(CURRENT_TIMESTAMP AT TIME ZONE 'UTC'::text)"))
+  updatedAt  DateTime @updatedAt
+
+  @@unique([practiceId, id])
+  @@unique([practiceId, id, itemId, locationId])
+  @@unique([practiceId, itemId, locationId])
+}
+
+model InventoryMovement {
+  operationId   String?
+  receiptLineId String?
+  id            String   @id @default(cuid())
+  practiceId    String
+  itemId        String
+  locationId    String
+  stockId       String
+  kind          String
+  quantity      Int
+  stockUnit     String
+  itemSnapshot  Json
+  effectiveOn   DateTime @db.Date
+  reason        String
+  actorId       String
+  actorName     String
+  operationKey  String
+  createdAt     DateTime @default(dbgenerated("(CURRENT_TIMESTAMP AT TIME ZONE 'UTC'::text)"))
+
+  @@unique([practiceId, operationKey])
+  @@unique([practiceId, receiptLineId])
+  @@unique([practiceId, id])
+  @@unique([practiceId, operationId, stockId])
+  @@index([practiceId, stockId, kind])
+  @@index([practiceId, itemId, createdAt])
+}
+
+model InventoryEvent {
+  id           String   @id @default(cuid())
+  practiceId   String
+  itemId       String
+  entityId     String
+  kind         String
+  snapshot     Json
+  reason       String
+  actorId      String
+  actorName    String
+  operationKey String
+  fingerprint  String
+  createdAt    DateTime @default(dbgenerated("(CURRENT_TIMESTAMP AT TIME ZONE 'UTC'::text)"))
+
+  @@unique([practiceId, operationKey])
+  @@index([practiceId, itemId, createdAt])
+}
+
+model InventorySupplier {
+  id         String   @id @default(cuid())
+  practiceId String
+  code       String
+  name       String
+  contact    String   @default("")
+  email      String   @default("")
+  phone      String   @default("")
+  address    String   @default("")
+  notes      String   @default("")
+  active     Boolean  @default(true)
+  version    Int      @default(1)
+  actorName  String
+  createdAt  DateTime @default(dbgenerated("(CURRENT_TIMESTAMP AT TIME ZONE 'UTC'::text)"))
+  updatedAt  DateTime @updatedAt
+
+  @@unique([practiceId, id])
+  @@unique([practiceId, code])
+}
+
+model InventoryOrder {
+  id             String   @id @default(cuid())
+  practiceId     String
+  reference      String
+  supplierId     String
+  locationId     String
+  state          String   @default("DRAFT")
+  draft          Json
+  issuedSnapshot Json?
+  version        Int      @default(1)
+  actorName      String
+  createdAt      DateTime @default(dbgenerated("(CURRENT_TIMESTAMP AT TIME ZONE 'UTC'::text)"))
+  updatedAt      DateTime @updatedAt
+
+  @@unique([practiceId, id])
+  @@unique([practiceId, reference])
+}
+
+model InventoryOrderLine {
+  id            String   @id
+  practiceId    String
+  orderId       String
+  itemId        String
+  stockId       String
+  quantity      Int
+  unitCostMinor Int
+  itemSnapshot  Json
+  createdAt     DateTime @default(dbgenerated("(CURRENT_TIMESTAMP AT TIME ZONE 'UTC'::text)"))
+
+  @@unique([practiceId, id])
+  @@unique([practiceId, orderId, stockId])
+  @@index([practiceId, itemId])
+}
+
+model InventoryReceipt {
+  id           String   @id @default(cuid())
+  practiceId   String
+  orderId      String
+  supplierId   String
+  reference    String
+  receivedOn   DateTime @db.Date
+  reason       String
+  actorId      String
+  actorName    String
+  operationKey String
+  createdAt    DateTime @default(dbgenerated("(CURRENT_TIMESTAMP AT TIME ZONE 'UTC'::text)"))
+
+  @@unique([practiceId, id])
+  @@unique([practiceId, supplierId, reference])
+  @@unique([practiceId, operationKey])
+}
+
+model InventoryReceiptLine {
+  id            String   @id @default(cuid())
+  practiceId    String
+  receiptId     String
+  orderLineId   String
+  quantity      Int
+  unitCostMinor Int
+  createdAt     DateTime @default(dbgenerated("(CURRENT_TIMESTAMP AT TIME ZONE 'UTC'::text)"))
+
+  @@unique([practiceId, id])
+  @@unique([practiceId, receiptId, orderLineId])
+  @@index([practiceId, orderLineId])
+}
+
+model PurchasingEvent {
+  id           String   @id @default(cuid())
+  practiceId   String
+  entityId     String
+  orderId      String?
+  kind         String
+  snapshot     Json
+  reason       String
+  actorId      String
+  actorName    String
+  operationKey String
+  fingerprint  String
+  createdAt    DateTime @default(dbgenerated("(CURRENT_TIMESTAMP AT TIME ZONE 'UTC'::text)"))
+
+  @@unique([practiceId, operationKey])
+  @@index([practiceId, entityId, createdAt])
+  @@index([practiceId, orderId, createdAt])
+}
+
+model InventoryOperation {
+  id                String   @id @default(cuid())
+  practiceId        String
+  itemId            String
+  stockId           String
+  destinationId     String?
+  kind              String
+  quantity          Int
+  observed          Int?
+  supplierId        String?
+  receiptLineId     String?
+  relatedMovementId String?
+  reversalOfId      String?
+  reference         String?
+  snapshot          Json
+  effectiveOn       DateTime @db.Date
+  reason            String
+  actorId           String
+  actorName         String
+  operationKey      String
+  fingerprint       String
+  createdAt         DateTime @default(dbgenerated("(CURRENT_TIMESTAMP AT TIME ZONE 'UTC'::text)"))
+
+  @@unique([practiceId, id])
+  @@unique([practiceId, operationKey])
+  @@unique([practiceId, reversalOfId])
+  @@unique([practiceId, stockId, reference])
+  @@unique([practiceId, supplierId, reference])
+  @@index([practiceId, itemId, createdAt])
+}
+
+model InventoryPolicy {
+  id         String   @id @default(cuid())
+  practiceId String
+  stockId    String
+  enabled    Boolean
+  minimum    Int
+  target     Int
+  version    Int      @default(1)
+  actorName  String
+  updatedAt  DateTime @updatedAt
+
+  @@unique([practiceId, stockId])
+  @@unique([practiceId, id])
+}
+
+model InventoryLot {
+  id           String    @id @default(cuid())
+  practiceId   String
+  itemId       String
+  code         String
+  expiresOn    DateTime? @db.Date
+  reason       String
+  actorId      String
+  actorName    String
+  operationKey String
+  fingerprint  String
+  createdAt    DateTime  @default(dbgenerated("(CURRENT_TIMESTAMP AT TIME ZONE 'UTC'::text)"))
+
+  @@unique([practiceId, id])
+  @@unique([practiceId, itemId, code])
+  @@unique([practiceId, operationKey])
+}
+
+model InventoryLotMovement {
+  id           String   @id @default(cuid())
+  practiceId   String
+  itemId       String
+  stockId      String
+  lotId        String
+  movementId   String?
+  quantity     Int
+  reason       String
+  actorId      String
+  actorName    String
+  operationKey String
+  fingerprint  String
+  createdAt    DateTime @default(dbgenerated("(CURRENT_TIMESTAMP AT TIME ZONE 'UTC'::text)"))
+
+  @@unique([practiceId, id])
+  @@unique([practiceId, operationKey])
+  @@unique([practiceId, movementId])
+  @@index([practiceId, stockId, lotId])
+}
+
+model InventoryCountPreview {
+  id                String   @id @default(cuid())
+  practiceId        String
+  operationKey      String
+  fingerprint       String
+  sourceFingerprint String
+  date              String
+  rows              Json
+  actorId           String
+  actorName         String
+  createdAt         DateTime @default(dbgenerated("(CURRENT_TIMESTAMP AT TIME ZONE 'UTC'::text)"))
+
+  @@unique([practiceId, id])
+  @@unique([practiceId, operationKey])
+}
+
+model InventoryCountCommit {
+  id           String   @id @default(cuid())
+  practiceId   String
+  previewId    String
+  operationKey String
+  fingerprint  String
+  reason       String
+  actorId      String
+  actorName    String
+  createdAt    DateTime @default(dbgenerated("(CURRENT_TIMESTAMP AT TIME ZONE 'UTC'::text)"))
+
+  @@unique([practiceId, previewId])
+  @@unique([practiceId, operationKey])
+}
+
+model ReportRun {
+  id                String   @id @default(cuid())
+  practiceId        String
+  actorId           String
+  actorName         String
+  title             String
+  metricKeys        String[]
+  filters           Json
+  snapshot          Json
+  sourceFingerprint String
+  operationKey      String
+  fingerprint       String
+  createdAt         DateTime @default(dbgenerated("(CURRENT_TIMESTAMP AT TIME ZONE 'UTC'::text)"))
+
+  @@unique([practiceId, id])
+  @@unique([practiceId, actorId, operationKey])
+  @@index([practiceId, actorId, createdAt])
+}
+
+model AccountingAccount {
+  id         String   @id @default(cuid())
+  practiceId String
+  code       String
+  name       String
+  kind       String
+  active     Boolean  @default(true)
+  version    Int      @default(1)
+  actorName  String
+  createdAt  DateTime @default(dbgenerated("(CURRENT_TIMESTAMP AT TIME ZONE 'UTC'::text)"))
+  updatedAt  DateTime @updatedAt
+
+  @@unique([practiceId, id])
+  @@unique([practiceId, code])
+}
+
+model AccountingMapping {
+  id              String   @id @default(cuid())
+  practiceId      String
+  sourceClass     String
+  version         Int
+  debitAccountId  String
+  creditAccountId String
+  accountSnapshot Json
+  reason          String
+  actorId         String
+  actorName       String
+  createdAt       DateTime @default(dbgenerated("(CURRENT_TIMESTAMP AT TIME ZONE 'UTC'::text)"))
+
+  @@unique([practiceId, id])
+  @@unique([practiceId, sourceClass, version])
+}
+
+model AccountingOperation {
+  id           String   @id @default(cuid())
+  practiceId   String
+  operationKey String
+  fingerprint  String
+  kind         String
+  snapshot     Json
+  result       Json
+  reason       String
+  actorId      String
+  actorName    String
+  createdAt    DateTime @default(dbgenerated("(CURRENT_TIMESTAMP AT TIME ZONE 'UTC'::text)"))
+
+  @@unique([practiceId, id])
+  @@unique([practiceId, operationKey])
+}
+
+model AccountingJournal {
+  id                 String   @id @default(cuid())
+  practiceId         String
+  sourceKind         String
+  sourceId           String
+  sourceFingerprint  String
+  previewFingerprint String
+  sourceDate         String
+  timezone           String
+  adapterVersion     Int
+  currency           String   @default("USD")
+  mode               String   @default("SYNTHETIC_LOCAL")
+  debitMinor         BigInt
+  creditMinor        BigInt
+  lineCount          Int
+  sourceCount        Int
+  reason             String
+  actorId            String
+  actorName          String
+  createdAt          DateTime @default(dbgenerated("(CURRENT_TIMESTAMP AT TIME ZONE 'UTC'::text)"))
+
+  @@unique([practiceId, id])
+  @@unique([practiceId, sourceKind, sourceId])
+  @@index([practiceId, createdAt])
+}
+
+model AccountingJournalSource {
+  id          String   @id @default(cuid())
+  practiceId  String
+  journalId   String
+  sourceKind  String
+  sourceId    String
+  fingerprint String
+  snapshot    Json
+  href        String
+  recordedAt  DateTime
+
+  @@unique([practiceId, id])
+  @@unique([practiceId, sourceKind, sourceId])
+  @@unique([practiceId, journalId, sourceKind, sourceId])
+}
+
+model AccountingJournalLine {
+  id              String  @id @default(cuid())
+  practiceId      String
+  journalId       String
+  ordinal         Int
+  accountId       String
+  accountSnapshot Json
+  mappingId       String?
+  mappingVersion  Int?
+  sourceKind      String
+  sourceId        String
+  originalLineId  String? @unique
+  debitMinor      BigInt
+  creditMinor     BigInt
+
+  @@unique([practiceId, id])
+  @@unique([practiceId, journalId, ordinal])
+  @@index([practiceId, sourceKind, sourceId])
+}
+
+model AccountingStatement {
+  id           String   @id @default(cuid())
+  practiceId   String
+  accountId    String
+  reference    String
+  from         String
+  through      String
+  openingMinor BigInt
+  closingMinor BigInt
+  rowCount     Int
+  contentHash  String
+  semanticHash String
+  reason       String
+  actorId      String
+  actorName    String
+  createdAt    DateTime @default(dbgenerated("(CURRENT_TIMESTAMP AT TIME ZONE 'UTC'::text)"))
+
+  @@unique([practiceId, id])
+  @@unique([practiceId, accountId, reference])
+  @@unique([practiceId, accountId, semanticHash])
+  @@index([practiceId, createdAt])
+}
+
+model AccountingStatementLine {
+  id            String @id @default(cuid())
+  practiceId    String
+  statementId   String
+  accountId     String
+  transactionId String
+  postedOn      String
+  description   String
+  amountMinor   BigInt
+
+  @@unique([practiceId, id])
+  @@unique([practiceId, accountId, transactionId])
+  @@index([practiceId, statementId])
+}
+
+model AccountingBankMatch {
+  id         String   @id @default(cuid())
+  practiceId String
+  lineId     String
+  active     Boolean  @default(true)
+  version    Int      @default(1)
+  actorName  String
+  createdAt  DateTime @default(dbgenerated("(CURRENT_TIMESTAMP AT TIME ZONE 'UTC'::text)"))
+  updatedAt  DateTime @updatedAt
+
+  @@unique([practiceId, id])
+  @@unique([practiceId, lineId])
+}
+
+model AccountingBankMatchLeg {
+  id            String @id @default(cuid())
+  practiceId    String
+  matchId       String
+  journalLineId String
+
+  @@unique([practiceId, id])
+  @@unique([practiceId, journalLineId])
+  @@unique([practiceId, matchId, journalLineId])
+}
+
+model AccountingReconciliation {
+  id          String   @id @default(cuid())
+  practiceId  String
+  kind        String
+  from        String
+  through     String
+  timezone    String
+  fingerprint String
+  snapshot    Json
+  reason      String
+  actorId     String
+  actorName   String
+  createdAt   DateTime @default(dbgenerated("(CURRENT_TIMESTAMP AT TIME ZONE 'UTC'::text)"))
+
+  @@unique([practiceId, id])
+  @@index([practiceId, createdAt])
+}
+
+model AccountingPeriod {
+  id         String   @id @default(cuid())
+  practiceId String
+  name       String
+  from       String
+  through    String
+  timezone   String
+  state      String   @default("OPEN")
+  version    Int      @default(1)
+  actorName  String
+  createdAt  DateTime @default(dbgenerated("(CURRENT_TIMESTAMP AT TIME ZONE 'UTC'::text)"))
+  updatedAt  DateTime @updatedAt
+
+  @@unique([practiceId, id])
+  @@unique([practiceId, from, through])
+  @@index([practiceId, from])
+}
+
+model AccountingPeriodEvent {
+  id          String   @id @default(cuid())
+  practiceId  String
+  periodId    String
+  version     Int
+  kind        String
+  fingerprint String
+  snapshot    Json
+  reason      String
+  actorId     String
+  actorName   String
+  createdAt   DateTime @default(dbgenerated("(CURRENT_TIMESTAMP AT TIME ZONE 'UTC'::text)"))
+
+  @@unique([practiceId, id])
+  @@index([practiceId, periodId, createdAt])
+}
+
+model AccountingPeriodLock {
+  periodId   String @id
+  practiceId String
+  from       String
+  through    String
+  timezone   String
+
+  @@unique([practiceId, periodId])
+}
+
+model InventoryCostPolicy {
+  id         String   @id @default(cuid())
+  practiceId String   @unique
+  method     String
+  version    Int      @default(1)
+  reason     String
+  actorId    String
+  actorName  String
+  createdAt  DateTime @default(dbgenerated("(CURRENT_TIMESTAMP AT TIME ZONE 'UTC'::text)"))
+
+  @@unique([practiceId, id])
+}
+
+model InventoryCostBasis {
+  id            String   @id @default(cuid())
+  practiceId    String
+  movementId    String
+  version       Int
+  unitCostMinor Int
+  reason        String
+  actorId       String
+  actorName     String
+  createdAt     DateTime @default(dbgenerated("(CURRENT_TIMESTAMP AT TIME ZONE 'UTC'::text)"))
+
+  @@unique([practiceId, id])
+  @@unique([practiceId, movementId, version])
+}
+
+model InventoryValuationCapture {
+  id          String   @id @default(cuid())
+  practiceId  String
+  from        String
+  through     String
+  fingerprint String
+  snapshot    Json
+  reason      String
+  actorId     String
+  actorName   String
+  createdAt   DateTime @default(dbgenerated("(CURRENT_TIMESTAMP AT TIME ZONE 'UTC'::text)"))
+
+  @@unique([practiceId, id])
+  @@index([practiceId, createdAt])
+}
+
+model TimeClockSession {
+  resolutionId String?
+  id           String    @id @default(cuid())
+  practiceId   String
+  userId       String
+  staffId      String
+  staffName    String
+  locationId   String
+  locationName String
+  timezone     String
+  status       String    @default("WORKING")
+  version      Int       @default(1)
+  startedAt    DateTime  @db.Timestamp(3)
+  lastPunchAt  DateTime  @db.Timestamp(3)
+  endedAt      DateTime? @db.Timestamp(3)
+
+  @@unique([practiceId, id])
+  @@unique([practiceId, id, userId])
+  @@index([practiceId, userId, startedAt])
+}
+
+model TimeClockPunch {
+  id           String   @id @default(cuid())
+  practiceId   String
+  userId       String
+  sessionId    String
+  sequence     Int
+  kind         String
+  occurredAt   DateTime @db.Timestamp(3)
+  operationKey String
+  fingerprint  String
+  actorName    String
+
+  @@unique([practiceId, userId, operationKey])
+  @@unique([practiceId, sessionId, sequence])
+  @@index([practiceId, userId, occurredAt])
+}
+
+model TimekeepingOperation {
+  id           String   @id @default(cuid())
+  practiceId   String
+  actorId      String
+  operationKey String
+  kind         String
+  fingerprint  String
+  result       Json
+  snapshot     Json
+  createdAt    DateTime @default(now())
+
+  @@unique([practiceId, actorId, operationKey])
+}
+
+model TimeCorrection {
+  id               String   @id @default(cuid())
+  practiceId       String
+  userId           String
+  sourceKey        String
+  sessionId        String?
+  supersedesId     String?
+  locationId       String
+  locationName     String
+  timezone         String
+  startedAt        DateTime
+  endedAt          DateTime
+  breaks           Json
+  basisFingerprint String
+  original         Json
+  reason           String
+  actorId          String
+  actorName        String
+  createdAt        DateTime @default(now())
+
+  @@unique([practiceId, id])
+  @@index([practiceId, userId, startedAt])
+}
+
+model TimeCorrectionEvent {
+  id           String   @id @default(cuid())
+  practiceId   String
+  userId       String
+  correctionId String
+  kind         String
+  reason       String
+  actorId      String
+  actorName    String
+  createdAt    DateTime @default(now())
+
+  @@unique([practiceId, correctionId, kind])
+}
+
+model TimeSheet {
+  id          String   @id @default(cuid())
+  practiceId  String
+  userId      String
+  from        String
+  through     String
+  timezone    String
+  state       String   @default("DRAFT")
+  version     Int      @default(1)
+  fingerprint String
+  snapshot    Json
+  actorId     String
+  actorName   String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@unique([practiceId, id])
+  @@index([practiceId, userId, from])
+}
+
+model TimeSheetEvent {
+  id          String   @id @default(cuid())
+  practiceId  String
+  userId      String
+  sheetId     String
+  version     Int
+  kind        String
+  fingerprint String
+  snapshot    Json
+  reason      String
+  actorId     String
+  actorName   String
+  createdAt   DateTime @default(now())
+
+  @@unique([practiceId, sheetId, version])
+}
+
+model TimePayCategory {
+  id              String   @id @default(cuid())
+  practiceId      String
+  code            String
+  version         Int
+  name            String
+  payrollCode     String
+  active          Boolean
+  eligibility     String
+  eligibleUserIds String[]
+  reason          String
+  actorId         String
+  actorName       String
+  createdAt       DateTime @default(now())
+
+  @@unique([practiceId, id])
+  @@unique([practiceId, code, version])
+}
+
+model TimeHoliday {
+  id              String   @id @default(cuid())
+  practiceId      String
+  calendarCode    String
+  day             String
+  timezone        String
+  version         Int
+  name            String
+  active          Boolean
+  defaultMinutes  Int
+  eligibleUserIds String[]
+  reason          String
+  actorId         String
+  actorName       String
+  createdAt       DateTime @default(now())
+
+  @@unique([practiceId, id])
+  @@unique([practiceId, calendarCode, day, version])
+}
+
+model TimePayEntry {
+  id               String   @id @default(cuid())
+  practiceId       String
+  userId           String
+  groupId          String
+  supersedesId     String?
+  voided           Boolean  @default(false)
+  categoryId       String
+  code             String
+  day              String
+  timezone         String
+  startedAt        DateTime
+  endedAt          DateTime
+  minutes          Int
+  locationId       String
+  locationName     String
+  holidayId        String?
+  leaveId          String?
+  workedSourceKey  String?
+  basisFingerprint String
+  configSnapshot   Json
+  reason           String
+  actorId          String
+  actorName        String
+  createdAt        DateTime @default(now())
+
+  @@unique([practiceId, id])
+  @@index([practiceId, userId, day])
+}
+
+model TimePayEvent {
+  id         String   @id @default(cuid())
+  practiceId String
+  userId     String
+  entryId    String
+  kind       String
+  reason     String
+  actorId    String
+  actorName  String
+  createdAt  DateTime @default(now())
+
+  @@unique([practiceId, entryId, kind])
+}
+
+model TimePayPolicy {
+  id             String   @id @default(cuid())
+  practiceId     String
+  userId         String
+  version        Int
+  effectiveAt    DateTime
+  anchorAt       DateTime
+  timezone       String
+  employerName   String
+  scopeConfirmed Boolean
+  locationIds    String[]
+  eligibility    String
+  breakTreatment String
+  warningHours   Int
+  reason         String
+  actorId        String
+  actorName      String
+  createdAt      DateTime @default(now())
+
+  @@unique([practiceId, id])
+  @@unique([practiceId, userId, version])
+  @@index([practiceId, userId, effectiveAt])
+}
+
+model TimePayrollExport {
+  id           String   @id @default(cuid())
+  practiceId   String
+  groupId      String
+  version      Int
+  supersedesId String?
+  selectionKey String
+  from         String
+  through      String
+  timezone     String
+  employeeIds  String[]
+  fingerprint  String
+  snapshot     Json
+  files        Json
+  reason       String
+  actorId      String
+  actorName    String
+  createdAt    DateTime @default(now())
+
+  @@unique([practiceId, id])
+  @@unique([practiceId, selectionKey, version])
+  @@unique([practiceId, groupId, version])
+  @@index([practiceId, createdAt])
+}
+
+model TimePayrollExportSheet {
+  id              String @id @default(cuid())
+  practiceId      String
+  exportId        String
+  userId          String
+  sheetId         String
+  sheetVersion    Int
+  approvalEventId String
+  fingerprint     String
+
+  @@unique([practiceId, exportId, sheetId])
+}
+
+model PatientProblemRevision {
+  id                String   @id @default(cuid())
+  practiceId        String
+  patientId         String
+  problemId         String
+  version           Int
+  supersedesId      String?
+  label             String
+  code              String
+  eye               String
+  status            String
+  verification      String
+  onsetOn           String
+  resolvedOn        String
+  notes             String
+  sourceEncounterId String?
+  sourceField       String
+  sourceSnapshot    Json
+  reviewEncounterId String?
+  reason            String
+  actorId           String
+  actorName         String
+  createdAt         DateTime @default(now())
+
+  @@unique([practiceId, id])
+  @@unique([practiceId, patientId, problemId, version])
+  @@index([practiceId, patientId, createdAt])
+}
+
+model PatientProblemReview {
+  id               String   @id @default(cuid())
+  practiceId       String
+  patientId        String
+  version          Int
+  basisFingerprint String
+  state            String
+  reason           String
+  actorId          String
+  actorName        String
+  createdAt        DateTime @default(now())
+
+  @@unique([practiceId, patientId, version])
+}
+
+model PatientProblemOperation {
+  id           String   @id @default(cuid())
+  practiceId   String
+  patientId    String
+  actorId      String
+  operationKey String
+  fingerprint  String
+  result       Json
+  createdAt    DateTime @default(now())
+
+  @@unique([practiceId, actorId, operationKey])
+}
+
+model PatientClinicalRevision {
+  id                String   @id @default(cuid())
+  practiceId        String
+  patientId         String
+  recordId          String
+  kind              String
+  version           Int
+  supersedesId      String?
+  payload           Json
+  sourceEncounterId String?
+  sourceField       String
+  sourceSnapshot    Json
+  workTaskId        String?
+  taskDisposition   String
+  taskSnapshot      Json
+  reason            String
+  actorId           String
+  actorName         String
+  createdAt         DateTime @default(now())
+
+  @@unique([practiceId, id])
+  @@unique([practiceId, patientId, recordId, version])
+  @@index([practiceId, patientId, kind])
+}
+
+model MedicationReconciliation {
+  id               String   @id @default(cuid())
+  practiceId       String
+  patientId        String
+  version          Int
+  basisFingerprint String
+  state            String
+  legacySnapshot   String
+  reason           String
+  actorId          String
+  actorName        String
+  createdAt        DateTime @default(now())
+
+  @@unique([practiceId, patientId, version])
+}
+
+// Corrections append to, never modify, the issued prescription.
+model PrescriptionCorrection {
+  id               String   @id @default(cuid())
+  practiceId       String
+  patientId        String
+  prescriptionId   String
+  replacementId    String?
+  kind             String
+  reason           String
+  basisFingerprint String
+  actorId          String
+  actorName        String
+  createdAt        DateTime @default(now())
+
+  @@unique([practiceId, prescriptionId])
+  @@unique([practiceId, replacementId])
+  @@unique([practiceId, id])
+  @@index([practiceId, patientId])
+}
+
+// Minimal disposition supports release checks without exposing clinical correction reasons.
+model PrescriptionDisposition {
+  prescription   Prescription @relation(fields: [practiceId, prescriptionId], references: [practiceId, id])
+  id             String       @id
+  practiceId     String
+  prescriptionId String
+  replacementId  String?
+  kind           String
+
+  @@unique([practiceId, prescriptionId])
+}
+
+model PrescriptionCorrectionOperation {
+  id           String @id @default(cuid())
+  practiceId   String
+  actorId      String
+  operationKey String
+  fingerprint  String
+  result       Json
+
+  @@unique([practiceId, actorId, operationKey])
+}
+
+model ContactLensEvent {
+  id                String   @id @default(cuid())
+  practiceId        String
+  patientId         String
+  episodeId         String
+  version           Int
+  kind              String
+  encounterId       String
+  encounterSnapshot Json
+  payload           Json
+  reason            String
+  actorId           String
+  actorName         String
+  createdAt         DateTime @default(now())
+  operationKey      String
+  fingerprint       String
+
+  @@unique([practiceId, id])
+  @@unique([practiceId, episodeId, version])
+  @@unique([practiceId, actorId, operationKey])
+  @@index([practiceId, patientId, createdAt])
+}
+
+model ContactLensFinalization {
+  id               String   @id @default(cuid())
+  practiceId       String
+  patientId        String
+  episodeId        String
+  episodeVersion   Int
+  prescriptionId   String
+  basisFingerprint String
+  sourceSnapshot   Json
+  reason           String
+  actorId          String
+  actorName        String
+  operationKey     String
+  fingerprint      String
+  createdAt        DateTime @default(now())
+
+  @@unique([practiceId, episodeId])
+  @@unique([practiceId, prescriptionId])
+  @@unique([practiceId, actorId, operationKey])
+  @@index([practiceId, patientId])
+}
+
+model PrescriptionReleaseOperation {
+  id             String @id @default(cuid())
+  practiceId     String
+  actorId        String
+  operationKey   String
+  prescriptionId String
+  fingerprint    String
+
+  @@unique([practiceId, actorId, operationKey])
+}
+
+model OpticalOrder {
+  id             String   @id @default(cuid())
+  practiceId     String
+  patientId      String
+  prescriptionId String
+  remakeOfId     String?
+  status         String   @default("QUOTE")
+  version        Int      @default(1)
+  data           Json
+  invoiceId      String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  @@unique([practiceId, id])
+  @@index([practiceId, patientId])
+  @@index([practiceId, status, createdAt])
+}
+
+model OpticalEvent {
+  id           String   @id @default(cuid())
+  practiceId   String
+  patientId    String
+  orderId      String
+  version      Int
+  kind         String
+  snapshot     Json
+  reason       String
+  reference    String
+  actorId      String
+  actorName    String
+  operationKey String
+  fingerprint  String
+  createdAt    DateTime @default(now())
+
+  @@unique([practiceId, id])
+  @@unique([practiceId, orderId, version])
+  @@unique([practiceId, actorId, operationKey])
+  @@index([practiceId, patientId, createdAt])
+}
+
+model OpticalReservation {
+  id         String   @id @default(cuid())
+  practiceId String
+  orderId    String
+  eventId    String
+  lineId     String
+  stockId    String
+  lotId      String   @default("")
+  quantity   Int
+  createdAt  DateTime @default(now())
+
+  @@unique([practiceId, eventId, lineId])
+  @@index([practiceId, stockId, lotId])
+  @@index([practiceId, orderId])
+}
+
+model ClinicalOrderCatalogVersion {
+  id           String   @id @default(cuid())
+  practiceId   String
+  catalogId    String
+  version      Int
+  code         String
+  name         String
+  kind         String
+  instructions String
+  active       Boolean
+  reason       String
+  actorId      String
+  actorName    String
+  operationKey String
+  fingerprint  String
+  createdAt    DateTime @default(now())
+
+  @@unique([practiceId, id])
+  @@unique([practiceId, catalogId, version])
+  @@unique([practiceId, actorId, operationKey])
+  @@index([practiceId, catalogId])
+}
+
+model ClinicalOrder {
+  id               String   @id @default(cuid())
+  practiceId       String
+  patientId        String
+  encounterId      String?
+  catalogVersionId String
+  status           String   @default("OPEN")
+  version          Int      @default(1)
+  data             Json
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  @@unique([practiceId, id])
+  @@index([practiceId, patientId, createdAt])
+}
+
+model ClinicalOrderEvent {
+  id             String   @id @default(cuid())
+  practiceId     String
+  patientId      String
+  orderId        String
+  version        Int
+  kind           String
+  targetResultId String?
+  snapshot       Json
+  reason         String
+  actorId        String
+  actorName      String
+  operationKey   String
+  fingerprint    String
+  createdAt      DateTime @default(now())
+
+  @@unique([practiceId, id])
+  @@unique([practiceId, orderId, version])
+  @@unique([practiceId, actorId, operationKey])
+  @@index([practiceId, patientId, createdAt])
+}
+
+model ClinicalOrderResult {
+  id               String   @id @default(cuid())
+  practiceId       String
+  patientId        String
+  orderId          String
+  eventId          String
+  title            String
+  text             String
+  sourceLabel      String
+  observedOn       String
+  documentId       String?
+  documentSnapshot Json?
+  actorId          String
+  actorName        String
+  createdAt        DateTime @default(now())
+
+  @@unique([practiceId, id])
+  @@unique([practiceId, eventId])
+  @@index([practiceId, patientId, orderId])
+}
+
+model ClinicalOrderFollowEvent {
+  id           String   @id @default(cuid())
+  practiceId   String
+  patientId    String
+  orderId      String
+  version      Int
+  orderVersion Int
+  kind         String
+  evidence     Json
+  data         Json
+  reason       String
+  actorId      String
+  actorName    String
+  operationKey String
+  fingerprint  String
+  createdAt    DateTime @default(now())
+
+  @@unique([practiceId, id])
+  @@unique([practiceId, orderId, version])
+  @@unique([practiceId, actorId, operationKey])
+  @@index([practiceId, patientId, orderId])
+}
+
+model ClinicalReferral {
+  id         String   @id @default(cuid())
+  practiceId String
+  patientId  String
+  orderId    String
+  data       Json
+  createdAt  DateTime @default(now())
+
+  @@unique([practiceId, id])
+  @@unique([practiceId, orderId])
+  @@index([practiceId, patientId])
+}
+
+model ClinicalReferralEvent {
+  id            String   @id @default(cuid())
+  practiceId    String
+  patientId     String
+  referralId    String
+  version       Int
+  orderVersion  Int
+  followVersion Int
+  kind          String
+  source        Json
+  data          Json
+  reason        String
+  actorId       String
+  actorName     String
+  operationKey  String
+  fingerprint   String
+  createdAt     DateTime @default(now())
+
+  @@unique([practiceId, id])
+  @@unique([practiceId, referralId, version])
+  @@unique([practiceId, actorId, operationKey])
+  @@index([practiceId, patientId, referralId])
+}
+
+model ClinicalReferralPacket {
+  id          String   @id @default(cuid())
+  practiceId  String
+  patientId   String
+  referralId  String
+  eventId     String
+  manifest    Json
+  sourceBasis String
+  bytes       Bytes
+  sha256      String
+  createdAt   DateTime @default(now())
+
+  @@unique([practiceId, id])
+  @@unique([practiceId, eventId])
+  @@index([practiceId, patientId, referralId])
+}
+
+model PatientIntakeSubmission {
+  id                  String   @id @default(cuid())
+  practiceId          String
+  patientId           String
+  accessId            String
+  accessVersion       Int
+  kind                String
+  appointmentId       String?
+  appointmentSnapshot Json?
+  supersedesId        String?
+  formSnapshot        Json
+  data                Json
+  selfAttested        Boolean
+  actorName           String
+  operationKey        String
+  fingerprint         String
+  createdAt           DateTime @default(now())
+
+  @@unique([practiceId, id])
+  @@unique([practiceId, accessId, operationKey])
+  @@unique([practiceId, supersedesId])
+  @@index([practiceId, patientId, kind, createdAt])
+}
+
+model PatientIntakeReview {
+  id                String   @id @default(cuid())
+  practiceId        String
+  patientId         String
+  submissionId      String
+  version           Int
+  field             String
+  decision          String
+  current           Json
+  proposed          Json
+  after             Json
+  historyRevisionId String?
+  detailsRevisionId String?
+  identityVerified  Boolean  @default(false)
+  note              String
+  actorId           String
+  actorName         String
+  operationKey      String
+  fingerprint       String
+  createdAt         DateTime @default(now())
+
+  @@unique([practiceId, id])
+  @@unique([practiceId, submissionId, version])
+  @@unique([practiceId, actorId, operationKey])
+  @@index([practiceId, patientId, submissionId])
+}
+
+model ClinicalDocumentPublication {
+  id             String   @id @default(cuid())
+  practiceId     String
+  patientId      String
+  kind           String
+  sourceId       String
+  sourceEvidence Json
+  snapshot       Json
+  pdf            Bytes
+  sha256         String
+  supersedesId   String?
+  actorId        String
+  actorName      String
+  createdAt      DateTime @default(now())
+
+  @@unique([practiceId, id])
+  @@index([practiceId, patientId, kind, sourceId])
+}
+
+model ClinicalDocumentPublicationEvent {
+  id            String   @id @default(cuid())
+  practiceId    String
+  patientId     String
+  publicationId String
+  version       Int
+  kind          String
+  reason        String
+  actorId       String
+  actorName     String
+  operationKey  String
+  fingerprint   String
+  createdAt     DateTime @default(now())
+
+  @@unique([practiceId, id])
+  @@unique([practiceId, publicationId, version])
+  @@unique([practiceId, actorId, operationKey])
+  @@index([practiceId, patientId])
+}
+
+model ClinicalConsentFormVersion {
+  id           String   @id @default(cuid())
+  practiceId   String
+  formId       String
+  version      Int
+  code         String
+  title        String
+  purpose      String
+  body         String
+  active       Boolean
+  reason       String
+  actorId      String
+  actorName    String
+  operationKey String
+  fingerprint  String
+  createdAt    DateTime @default(now())
+
+  @@unique([practiceId, id])
+  @@unique([practiceId, formId, version])
+  @@unique([practiceId, actorId, operationKey])
+}
+
+model ClinicalConsentResponse {
+  id            String   @id @default(cuid())
+  practiceId    String
+  patientId     String
+  accessId      String
+  accessVersion Int
+  formId        String
+  formVersionId String
+  version       Int
+  previousId    String?
+  decision      String
+  formSnapshot  Json
+  patientName   String
+  selfAttested  Boolean
+  operationKey  String
+  fingerprint   String
+  createdAt     DateTime @default(now())
+
+  @@unique([practiceId, id])
+  @@unique([practiceId, patientId, formId, version])
+  @@unique([practiceId, accessId, operationKey])
+  @@index([practiceId, patientId])
+}
+
+model ClinicalConsentReview {
+  id           String   @id @default(cuid())
+  practiceId   String
+  patientId    String
+  responseId   String
+  version      Int
+  decision     String
+  note         String
+  actorId      String
+  actorName    String
+  operationKey String
+  fingerprint  String
+  createdAt    DateTime @default(now())
+
+  @@unique([practiceId, id])
+  @@unique([practiceId, responseId, version])
+  @@unique([practiceId, actorId, operationKey])
+  @@index([practiceId, patientId])
+}
+
+model ClinicalMessagingPolicy {
+  id                  String   @id @default(cuid())
+  practiceId          String
+  version             Int
+  enabled             Boolean
+  responseExpectation String
+  urgentGuidance      String
+  reason              String
+  actorId             String
+  actorName           String
+  operationKey        String
+  fingerprint         String
+  createdAt           DateTime @default(now())
+
+  @@unique([practiceId, id])
+  @@unique([practiceId, version])
+  @@unique([practiceId, actorId, operationKey])
+}
+
+model ClinicalConversation {
+  id         String   @id @default(cuid())
+  practiceId String
+  patientId  String
+  subject    String
+  topic      String
+  accessId   String
+  actorName  String
+  createdAt  DateTime @default(now())
+
+  @@unique([practiceId, id])
+  @@index([practiceId, patientId])
+}
+
+model ClinicalConversationEvent {
+  id             String    @id @default(cuid())
+  practiceId     String
+  patientId      String
+  conversationId String
+  version        Int
+  publicVersion  Int
+  kind           String
+  body           String
+  status         String
+  ownerId        String?
+  team           String
+  dueOn          DateTime? @db.Date
+  accessId       String?
+  accessVersion  Int?
+  policyId       String?
+  policySnapshot Json?
+  actorId        String
+  actorName      String
+  operationKey   String
+  fingerprint    String
+  createdAt      DateTime  @default(now())
+
+  @@unique([practiceId, id])
+  @@unique([practiceId, conversationId, version])
+  @@unique([practiceId, actorId, operationKey])
+  @@index([practiceId, patientId])
+}
+
+model RecallClinicalSource {
+  id         String   @id @default(cuid())
+  practiceId String
+  patientId  String
+  recordId   String
+  carePlanId String
+  snapshot   Json
+  actorId    String
+  actorName  String
+  createdAt  DateTime @default(now())
+
+  @@unique([practiceId, id])
+  @@index([practiceId, patientId, recordId])
+}
+
+model RecallRevision {
+  id                  String    @id @default(cuid())
+  practiceId          String
+  patientId           String
+  recordId            String
+  version             Int
+  kind                String
+  patientConfirmed    Boolean   @default(false)
+  state               String
+  sourceId            String?
+  label               String
+  dueOn               DateTime? @db.Date
+  preferences         Json
+  appointmentId       String?
+  appointmentSnapshot Json?
+  action              String
+  reason              String
+  actorId             String
+  actorName           String
+  operationKey        String
+  fingerprint         String
+  createdAt           DateTime  @default(now())
+
+  @@unique([practiceId, id])
+  @@unique([practiceId, recordId, version])
+  @@unique([practiceId, actorId, operationKey])
+  @@index([practiceId, patientId])
+}
+
+model RecallContact {
+  id           String    @id @default(cuid())
+  practiceId   String
+  patientId    String
+  recordId     String
+  entryVersion Int
+  channel      String
+  outcome      String
+  note         String
+  nextOn       DateTime? @db.Date
+  actorId      String
+  actorName    String
+  operationKey String
+  fingerprint  String
+  createdAt    DateTime  @default(now())
+
+  @@unique([practiceId, id])
+  @@unique([practiceId, actorId, operationKey])
+  @@index([practiceId, patientId, recordId])
+}
+
+model DemoDataset {
+  id                     String   @id
+  packId                 String
+  packVersion            String
+  snapshotId             String
+  mode                   String
+  anchorOn               DateTime @db.Date
+  timezone               String
+  manifestFingerprint    String
+  environmentFingerprint String
+  manifest               Json
+  createdAt              DateTime @default(now())
+
+  @@unique([packId, packVersion, snapshotId])
+}
+
+model DemoOwnedRecord {
+  id               String   @id @default(cuid())
+  datasetId        String
+  tableName        String
+  recordId         String
+  recordKey        Json
+  scenarioKey      String
+  seedFingerprint  String
+  sourceReferences Json
+  createdAt        DateTime @default(now())
+
+  @@unique([tableName, recordId])
+  @@index([datasetId])
+}
+
+model DemoRecordAdvance {
+  id                String   @id @default(cuid())
+  claimId           String
+  datasetId         String
+  revision          Int
+  beforeFingerprint String
+  afterFingerprint  String
+  reason            String
+  createdAt         DateTime @default(now())
+
+  @@unique([claimId, revision])
+  @@index([datasetId])
+}
+
+// Append-only storage evidence, separate from immutable original domain rows.
+model EventTimestampPolicy {
+  sourceTable    String
+  sourceColumn   String
+  classification String
+  effectiveAt    DateTime            @default(dbgenerated("(CURRENT_TIMESTAMP AT TIME ZONE 'UTC'::text)"))
+  entries        TimestampEvidence[]
+
+  @@id([sourceTable, sourceColumn])
+}
+
+model TimestampEvidence {
+  id             String               @id @default(cuid())
+  practiceId     String?
+  sourceTable    String
+  sourceColumn   String
+  policy         EventTimestampPolicy @relation(fields: [sourceTable, sourceColumn], references: [sourceTable, sourceColumn])
+  sourceRecordId String
+  sourceHash     String
+  sourceVersion  String?
+  originalValue  String
+  kind           String
+  basisZone      String?
+  interpretedAt  DateTime?
+  version        Int
+  supersedesId   String?
+  previous       TimestampEvidence?   @relation("TimestampChain", fields: [supersedesId], references: [id])
+  following      TimestampEvidence[]  @relation("TimestampChain")
+  reason         String
+  evidence       String
+  recordedBy     String
+  createdAt      DateTime             @default(dbgenerated("(CURRENT_TIMESTAMP AT TIME ZONE 'UTC'::text)"))
+
+  @@unique([sourceTable, sourceColumn, sourceRecordId, version])
+  @@index([practiceId, sourceTable, sourceColumn, sourceRecordId, version(sort: Desc)])
+}

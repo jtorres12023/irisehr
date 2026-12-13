@@ -1,0 +1,33 @@
+# Scheduling workspace
+
+The schedule is designed for phone booking: identify the patient, select a visit length, locate a fitting start, and review the booking in a persistent panel.
+
+## Calendar and availability
+
+- Day, Monday-first week, month, quarter and year views share the same date/provider/location filters. Previous/next and Today move by the current view. Dates in month/quarter/year views drill into details. Calendar state is represented in the URL; the patient and booking draft remain in memory while browsing views.
+- Weekly columns show booked visits and a small selection of open starts. The selected-date availability panel shows all fitting choices. Monthly and longer views show green dates with available starts. Counts represent alternative start times on a 15-minute grid, not simultaneous capacity or reserved holds.
+- Availability considers the selected visit duration, provider hours at this location, provider appointments at every location, provider time-off blocks across all locations, and the selected patient's other active appointments in the practice. Cancelled and no-show appointments do not occupy time. Past starts and ambiguous/nonexistent local DST times are excluded.
+- Until an administrator saves hours, the UI explicitly labels the user-approved demo default: Monday–Friday 09:00–17:00 in the practice timezone. Administrators configure split working-hour windows through Hours & time off. Staff can block and release provider time; blocking over an active appointment is rejected. Working-hours edits use optimistic version checks.
+- Find next available searches from the selected date (or today for past selections) through the following three calendar months for the selected provider/location/duration/patient. Change provider to compare alternatives. This version does not search across providers automatically.
+- Quarter/year queries return daily availability summaries and details for the selected date. Week/day queries return appointment details for that limited range. Patient demographics are not downloaded as a whole-practice dropdown.
+- The new booking action enforces working hours, time-off, future time and conflicts in a transaction using the existing practice scheduling lock. Legacy service callers retain the earlier manual-booking behavior without a working-hours constraint; time-off and provider/patient conflicts are always enforced.
+
+## Patient selection and booking
+
+Search by first/last name (in either order), MRN, ISO DOB, or phone digits, including formatted stored numbers. Results are practice-scoped, limited to 20, and show DOB/MRN/phone for caller verification. Use arrow keys and Enter to select. Search audit events record result counts, not search text or contact details.
+
+New patient opens an inline dialog, captures name/DOB and optional phone/email, requires a prior-record search attestation, checks exact name/DOB duplicates, and creates a demographics record with clinical history explicitly unreviewed. Creating the patient is separate from booking; a new record remains available if booking is cancelled. Other registration routes retain their existing duplicate behavior; there is no whole-practice patient merge workflow.
+
+Visit presets suggest 15/30/45/60 minutes and a reason; duration and reason remain editable. Selecting a start pre-fills the booking panel. Provider/location/duration/patient changes invalidate the chosen start; server errors preserve the draft and refresh availability. Navigation away from an unfinished appointment warns before discarding its details. Appointment confirmation by phone is explicitly recorded and attributed. Confirmation is independent of message delivery, check-in and encounter status. Checked-in patients retain the Start exam action for authorized clinical staff. Technicians can read calendars and start exams without acquiring booking permissions.
+
+## Notification foundation — no external delivery
+
+`AppointmentNotice` is an appointment-scoped outbox record containing channel, destination, minimal appointment message, template version, per-appointment permission evidence, actor and time. Preparing SMS/email requires an explicit caller-permission attestation, a valid email or country-coded phone number, and succeeds atomically with booking. Content and consent evidence are immutable. Cancellation, no-show handling and rescheduling suppress prepared notices. Snapshots are included in patient exports; staff see that nothing was sent.
+
+`AppointmentNotificationAdapter` separates SMS and email transports; the supplied preview adapters always return NOT_CONFIGURED and never perform network calls. There is deliberately no active sending worker, credentials setting, public confirmation link, delivery callback, recurring reminder job, or inbound STOP/YES handler. Existing drafts must not be automatically sent when a real provider is added later. The first live-delivery slice should include per-patient channel preferences/withdrawal, signed and replay-protected callbacks, appointment revisions/rescheduling, deduplication and bounded retries, delivery event history, quiet hours, and separate appointment-confirmation events.
+
+For future integration, Twilio Programmable Messaging is the SMS candidate; AWS SES is an email candidate. Product eligibility and a BAA do not establish compliance for the application or a messaging workflow. Current vendor references: [Twilio HIPAA](https://www.twilio.com/en-us/hipaa), [SendGrid's stated limitation](https://help.twilio.com/articles/47305132470555), [AWS SES eligibility](https://aws.amazon.com/about-aws/whats-new/2019/07/amazon-ses-achieves-hipaa-eligibility/). Verify the exact subscribed services and configuration before enabling any delivery.
+
+Reviewed rescheduling and explicit no-show/correction history are implemented in [Phase 8C](visit-closure.md). Appointment details use the calendar to choose and validate a new slot; confirmations are cleared and old notification previews suppressed. Drag-and-drop moves, temporary holds, room/equipment resources, multi-provider automatic slot search, patient self-booking and recurring appointments remain outside this iteration.
+
+[16A recalls and waitlists](recalls-waitlists.md) adds explicit clinician-approved follow-up handoffs, availability preferences, manual contact history and cancellation-fill review. Matches for a selected opening use current booking safeguards and require explicit patient acceptance; successful booking/rescheduling and recall evidence commit atomically. Automatic cross-provider search and patient scheduling requests remain 16B.

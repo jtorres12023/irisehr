@@ -1,0 +1,53 @@
+name: Verify clinical core
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: iris_owner
+          POSTGRES_PASSWORD: iris_local_owner
+          POSTGRES_DB: iris
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U iris_owner -d iris"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      APP_MODE: synthetic
+      APP_ORIGIN: http://127.0.0.1:3000
+      DATABASE_URL: postgresql://iris_app:iris_local_only@127.0.0.1:5432/iris
+      DIRECT_DATABASE_URL: postgresql://iris_owner:iris_local_owner@127.0.0.1:5432/iris
+      SEED_PASSWORD: CI-Synthetic-Only-2026!
+      PLAYWRIGHT_CHANNEL: chromium
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm audit --omit=dev --audit-level=high
+      - name: Provision restricted local runtime role
+        run: psql "$DIRECT_DATABASE_URL" -v ON_ERROR_STOP=1 -c "CREATE ROLE iris_app LOGIN PASSWORD 'iris_local_only' NOSUPERUSER NOBYPASSRLS; GRANT USAGE ON SCHEMA public TO iris_app;"
+      - run: npm run db:generate
+      - run: npm run db:migrate
+      - run: npm run db:seed
+      - run: npm run typecheck
+      - run: npm test
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
+      - run: npm run build
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: synthetic-test-results
+          path: test-results/

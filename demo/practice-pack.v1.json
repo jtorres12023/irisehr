@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "packId": "iris-realistic-practice",
+  "packVersion": "1.0.0",
+  "status": "CONTRACT_ONLY",
+  "timezone": "America/Boise",
+  "defaultAnchor": "2026-12-02",
+  "scenarios": [
+    {
+      "key": "practice-foundation",
+      "phase": "16.1B",
+      "dependsOn": [],
+      "recordKeys": [
+        { "table": "Practice", "key": "meadow-vision" },
+        { "table": "Location", "key": "boise" },
+        { "table": "Location", "key": "meridian" }
+      ]
+    },
+    {
+      "key": "staff-roster",
+      "phase": "16.1B",
+      "dependsOn": ["practice-foundation"],
+      "recordKeys": [
+        { "table": "User", "key": "alex-morgan" },
+        { "table": "User", "key": "priya-shah" },
+        { "table": "User", "key": "jamie-lee" },
+        { "table": "User", "key": "elena-vasquez" },
+        { "table": "User", "key": "taylor-reed" },
+        { "table": "User", "key": "marcus-chen" },
+        { "table": "User", "key": "rachel-bennett" },
+        { "table": "User", "key": "melissa-grant" },
+        { "table": "User", "key": "owen-price" },
+        { "table": "User", "key": "samira-patel" }
+      ]
+    },
+    {
+      "key": "patient-roster",
+      "phase": "16.1B",
+      "dependsOn": ["practice-foundation"],
+      "recordKeys": [
+        { "table": "Patient", "key": "emma-wilson" },
+        { "table": "Patient", "key": "james-carter" },
+        { "table": "Patient", "key": "sophia-chen" },
+        { "table": "Patient", "key": "oliver-brooks" },
+        { "table": "Patient", "key": "ava-patel" },
+        { "table": "Patient", "key": "lucas-rivera" },
+        { "table": "Patient", "key": "mia-anderson" },
+        { "table": "Patient", "key": "grace-thompson" },
+        { "table": "Patient", "key": "liam-parker" },
+        { "table": "Patient", "key": "robert-ellis" },
+        { "table": "Patient", "key": "benjamin-ortiz" },
+        { "table": "Patient", "key": "nora-bennett" }
+      ]
+    },
+    {
+      "key": "optical-catalog",
+      "phase": "16.1C",
+      "dependsOn": ["practice-foundation", "staff-roster"],
+      "recordKeys": [{ "table": "InventoryItem", "key": "catalog-reservation" }]
+    },
+    {
+      "key": "longitudinal-stories",
+      "phase": "16.1D",
+      "dependsOn": ["patient-roster", "staff-roster", "optical-catalog"],
+      "recordKeys": [{ "table": "Encounter", "key": "emma-current-visit" }]
+    },
+    {
+      "key": "connected-operations",
+      "phase": "16.1E",
+      "dependsOn": ["longitudinal-stories", "optical-catalog"],
+      "recordKeys": [{ "table": "ReportRun", "key": "source-backed-report-example" }]
+    }
+  ],
+  "sources": [
+    {
+      "id": "jnj-oasys",
+      "url": "https://www.jnjvisionpro.com/en-us/products/acuvue-oasys-1-day-hydraluxe/",
+      "verifiedOn": "2026-12-02",
+      "scope": "Family identity only; variant attributes require verification in 16.1C"
+    },
+    {
+      "id": "alcon-catalog",
+      "url": "https://www.myalcon.com/professional/contact-lenses/",
+      "verifiedOn": "2026-12-02",
+      "scope": "Family identity only; no stock/pricing or live vendor account"
+    },
+    {
+      "id": "coopervision-catalog",
+      "url": "https://coopervision.com/contact-lenses",
+      "verifiedOn": "2026-12-02",
+      "scope": "Family identity only; no full parameter matrix yet"
+    },
+    {
+      "id": "bausch-catalog",
+      "url": "https://ecp.bauschcontactlenses.com/faqs/",
+      "verifiedOn": "2026-12-02",
+      "scope": "Family identity only"
+    },
+    {
+      "id": "rayban-clubmaster",
+      "url": "https://www.ray-ban.com/usa/eyeglasses/RX5154clubmaster%2Boptics-dark%2Bhavana/8053672195781",
+      "verifiedOn": "2026-12-02",
+      "scope": "Referenced model/variant; internal costs and stock remain fictional"
+    },
+    {
+      "id": "oakley-airdrop",
+      "url": "https://www.oakley.com/en-us/product/W0OX8046?variant=888392602596",
+      "verifiedOn": "2026-12-02",
+      "scope": "Referenced model/variant; further frame models require verification"
+    }
+  ],
+  "chronology": {
+    "globalClockOverride": false,
+    "rewriteExistingHistory": false,
+    "actualLoadAuditTime": true
+  }
+}

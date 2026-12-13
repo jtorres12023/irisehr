@@ -1,0 +1,3 @@
+messageId,stage,cylinderConvention,measuredAt,sourcePatientId,sourcePatientName,sourceBirthDate,eye,sphere,cylinder,axis,add,vaNotation,vaValue,notes
+example-refraction-csv-001,OBJECTIVE,MINUS,2026-11-28T09:15:00-07:00,SYNTHETIC-001,Example synthetic patient,1990-01-02,OD,-1.125,-0.50,180,,SNELLEN_FT,20/20,"Synthetic example, with explicit timezone offset."
+example-refraction-csv-001,OBJECTIVE,MINUS,2026-11-28T09:15:00-07:00,SYNTHETIC-001,Example synthetic patient,1990-01-02,OS,-1.50,-0.25,175,,SNELLEN_FT,20/25+2,"Synthetic example, with explicit timezone offset."

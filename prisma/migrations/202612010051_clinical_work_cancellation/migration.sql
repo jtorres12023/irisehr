@@ -1,0 +1,12 @@
+CREATE OR REPLACE FUNCTION clinical_link_evidence_guard() RETURNS trigger LANGUAGE plpgsql AS $$ DECLARE t "WorkTask";s jsonb;BEGIN
+ PERFORM pg_advisory_xact_lock(hashtext(NEW."practiceId"||':problems:'||NEW."patientId"));
+ IF NEW.kind='MEDICATION' THEN
+ IF COALESCE(NEW.payload->>'verification','') NOT IN ('REPORTED','VERIFIED') OR COALESCE(NEW.payload->>'eye','') NOT IN ('OD','OS','OU','NA','UNKNOWN') OR COALESCE(NEW.payload->>'reportedBy','') NOT IN ('PATIENT','CAREGIVER','CLINICIAN','EXTERNAL_RECORD') THEN RAISE EXCEPTION 'Medication verification, reporting source and laterality require explicit values';END IF;
+ IF NEW.payload->>'status' IN ('ACTIVE','ON_HOLD') AND EXISTS(SELECT 1 FROM (SELECT DISTINCT ON ("recordId") * FROM "PatientClinicalRevision" WHERE "practiceId"=NEW."practiceId" AND "patientId"=NEW."patientId" AND kind='MEDICATION' ORDER BY "recordId",version DESC) r WHERE r."recordId"<>NEW."recordId" AND r.payload->>'status' IN ('ACTIVE','ON_HOLD') AND lower(btrim(r.payload->>'name'))=lower(btrim(NEW.payload->>'name')) AND lower(btrim(r.payload->>'strength'))=lower(btrim(NEW.payload->>'strength')) AND lower(btrim(r.payload->>'route'))=lower(btrim(NEW.payload->>'route')) AND r.payload->>'eye'=NEW.payload->>'eye') THEN RAISE EXCEPTION 'Matching current medication already exists';END IF;
+ RETURN NEW;END IF;
+ IF NEW."workTaskId" IS NULL THEN RETURN NEW;END IF;
+ SELECT * INTO t FROM "WorkTask" WHERE "practiceId"=NEW."practiceId" AND "patientId"=NEW."patientId" AND id=NEW."workTaskId";
+ s:=CASE WHEN NEW."taskDisposition"='KEEP' THEN NEW."taskSnapshot"->'unchanged' ELSE NEW."taskSnapshot"->'after' END;
+ IF t.id IS NULL OR t.visibility<>'CLINICAL' OR s->>'id' IS DISTINCT FROM t.id OR (s->>'version')::integer IS DISTINCT FROM t.version THEN RAISE EXCEPTION 'Care-plan revision requires exact linked clinical work evidence';END IF;
+ IF NEW."taskDisposition" IN ('CREATE','SYNC') AND (COALESCE(NEW.payload->>'followUpOn','')='' OR t."dueOn" IS DISTINCT FROM NEW.payload->>'followUpOn' OR t.title IS DISTINCT FROM NEW.payload->>'title' OR t.note IS DISTINCT FROM NEW.payload->>'description' OR s->>'status' IS DISTINCT FROM t.status OR NEW.payload->>'status'='ENTERED_IN_ERROR' AND t.status<>'CANCELLED' OR NEW.payload->>'status' IN ('COMPLETED','CANCELLED') AND t.status IN ('OPEN','IN_PROGRESS')) THEN RAISE EXCEPTION 'Explicit task update must reconcile to the care plan';END IF;RETURN NEW;
+END $$;

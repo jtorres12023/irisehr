@@ -1,0 +1,27 @@
+node_modules/
+.next/
+.env
+.env.*
+!.env.example
+.local/
+test-results/
+playwright-report/
+*.tsbuildinfo
+.DS_Store
+
+.next-e2e/
+
+.next-demo/
+
+# Generated Next.js types and local artifacts
+next-env.d.ts
+coverage/
+*.log
+*.dump
+*.backup
+*.sql.gz
+*.sqlite
+*.sqlite3
+*.db
+*.pem
+*.key
