@@ -51,6 +51,11 @@ IRIS_IMAGE="$image" docker compose -f /etc/iris-ehr/compose.yml up -d --wait --w
   echo 'New service failed readiness. Previous image restored when available; schema is not rolled back.' >&2
   exit 1
 }
+curl --fail --silent --show-error http://127.0.0.1:8790/api/health
+origin=$(sed -n 's/^APP_ORIGIN=//p' /etc/iris-ehr/runtime.env)
+[[ $origin =~ ^https://[a-zA-Z0-9.-]+$ ]]
+# Cloudflare can challenge GitHub-hosted runner IPs. Check the public TLS
+# endpoint from this host without changing Cloudflare's protection settings.
+curl --fail --silent --show-error --retry 5 --retry-delay 5 "$origin/api/health"
 printf '%s\n' "$image" > /srv/iris-ehr/current-image
-curl --fail --silent http://127.0.0.1:8790/api/health
-printf '\nDeployed %s\n' "$revision"
+printf '\nDeployed %s; local and public HTTPS readiness passed.\n' "$revision"
