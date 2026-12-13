@@ -53,3 +53,9 @@ npm run typecheck
 This generates Next.js route/ambient types before TypeScript validation. Generated types are not checked into Git. Database and browser tests use their own isolated databases; see the main README before running them.
 
 Stop the app with Ctrl-C. Stop the project database with `pg_ctl -D .local/postgres stop`. Restart with `npm run db:local` and `npm run demo:dev`. Keep `.local` to retain all data, signed files, and private checkpoint receipts. Never commit `.env` or `.local`. `.env.example` contains deliberately disposable local defaults only.
+
+## Troubleshooting startup
+
+If an older checkout prints only “Demo preview could not start,” run `git pull --ff-only` to get the launcher fix. Older launchers require a generated `next-env.d.ts` before the first launch; `npm run typecheck` creates it as a workaround. Current launchers allow Next.js to generate it automatically.
+
+Cloning copies the seed packs, not a running PostgreSQL instance or an already populated database. On each new computer, complete the create-demo sequence above. If setup previously succeeded but PostgreSQL stopped after reboot, run `npm run db:local` before `npm run demo:dev`. If port 3002 is occupied, stop the existing server before starting another one. Startup failures now provide guidance for the failing step without printing database connection strings.
