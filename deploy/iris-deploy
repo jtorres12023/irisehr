@@ -44,8 +44,7 @@ if [[ ! -f /etc/iris-ehr/initialized ]]; then
 else
   run_tool node node_modules/prisma/build/index.js migrate deploy
 fi
-export IRIS_IMAGE=$image
-docker compose -f /etc/iris-ehr/compose.yml up -d --wait --wait-timeout 120 web || {
+IRIS_IMAGE="$image" docker compose -f /etc/iris-ehr/compose.yml up -d --wait --wait-timeout 120 web || {
   if [[ -n $previous ]]; then
     IRIS_IMAGE=$previous docker compose -f /etc/iris-ehr/compose.yml up -d web
   fi
