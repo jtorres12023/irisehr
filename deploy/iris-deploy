@@ -39,7 +39,7 @@ if [[ ! -f /etc/iris-ehr/initialized ]]; then
     run_tool node --import tsx scripts/demo/cli.ts "$pack" --apply
   done
   run_tool node --import tsx scripts/demo/cli.ts verify
-  sudo -u postgres psql -v ON_ERROR_STOP=1 -d postgres -c "ALTER ROLE iris_owner NOCREATEDB"
+  sudo -u postgres psql -v ON_ERROR_STOP=1 -d postgres -c "ALTER ROLE iris_owner NOCREATEDB NOBYPASSRLS"
   touch /etc/iris-ehr/initialized
 else
   run_tool node node_modules/prisma/build/index.js migrate deploy
