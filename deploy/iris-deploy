@@ -1,0 +1,57 @@
+#!/usr/bin/env bash
+# Root-owned forced SSH command. Receives one image archive on stdin.
+set -euo pipefail
+umask 077
+export PATH=/usr/sbin:/usr/bin:/sbin:/bin
+if [[ ! ${SSH_ORIGINAL_COMMAND:-} =~ ^iris-deploy:([a-f0-9]{40})$ ]]; then
+  echo 'Only iris-deploy:<40-character-commit> is accepted.' >&2
+  exit 64
+fi
+revision=${BASH_REMATCH[1]}
+image="iris-ehr:$revision"
+exec 9>/run/lock/iris-ehr-deploy.lock
+flock -w 1200 9
+incoming=$(mktemp /srv/iris-ehr/incoming.XXXXXX)
+trap 'rm -f "$incoming"' EXIT
+# Limit the transfer to 2 GiB and 10 minutes.
+timeout 600 head -c 2147483649 > "$incoming"
+[[ $(stat -c %s "$incoming") -le 2147483648 ]] || exit 65
+docker load < "$incoming"
+[[ $(docker image inspect "$image" --format '{{index .Config.Labels "org.opencontainers.image.revision"}}') == "$revision" ]]
+previous=$(cat /srv/iris-ehr/current-image 2>/dev/null || true)
+if sudo -u postgres psql -Atd postgres -c "SELECT 1 FROM pg_database WHERE datname='iris_demo'" | grep -qx 1; then
+  stamp=$(date -u +%Y%m%dT%H%M%SZ)
+  install -d -m 700 /srv/iris-ehr/backups
+  sudo -u postgres pg_dump -Fc iris_demo > "/srv/iris-ehr/backups/$stamp.dump"
+  tar -czf "/srv/iris-ehr/backups/$stamp-files.tar.gz" -C /srv/iris-ehr data
+fi
+run_tool() {
+  docker run --rm --network host --user 1000:1000 --cap-drop ALL \
+    --security-opt no-new-privileges --memory 1g \
+    --env-file /etc/iris-ehr/migration.env \
+    -v /srv/iris-ehr/data:/app/.local "$image" "$@"
+}
+# The first install loads the authored synthetic baseline exactly once.
+# Subsequent deploys migrate only; they never replay seeds over user edits.
+if [[ ! -f /etc/iris-ehr/initialized ]]; then
+  run_tool node --import tsx scripts/demo/cli.ts prepare
+  for pack in load catalog clinical operations; do
+    run_tool node --import tsx scripts/demo/cli.ts "$pack" --apply
+  done
+  run_tool node --import tsx scripts/demo/cli.ts verify
+  sudo -u postgres psql -v ON_ERROR_STOP=1 -d postgres -c "ALTER ROLE iris_owner NOCREATEDB"
+  touch /etc/iris-ehr/initialized
+else
+  run_tool node node_modules/prisma/build/index.js migrate deploy
+fi
+export IRIS_IMAGE=$image
+docker compose -f /etc/iris-ehr/compose.yml up -d --wait --wait-timeout 120 web || {
+  if [[ -n $previous ]]; then
+    IRIS_IMAGE=$previous docker compose -f /etc/iris-ehr/compose.yml up -d web
+  fi
+  echo 'New service failed readiness. Previous image restored when available; schema is not rolled back.' >&2
+  exit 1
+}
+printf '%s\n' "$image" > /srv/iris-ehr/current-image
+curl --fail --silent http://127.0.0.1:8790/api/health
+printf '\nDeployed %s\n' "$revision"

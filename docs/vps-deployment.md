@@ -1,0 +1,45 @@
+# Hosted synthetic demo
+
+The VPS deployment uses an HTTPS subdomain rather than a URL subdirectory. The app runs as the unprivileged `node` user in a Docker container, binds only to `127.0.0.1:8790`, and uses the host's existing Caddy reverse proxy and PostgreSQL 16 server. The other applications and virtual hosts are preserved. `APP_MODE=synthetic` remains enforced; this deployment is for fictional demo data only.
+
+## Layout and credentials
+
+- `/etc/iris-ehr/compose.yml`: root-owned service definition, installed from `deploy/compose.yml`.
+- `/etc/iris-ehr/runtime.env`: runtime URL, HTTPS origin, and demo display settings. No migration owner or seed password is passed to the web service.
+- `/etc/iris-ehr/migration.env`: owner/runtime URLs and a privately generated initial seed password, readable only by root.
+- `/srv/iris-ehr/data`: persistent signed files, uploads, and private seed receipts. This directory is mounted at `/app/.local`; no release replaces it.
+- `/srv/iris-ehr/backups`: database and file snapshots taken before subsequent migrations. Backups stay on the VPS; configure off-server backup separately.
+- `/srv/iris-ehr/current-image`: last healthy immutable image tag.
+- PostgreSQL `iris_demo`, owner `iris_owner`, runtime `iris_app`. Runtime has neither superuser nor RLS bypass. The owner loses CREATEDB after initial setup. This installation must never adopt or overwrite an unrelated database using these reserved names.
+
+The initial staff/portal passwords are randomly generated during provisioning; public README passwords do not work on the VPS. Use the private access record supplied during deployment. APP_ORIGIN must match the exact public HTTPS hostname so cookies and Server Actions work. The hosted presentation flag enables the sample-workflow links without relaxing local demo/test connection guards. The ordinary production Next.js server is used, not `next dev` or the localhost-only `demo:dev` launcher.
+
+## Deployment workflow
+
+`.github/workflows/deploy.yml` builds the image on a GitHub runner, so the 4 GB VPS does not compile the application. The workflow runs after successful main-branch `Verify clinical core` push runs, or manually from Actions → Deploy VPS demo → Run workflow. It only deploys main. Manual deployment is an explicit override of the CI gate, useful for initial provisioning; it does not certify that the full suite passed.
+
+The build job can run before server access is provisioned. The deploy job remains disabled until the repository variable `VPS_DEPLOY_ENABLED` is set to `true`. Configure the `vps-demo` GitHub environment for main with:
+
+| Setting           | Type                 | Purpose                                            |
+| ----------------- | -------------------- | -------------------------------------------------- |
+| `VPS_HOST`        | Environment variable | SSH host/IP                                        |
+| `DEMO_URL`        | Environment variable | Exact HTTPS origin                                 |
+| `VPS_DEPLOY_KEY`  | Environment secret   | Dedicated private SSH deployment key               |
+| `VPS_KNOWN_HOSTS` | Environment secret   | Verified server host key, pinned before deployment |
+
+The corresponding public key is installed in root's authorized_keys with `restrict` and a forced `/usr/local/sbin/iris-deploy` command. It cannot open an interactive shell or forward ports. The root-owned helper is installed from `deploy/iris-deploy`; updates to it and Compose require a separate server administration step and are not automatically applied from a deployed image. Revoke the authorized key and delete the Actions secret to disable remote deployment.
+
+Each deployment transfers only its commit-tagged image over SSH, checks its revision label, snapshots existing data, and migrates before replacing the web container. The first install loads and verifies all four authored demo packs. Later releases never replay seeds over user changes. Container readiness checks the database with `SELECT 1`, and the workflow also checks public HTTPS. Startup failure restores the previous web image when one exists. Database migrations are not automatically reversed; review migrations for compatibility and use the pre-migration backup for a separately planned restore if necessary. No volumes or databases are deleted by the helper.
+
+## Administration
+
+```sh
+ssh root@YOUR_VPS
+IRIS_IMAGE=$(cat /srv/iris-ehr/current-image) docker compose -f /etc/iris-ehr/compose.yml ps
+IRIS_IMAGE=$(cat /srv/iris-ehr/current-image) docker compose -f /etc/iris-ehr/compose.yml logs --tail=100 web
+curl --fail http://127.0.0.1:8790/api/health
+```
+
+The host network is used solely to reach loopback PostgreSQL without changing the existing database listener. Next.js listens on loopback, and Caddy terminates TLS. Application credentials, private data, SSH keys, and backups never enter the image or repository. Runtime memory and container log growth are bounded. No scanner, notification, claim, or payment worker is enabled; uploads retain their normal quarantine behavior.
+
+Initial investigation found existing CI failures in seven browser cases while service tests passed (run 49166928538). These are separate from the deployment smoke checks; automatic deployment remains gated on CI success. Do not describe a manual initial deployment as a passing full regression run.

@@ -40,7 +40,7 @@ export default async function EhrLayout({ children }: { children: React.ReactNod
             )}
           </small>
           <span>
-            {process.env.IRIS_RUN_CONTEXT === "demo" ? (
+            {process.env.IRIS_RUN_CONTEXT === "demo" || process.env.IRIS_HOSTED_DEMO === "1" ? (
               <>
                 Fictional practice · {process.env.IRIS_DEMO_MODE === "ROLLING" ? "Dated" : "Frozen"}{" "}
                 {process.env.IRIS_DEMO_ANCHOR} ·{" "}

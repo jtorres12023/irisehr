@@ -258,7 +258,7 @@ export default async function Overview({
           ownProvider={ownCharts ? ctx.userId : undefined}
           appliedSummary={appliedSummary}
         />
-        {process.env.IRIS_RUN_CONTEXT === "demo" && (
+        {(process.env.IRIS_RUN_CONTEXT === "demo" || process.env.IRIS_HOSTED_DEMO === "1") && (
           <Link className="overview-demo-link" href="/demo">
             Sample workflows <ArrowRight size={13} aria-hidden="true" />
           </Link>

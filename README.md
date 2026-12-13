@@ -46,6 +46,10 @@ Stop the foreground server with Ctrl-C. Stop only this project's database with `
 
 The repository includes versioned synthetic seed packs (about 176 KB), all schema migrations, and the seed loaders. See [fresh checkout and demo database setup](docs/fresh-checkout.md) for the full sequence. Local database files, SQL/database dumps, credentials, sessions, uploaded documents, and private backups are excluded from Git. The seed packs recreate the authored baseline; appointments and other changes made during manual UX testing remain local.
 
+## VPS demo deployment
+
+See [hosted synthetic demo and GitHub Actions deployment](docs/vps-deployment.md) for the Docker image, restricted deployment command, persistent storage, backup behavior, and HTTPS setup.
+
 ## Implemented workflows
 
 - Practice-aware overview, provider/location scheduling, conflict prevention, check-in and cancellation.

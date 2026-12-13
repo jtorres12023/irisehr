@@ -1,0 +1,86 @@
+name: Deploy VPS demo
+on:
+  workflow_dispatch:
+  workflow_run:
+    workflows: [Verify clinical core]
+    types: [completed]
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: iris-vps-demo
+  cancel-in-progress: false
+jobs:
+  build:
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'workflow_dispatch' ||
+       (github.event.workflow_run.conclusion == 'success' &&
+        github.event.workflow_run.event == 'push' &&
+        github.event.workflow_run.head_repository.full_name == github.repository))
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    outputs:
+      revision: ${{ steps.revision.outputs.sha }}
+    env:
+      DEPLOY_SHA: ${{ github.event.workflow_run.head_sha || github.sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.DEPLOY_SHA }}
+      - id: revision
+        run: echo "sha=$DEPLOY_SHA" >> "$GITHUB_OUTPUT"
+      - name: Build immutable application image
+        run: >-
+          docker build
+          --label "org.opencontainers.image.revision=$DEPLOY_SHA"
+          --tag "iris-ehr:$DEPLOY_SHA" .
+      - name: Package image
+        run: docker save "iris-ehr:$DEPLOY_SHA" | gzip -1 > "$RUNNER_TEMP/iris-image.tar.gz"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: iris-image
+          path: ${{ runner.temp }}/iris-image.tar.gz
+          retention-days: 1
+          compression-level: 0
+  deploy:
+    needs: build
+    if: vars.VPS_DEPLOY_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: vps-demo
+    env:
+      DEPLOY_SHA: ${{ needs.build.outputs.revision }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: iris-image
+          path: ${{ runner.temp }}/iris-image
+      - name: Prepare pinned SSH identity
+        env:
+          DEPLOY_KEY: ${{ secrets.VPS_DEPLOY_KEY }}
+          KNOWN_HOSTS: ${{ secrets.VPS_KNOWN_HOSTS }}
+        run: |
+          test -n "$DEPLOY_KEY" && test -n "$KNOWN_HOSTS"
+          install -d -m 700 "$RUNNER_TEMP/iris-ssh"
+          printf '%s\n' "$DEPLOY_KEY" > "$RUNNER_TEMP/iris-ssh/key"
+          printf '%s\n' "$KNOWN_HOSTS" > "$RUNNER_TEMP/iris-ssh/known_hosts"
+          chmod 600 "$RUNNER_TEMP/iris-ssh/"*
+      - name: Transfer image and deploy through restricted command
+        env:
+          VPS_HOST: ${{ vars.VPS_HOST }}
+        run: |
+          set -euo pipefail
+          test -n "$VPS_HOST"
+          ssh -i "$RUNNER_TEMP/iris-ssh/key" \
+            -o IdentitiesOnly=yes -o BatchMode=yes -o ConnectTimeout=20 \
+            -o StrictHostKeyChecking=yes \
+            -o UserKnownHostsFile="$RUNNER_TEMP/iris-ssh/known_hosts" \
+            "root@$VPS_HOST" "iris-deploy:$DEPLOY_SHA" < "$RUNNER_TEMP/iris-image/iris-image.tar.gz"
+      - name: Check public HTTPS readiness
+        env:
+          DEMO_URL: ${{ vars.DEMO_URL }}
+        run: curl --fail --silent --show-error --retry 5 --retry-delay 5 "$DEMO_URL/api/health"
+      - name: Remove runner credentials
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/iris-ssh"

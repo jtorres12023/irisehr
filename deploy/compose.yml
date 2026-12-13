@@ -1,0 +1,31 @@
+name: iris-ehr
+services:
+  web:
+    image: ${IRIS_IMAGE:?Set the immutable image tag}
+    restart: unless-stopped
+    network_mode: host
+    env_file: /etc/iris-ehr/runtime.env
+    user: "1000:1000"
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 768m
+    pids_limit: 256
+    volumes:
+      - /srv/iris-ehr/data:/app/.local
+    healthcheck:
+      test:
+        [
+          CMD,
+          node,
+          -e,
+          "fetch('http://127.0.0.1:8790/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))",
+        ]
+      interval: 20s
+      timeout: 8s
+      start_period: 30s
+      retries: 3
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"

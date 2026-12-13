@@ -11,7 +11,11 @@ import {
 } from "@/lib/demo/presentation";
 import { PageHeading } from "@/components/ui";
 export default async function DemoWalkthrough() {
-  if (!["demo", "e2e"].includes(process.env.IRIS_RUN_CONTEXT || "")) notFound();
+  if (
+    !["demo", "e2e"].includes(process.env.IRIS_RUN_CONTEXT || "") &&
+    process.env.IRIS_HOSTED_DEMO !== "1"
+  )
+    notFound();
   const ctx = await context({ allowTimeClockOnly: true }),
     dates = demoDateContext(process.env.IRIS_DEMO_ANCHOR || defaultDemoDay, todayKey(ctx.timezone));
   const data = await inPractice(ctx.practiceId, async (tx) => {
