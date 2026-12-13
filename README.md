@@ -48,6 +48,8 @@ The repository includes versioned synthetic seed packs (about 176 KB), all schem
 
 ## VPS demo deployment
 
+The [hosted synthetic demo](https://iris.jtdesignidaho.com) is available over HTTPS. Its passwords are supplied privately; the public development defaults do not work there.
+
 See [hosted synthetic demo and GitHub Actions deployment](docs/vps-deployment.md) for the Docker image, restricted deployment command, persistent storage, backup behavior, and HTTPS setup.
 
 ## Implemented workflows

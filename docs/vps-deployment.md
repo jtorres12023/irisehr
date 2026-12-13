@@ -43,3 +43,9 @@ curl --fail http://127.0.0.1:8790/api/health
 The host network is used solely to reach loopback PostgreSQL without changing the existing database listener. Next.js listens on loopback, and Caddy terminates TLS. Application credentials, private data, SSH keys, and backups never enter the image or repository. Runtime memory and container log growth are bounded. No scanner, notification, claim, or payment worker is enabled; uploads retain their normal quarantine behavior.
 
 Initial investigation found existing CI failures in seven browser cases while service tests passed (run 49166928538). These are separate from the deployment smoke checks; automatic deployment remains gated on CI success. Do not describe a manual initial deployment as a passing full regression run.
+
+## Verified instance
+
+Deployed December 13, 2026 at **https://iris.jtdesignidaho.com** using Cloudflare DNS/proxy, Caddy TLS, the existing PostgreSQL 16 service, and a separate Docker web container. [Manual deployment run 49179096172](https://github.com/jtorres12023/irisehr/actions/runs/49179096172) passed both build and deployment jobs. All 81 migrations and four seed packs loaded and passed seed acceptance checks: 84 fictional patients, ten staff accounts, and 190 appointments.
+
+Hosted smoke checks passed for staff sign-in, patient search/chart history, the December 2 sample schedule, patient portal sign-in, and portal clinical documents. The three existing VPS sites continued to return HTTP 200 at their origins. The web container has automatic restart, bounded memory/logs, and no owner URL or seed password. A dedicated deployment key rejected a shell command. Initial failed startup/check attempts were corrected without resetting data. These smoke checks do not replace the existing full-suite CI status described above.
