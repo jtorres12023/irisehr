@@ -50,7 +50,8 @@ export default function LoginPage() {
             <span>
               <strong>Synthetic development preview</strong>
               <br />
-              Use the seeded local accounts from the README. Do not enter real patient information.
+              Use the demo credentials supplied for this environment. Do not enter real patient
+              information.
             </span>
           </div>
         </div>

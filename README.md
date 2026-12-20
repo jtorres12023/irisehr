@@ -2,6 +2,22 @@
 
 A local, persistent **synthetic-data clinical prototype** built with Next.js, TypeScript, PostgreSQL, and Prisma. This implements the initial clinical core and SaaS isolation foundation from the project plan. It is **not a production EHR and is not approved for real patient information or patient care**. Setting `APP_MODE` to anything other than `synthetic` disables authenticated access.
 
+## Hosted demo sign-in
+
+Open **[https://iris.jtdesignidaho.com/login](https://iris.jtdesignidaho.com/login)** for the deployed demo and select Meadow Vision.
+
+| Account | Role |
+| --- | --- |
+| `doctor@iris.test` | Dr. Alex Morgan — optometrist and practice administrator |
+| `frontdesk@iris.test` | Taylor Reed — reception and scheduling |
+| `tech@iris.test` | Jamie Lee — technician |
+| `manager@iris.test` | Melissa Grant — administrative and timekeeping management |
+| `billing@iris.test` | Owen Price — billing and insurance workflows |
+
+**Hosted password:** use the private deployment password supplied by the administrator. The `ChangeMe-Synthetic-2026!` example below is for local development and does not work on the deployed site. The account email addresses are shared between environments; their passwords and records are independent.
+
+The deployment owner has a private access record at `.local/deploy/iris-access.txt` on the original deployment computer. That file is excluded from Git, so cloning this repository does not supply the hosted password. Request the hosted credentials from the deployment owner if you do not have them. See [VPS administration](docs/vps-deployment.md) for the deployment configuration.
+
 ## Current priority
 
 The [UX-01–UX-03 correction plan](docs/ux/correction-implementation-plan.md) is in progress: **UX-C1A–UX-C1C are implemented and technically verified**, awaiting user retest. This includes filter scope, patient search and [UTC timestamp/evidence handling](docs/timestamp-evidence.md). Next is UX-C2A reason-specific staffing context. Corrective work precedes further feature expansion; 16B remains the next feature phase.
@@ -25,13 +41,13 @@ npm run dev
 
 Open **http://127.0.0.1:3000**. `db:local` copies `.env.example` to `.env` if necessary. Existing `.env` files and seeded records are preserved. Re-running the seed adds appointments for the current Boise date without resetting clinical work. Use the exact configured APP_ORIGIN when visiting; Server Actions reject mismatched origins.
 
-| Account               | Role                                                                      |
+| Local account         | Role                                                                      |
 | --------------------- | ------------------------------------------------------------------------- |
 | `doctor@iris.test`    | Optometrist + practice administrator; belongs to both synthetic practices |
 | `tech@iris.test`      | Technician; draft charting and history, no signing                        |
 | `frontdesk@iris.test` | Registration and scheduling, no clinical chart access                     |
 
-The initial password is the `SEED_PASSWORD` value in `.env` (default: `ChangeMe-Synthetic-2026!`). Changing that variable does not reset existing accounts. These are development-only accounts. No email, SMS, pharmacy, insurance, or third-party clinical service is contacted.
+**Local development only:** the initial password is the `SEED_PASSWORD` value in your local `.env` (default: `ChangeMe-Synthetic-2026!`). Changing that variable does not reset existing accounts. These are development-only accounts. No email, SMS, pharmacy, insurance, or third-party clinical service is contacted.
 
 To run the optimized application locally:
 
